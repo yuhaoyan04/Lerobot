@@ -80,6 +80,64 @@ def verify_episode(folder):
     return totals
 
 
+def verify_hierarchy(folder):
+    task_file = folder / "task_hierarchy.json"
+    if not task_file.is_file():
+        return
+    tasks = json.loads(task_file.read_text())
+    episode = json.loads((folder / tasks["episode_ref"]).read_text())
+    bundles = json.loads((folder / tasks["stage_samples_ref"]).read_text())
+    stage_rows = {s["fork_id"]: s for op in episode["simulation"]["object_interactions"] for s in op["stages"]}
+    assert set(stage_rows) == {s["sample_id"] for s in bundles}
+    assert len(bundles) == len(stage_rows)
+    hierarchy_stages = [stage["stage_sample_id"] for task in tasks["object_tasks_in_demonstrated_order"]
+                        for stage in task["plan_view"]["target"]]
+    assert hierarchy_stages == [s["sample_id"] for s in bundles]
+    with np.load(folder / episode["trajectory_arrays"], allow_pickle=False) as archive:
+        for bundle in bundles:
+            stage = stage_rows[bundle["sample_id"]]
+            forecast = bundle["forecast"]
+            assert forecast["input"].keys() == {"rgb", "proprio", "candidates"}
+            assert forecast["input"]["rgb"] == stage["input"]["rgb"]
+            targets = forecast["target_by_candidate"]
+            lineage = bundle["assets"]["candidate_lineage"]
+            assert {c["candidate_id"] for c in forecast["input"]["candidates"]} == set(targets) == set(lineage)
+            assert sum(t["after"]["world_state"]["local_goal_passed"] for t in targets.values()) == 1
+            failures = {cid for cid, target in targets.items() if not target["after"]["world_state"]["local_goal_passed"]}
+            assert failures and failures == {r["candidate_id"] for r in bundle["recoveries"]}
+            assert len({archive[row["controls_key"]].shape for row in lineage.values()}) == 1
+            assert all(s["start_state_sha256"] == stage["input"]["integration_state_sha256"] for s in lineage.values())
+            for recovery in bundle["recoveries"]:
+                cid = recovery["candidate_id"]
+                assert recovery["input"]["executed_control_index"] == int(cid)
+                assert recovery["input"]["rgb"] == targets[cid]["after"]["rgb"]
+                assert recovery["target"]["object_task_completion_verified"]
+                assert archive[recovery["target"]["expert_controls_key"]].shape[1] == 14
+
+    example_path = folder / "object_1_sample.json"
+    if not example_path.is_file():
+        return
+    example = json.loads(example_path.read_text())
+    assert example["stages"] == bundles[:5]
+    path = folder / example["executed_full_task_comparison"]
+    comparison = json.loads(path.read_text())
+    assert (path.parent / comparison["preview"]).is_file()
+    assert not comparison["without_recovery"]["object_task_passed"]
+    assert comparison["after_recovery"]["object_task_passed"]
+    pair = next(b for b in stage_rows[comparison["fork_id"]]["counterfactuals"] if b["id"] == comparison["branch"])
+    suffix_start = (pair["prediction_target"]["end_state_sha256"], pair["recovery"]["executed"]["end_state_sha256"])
+    with np.load(path.parent / comparison["trajectory_arrays"], allow_pickle=False) as arrays:
+        suffixes = [comparison[key]["suffix"] for key in ("without_recovery", "after_recovery")]
+        for initial_hash, suffix in zip(suffix_start, suffixes, strict=True):
+            assert [stage["stage"] for stage in suffix] == ["insert", "release", "return"]
+            for row in suffix:
+                assert row["valid"] and row["start_state_sha256"] == initial_hash
+                assert (path.parent / row["rgb"]).is_file()
+                initial_hash = row["end_state_sha256"]
+        for a, b in zip(*suffixes, strict=True):
+            np.testing.assert_array_equal(arrays[a["controls_key"]], arrays[b["controls_key"]])
+
+
 if __name__ == "__main__":
     root = Path(__file__).resolve().parent
     episodes = sorted((root / "episodes").glob("*/episode.json"))
@@ -87,6 +145,7 @@ if __name__ == "__main__":
     totals = Counter()
     for path in episodes:
         summary = verify_episode(path.parent)
+        verify_hierarchy(path.parent)
         totals.update(summary)
         print(path.parent.name, dict(summary))
     print("All episodes", dict(totals))

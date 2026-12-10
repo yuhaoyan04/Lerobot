@@ -16,6 +16,10 @@
 | 36746 | [真实片段](episodes/36746/real_sequence.gif) | [四枚骰子](episodes/36746/all_objects_nominal.gif) | [抓取样例](episodes/36746/grasp_fork.gif) | [完整轨迹](episodes/36746/episode.json) · [监督样本](episodes/36746/examples.json) |
 | 36747 | [真实片段](episodes/36747/real_sequence.gif) | [四枚骰子](episodes/36747/all_objects_nominal.gif) | [抓取](episodes/36747/grasp_fork.gif) · [释放后撤离](episodes/36747/release_recovery.gif) | [完整轨迹](episodes/36747/episode.json) · [监督样本](episodes/36747/examples.json) |
 
+## 完整五阶段与联合监督
+
+[第一枚骰子的完整任务样本](episodes/36743/object_1_sample.json)含真实交互和五个仿真阶段。每个阶段的单条联合记录同时保存正负动作的条件预测和失败末态恢复。[三路完整任务对照 GIF](episodes/36743/full_object_comparison/full_object_comparison.gif)显示正常、夹空后直接继续、夹空后恢复再继续。[任务与阶段粒度的调研和方案](docs/hierarchical-slow.md)
+
 ## 样本表达
 
 - **真实示教**提供按物体交互切分的源视频、FineART 人工任务说明、定时关键帧和记录的本体轨迹。

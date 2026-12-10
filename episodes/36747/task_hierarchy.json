@@ -1,0 +1,442 @@
+{
+  "schema": "fineart_slow_task_hierarchy_v1",
+  "episode": 36747,
+  "split_group": "FineART-episode-36747",
+  "goal": "依次将四枚已建模的大骰子放入容器",
+  "episode_ref": "episode.json",
+  "stage_samples_ref": "joint_stage_examples.json",
+  "object_tasks_in_demonstrated_order": [
+    {
+      "task_id": "ep36747_object_1",
+      "object": "cube",
+      "goal": "将当前目标骰子 cube 放入容器并让机械臂撤离",
+      "real_evidence": {
+        "source_action_interval": [
+          138,
+          720
+        ],
+        "source_subtasks": [
+          {
+            "text": "Put the large red die into the blue bin",
+            "start_time_s": 4.599999904632568,
+            "source": "FineART_human_annotation"
+          },
+          {
+            "text": "Put the large red die into the blue bin",
+            "start_time_s": 15.300000190734863,
+            "source": "FineART_human_annotation"
+          }
+        ],
+        "first_rgb": "images/real_00138.jpg",
+        "last_rgb": "images/real_00720.jpg"
+      },
+      "plan_view": {
+        "input": {
+          "rgb": "images/ep36747_t1_approach_start.jpg",
+          "proprio": [
+            -0.15697719156742096,
+            0.0065203276462852955,
+            0.043834444135427475,
+            -0.010407689958810806,
+            -0.3412298858165741,
+            0.1481669545173645,
+            0.0030770711600780487,
+            -0.14209965219175058,
+            0.19873823218528677,
+            0.013944925793839573,
+            0.15239948030307474,
+            0.0772488104828907,
+            0.06693842239589819,
+            9.40872076161106e-05
+          ],
+          "goal": "将当前目标骰子 cube 放入容器并让机械臂撤离"
+        },
+        "target": [
+          {
+            "order": 1,
+            "stage": "approach",
+            "goal": "靠近并对准",
+            "outcome_checks": [
+              "grasp_distance_m",
+              "jaw_alignment_cos",
+              "jaw_half_opening_m"
+            ],
+            "stage_sample_id": "ep36747_t1_approach"
+          },
+          {
+            "order": 2,
+            "stage": "grasp",
+            "goal": "抓住并抬升",
+            "outcome_checks": [
+              "bilateral_contact",
+              "rise_m"
+            ],
+            "stage_sample_id": "ep36747_t1_grasp"
+          },
+          {
+            "order": 3,
+            "stage": "insert",
+            "goal": "搬入并下降",
+            "outcome_checks": [
+              "inside_bin",
+              "floor_gap_m",
+              "bilateral_contact"
+            ],
+            "stage_sample_id": "ep36747_t1_insert"
+          },
+          {
+            "order": 4,
+            "stage": "release",
+            "goal": "在框底释放",
+            "outcome_checks": [
+              "inside_bin",
+              "floor_contact",
+              "robot_object_contact",
+              "linear_speed_m_s",
+              "angular_speed_rad_s"
+            ],
+            "stage_sample_id": "ep36747_t1_release"
+          },
+          {
+            "order": 5,
+            "stage": "return",
+            "goal": "撤离并回位",
+            "outcome_checks": [
+              "home_error_rad",
+              "inside_bin",
+              "floor_contact",
+              "robot_object_contact",
+              "linear_speed_m_s",
+              "angular_speed_rad_s"
+            ],
+            "stage_sample_id": "ep36747_t1_return"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "ep36747_object_2",
+      "object": "violet_lower",
+      "goal": "将当前目标骰子 violet_lower 放入容器并让机械臂撤离",
+      "real_evidence": {
+        "source_action_interval": [
+          720,
+          1080
+        ],
+        "source_subtasks": [
+          {
+            "text": "Put the bottom large purple die into the blue bin",
+            "start_time_s": 24.0,
+            "source": "FineART_human_annotation"
+          },
+          {
+            "text": "Put the bottom large purple die into the blue bin",
+            "start_time_s": 31.799999237060547,
+            "source": "FineART_human_annotation"
+          }
+        ],
+        "first_rgb": "images/real_00720.jpg",
+        "last_rgb": "images/real_01080.jpg"
+      },
+      "plan_view": {
+        "input": {
+          "rgb": "images/ep36747_t2_approach_start.jpg",
+          "proprio": [
+            -0.15697719156742096,
+            0.0065203276462852955,
+            0.043834444135427475,
+            -0.010407689958810806,
+            -0.3412298858165741,
+            0.1481669545173645,
+            0.0030770711600780487,
+            -0.14228974244557663,
+            0.19899675304119224,
+            0.014107542746967947,
+            0.1523387419916149,
+            0.0769290169589949,
+            0.06674788396674987,
+            0.043997834363205195
+          ],
+          "goal": "将当前目标骰子 violet_lower 放入容器并让机械臂撤离"
+        },
+        "target": [
+          {
+            "order": 1,
+            "stage": "approach",
+            "goal": "靠近并对准",
+            "outcome_checks": [
+              "grasp_distance_m",
+              "jaw_alignment_cos",
+              "jaw_half_opening_m"
+            ],
+            "stage_sample_id": "ep36747_t2_approach"
+          },
+          {
+            "order": 2,
+            "stage": "grasp",
+            "goal": "抓住并抬升",
+            "outcome_checks": [
+              "bilateral_contact",
+              "rise_m"
+            ],
+            "stage_sample_id": "ep36747_t2_grasp"
+          },
+          {
+            "order": 3,
+            "stage": "insert",
+            "goal": "搬入并下降",
+            "outcome_checks": [
+              "inside_bin",
+              "floor_gap_m",
+              "bilateral_contact"
+            ],
+            "stage_sample_id": "ep36747_t2_insert"
+          },
+          {
+            "order": 4,
+            "stage": "release",
+            "goal": "在框底释放",
+            "outcome_checks": [
+              "inside_bin",
+              "floor_contact",
+              "robot_object_contact",
+              "linear_speed_m_s",
+              "angular_speed_rad_s"
+            ],
+            "stage_sample_id": "ep36747_t2_release"
+          },
+          {
+            "order": 5,
+            "stage": "return",
+            "goal": "撤离并回位",
+            "outcome_checks": [
+              "home_error_rad",
+              "inside_bin",
+              "floor_contact",
+              "robot_object_contact",
+              "linear_speed_m_s",
+              "angular_speed_rad_s"
+            ],
+            "stage_sample_id": "ep36747_t2_return"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "ep36747_object_3",
+      "object": "violet_left",
+      "goal": "将当前目标骰子 violet_left 放入容器并让机械臂撤离",
+      "real_evidence": {
+        "source_action_interval": [
+          1080,
+          1983
+        ],
+        "source_subtasks": [
+          {
+            "text": "Put the large purple die into the blue bin",
+            "start_time_s": 36.0,
+            "source": "FineART_human_annotation"
+          },
+          {
+            "text": "Put the large purple die into the blue bin",
+            "start_time_s": 55.599998474121094,
+            "source": "FineART_human_annotation"
+          }
+        ],
+        "first_rgb": "images/real_01080.jpg",
+        "last_rgb": "images/real_01983.jpg"
+      },
+      "plan_view": {
+        "input": {
+          "rgb": "images/ep36747_t3_approach_start.jpg",
+          "proprio": [
+            -0.15697719156742096,
+            0.0065203276462852955,
+            0.043834444135427475,
+            -0.010407689958810806,
+            -0.3412298858165741,
+            0.1481669545173645,
+            0.0030770711600780487,
+            -0.1422852722459539,
+            0.19899914481389366,
+            0.014056731874629419,
+            0.15234101641282843,
+            0.07683820056598316,
+            0.06677041837593153,
+            0.04399677304307641
+          ],
+          "goal": "将当前目标骰子 violet_left 放入容器并让机械臂撤离"
+        },
+        "target": [
+          {
+            "order": 1,
+            "stage": "approach",
+            "goal": "靠近并对准",
+            "outcome_checks": [
+              "grasp_distance_m",
+              "jaw_alignment_cos",
+              "jaw_half_opening_m"
+            ],
+            "stage_sample_id": "ep36747_t3_approach"
+          },
+          {
+            "order": 2,
+            "stage": "grasp",
+            "goal": "抓住并抬升",
+            "outcome_checks": [
+              "bilateral_contact",
+              "rise_m"
+            ],
+            "stage_sample_id": "ep36747_t3_grasp"
+          },
+          {
+            "order": 3,
+            "stage": "insert",
+            "goal": "搬入并下降",
+            "outcome_checks": [
+              "inside_bin",
+              "floor_gap_m",
+              "bilateral_contact"
+            ],
+            "stage_sample_id": "ep36747_t3_insert"
+          },
+          {
+            "order": 4,
+            "stage": "release",
+            "goal": "在框底释放",
+            "outcome_checks": [
+              "inside_bin",
+              "floor_contact",
+              "robot_object_contact",
+              "linear_speed_m_s",
+              "angular_speed_rad_s"
+            ],
+            "stage_sample_id": "ep36747_t3_release"
+          },
+          {
+            "order": 5,
+            "stage": "return",
+            "goal": "撤离并回位",
+            "outcome_checks": [
+              "home_error_rad",
+              "inside_bin",
+              "floor_contact",
+              "robot_object_contact",
+              "linear_speed_m_s",
+              "angular_speed_rad_s"
+            ],
+            "stage_sample_id": "ep36747_t3_return"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "ep36747_object_4",
+      "object": "orange_lower",
+      "goal": "将当前目标骰子 orange_lower 放入容器并让机械臂撤离",
+      "real_evidence": {
+        "source_action_interval": [
+          1983,
+          4074
+        ],
+        "source_subtasks": [
+          {
+            "text": "Put the large orange die into the blue bin",
+            "start_time_s": 66.0999984741211,
+            "source": "FineART_human_annotation"
+          },
+          {
+            "text": "Put the large orange die into the blue bin",
+            "start_time_s": 76.4000015258789,
+            "source": "FineART_human_annotation"
+          }
+        ],
+        "first_rgb": "images/real_01983.jpg",
+        "last_rgb": "images/real_04074.jpg"
+      },
+      "plan_view": {
+        "input": {
+          "rgb": "images/ep36747_t4_approach_start.jpg",
+          "proprio": [
+            -0.15676043451494895,
+            0.006785669762750549,
+            0.04393251016929858,
+            -0.010412730271827807,
+            -0.3404585491469484,
+            0.14823787144430917,
+            0.044000318074422354,
+            -0.142099648714069,
+            0.19873823225498577,
+            0.013944925740361483,
+            0.15239948034286388,
+            0.07724879682064154,
+            0.06693842262029583,
+            0.043999999999999095
+          ],
+          "goal": "将当前目标骰子 orange_lower 放入容器并让机械臂撤离"
+        },
+        "target": [
+          {
+            "order": 1,
+            "stage": "approach",
+            "goal": "靠近并对准",
+            "outcome_checks": [
+              "grasp_distance_m",
+              "jaw_alignment_cos",
+              "jaw_half_opening_m"
+            ],
+            "stage_sample_id": "ep36747_t4_approach"
+          },
+          {
+            "order": 2,
+            "stage": "grasp",
+            "goal": "抓住并抬升",
+            "outcome_checks": [
+              "bilateral_contact",
+              "rise_m"
+            ],
+            "stage_sample_id": "ep36747_t4_grasp"
+          },
+          {
+            "order": 3,
+            "stage": "insert",
+            "goal": "搬入并下降",
+            "outcome_checks": [
+              "inside_bin",
+              "floor_gap_m",
+              "bilateral_contact"
+            ],
+            "stage_sample_id": "ep36747_t4_insert"
+          },
+          {
+            "order": 4,
+            "stage": "release",
+            "goal": "在框底释放",
+            "outcome_checks": [
+              "inside_bin",
+              "floor_contact",
+              "robot_object_contact",
+              "linear_speed_m_s",
+              "angular_speed_rad_s"
+            ],
+            "stage_sample_id": "ep36747_t4_release"
+          },
+          {
+            "order": 5,
+            "stage": "return",
+            "goal": "撤离并回位",
+            "outcome_checks": [
+              "home_error_rad",
+              "inside_bin",
+              "floor_contact",
+              "robot_object_contact",
+              "linear_speed_m_s",
+              "angular_speed_rad_s"
+            ],
+            "stage_sample_id": "ep36747_t4_return"
+          }
+        ]
+      }
+    }
+  ]
+}
