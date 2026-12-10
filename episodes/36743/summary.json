@@ -1,0 +1,23 @@
+{
+  "episode": 36743,
+  "objects": 4,
+  "stages": 20,
+  "counterfactuals": 40,
+  "selected_families": {
+    "wrong_direction": 2,
+    "overshoot": 2,
+    "no_close": 2,
+    "late_close": 4,
+    "insufficient_descent": 4,
+    "wrong_destination": 4,
+    "no_release": 4,
+    "lift_before_release": 4,
+    "incomplete_return": 4,
+    "reverse_after_withdrawal": 4,
+    "undershoot": 2,
+    "rollback": 2,
+    "off_target_close": 2
+  },
+  "predict": 60,
+  "recover": 40
+}

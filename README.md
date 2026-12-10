@@ -1,0 +1,29 @@
+# FineART 分叉空间推理数据集
+
+这份 SLOW 数据样例把真实示教与模拟器中的分叉轨迹放在同一条 episode 记录内。每条示教覆盖四枚大骰子。仿真依次完成靠近、抓取、搬入、释放和回位，为同一阶段的初始状态执行正常动作、错误动作，以及从错误结果出发的恢复动作。
+
+共 3 条 episode、12 次物体交互、60 个阶段和 120 条反事实与恢复分支。导出 180 条结果预测样本和 120 条恢复样本。
+
+## 看样本
+
+![正常抓取与夹空后恢复](episodes/36743/grasp_fork.gif)
+
+左列闭合夹爪并抬升，骰子高出起点约 37 mm。右列张着夹爪抬臂，骰子留在桌上。失败画面停留后，右列从同一失败状态下降、重新抓住并抬升。其他干预示例可看[横向偏离](media/wrong_direction.gif)与[越过抓取点](media/overshoot.gif)。
+
+| Episode | 真实示教 | 连续正常仿真 | 仿真分叉与恢复 | JSON |
+|---|---|---|---|---|
+| 36743 | [真实片段](episodes/36743/real_sequence.gif) | [四枚骰子](episodes/36743/all_objects_nominal.gif) | [抓取样例](episodes/36743/grasp_fork.gif) | [完整轨迹](episodes/36743/episode.json) · [监督样本](episodes/36743/examples.json) |
+| 36746 | [真实片段](episodes/36746/real_sequence.gif) | [四枚骰子](episodes/36746/all_objects_nominal.gif) | [抓取样例](episodes/36746/grasp_fork.gif) | [完整轨迹](episodes/36746/episode.json) · [监督样本](episodes/36746/examples.json) |
+| 36747 | [真实片段](episodes/36747/real_sequence.gif) | [四枚骰子](episodes/36747/all_objects_nominal.gif) | [抓取](episodes/36747/grasp_fork.gif) · [释放后撤离](episodes/36747/release_recovery.gif) | [完整轨迹](episodes/36747/episode.json) · [监督样本](episodes/36747/examples.json) |
+
+## 样本表达
+
+- **真实示教**提供按物体交互切分的源视频、FineART 人工任务说明、定时关键帧和记录的本体轨迹。
+- **PREDICT** 给定当前图像、本体状态与候选动作，预测物体和夹爪的位移、接触与容器关系，以及局部目标能否实现。
+- **RECOVER** 给定实际失败末帧与本体状态，输出失败所触发的判据、专家纠正动作及经执行验证的结果。
+
+[完整字段和带图片的抓取样例](docs/slow-format.md)说明如何把 JSON 中的相对路径和动作键解析为训练输入。三个 episode 均为同一抓放任务族的试制样本。仿真使用适配后的控制与场景，真机和仿真按物体交互关联，各自保留原有时间轴。
+
+## 来源
+
+真机视频、状态和任务标注来自 Scale AI 与 Hugging Face LeRobot 共同发布的 FineART，许可为 CC BY 4.0。此处对公开数据做了片段截取、缩放、关键帧采样和重新编排，并新增模拟器轨迹与推理监督。原始数据卡记录了采集和标注来源。[FineART 数据卡](https://huggingface.co/datasets/lerobot/FineART) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
