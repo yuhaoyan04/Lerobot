@@ -8,7 +8,7 @@
 
 ![正常抓取与夹空后恢复](episodes/36743/grasp_fork.gif)
 
-左列闭合夹爪并抬升，骰子高出起点约 37 mm。右列张着夹爪抬臂，骰子留在桌上。失败画面停留后，右列从同一失败状态下降、重新抓住并抬升。其他干预示例可看[横向偏离](media/wrong_direction.gif)与[越过抓取点](media/overshoot.gif)。
+左列闭合夹爪并抬升，骰子高出起点约 131 mm。右列张着夹爪抬臂，骰子留在桌上。失败画面停留后，右列从同一失败状态下降、重新抓住并抬升。其他干预示例可看[横向偏离](media/wrong_direction.gif)与[越过抓取点](media/overshoot.gif)。
 
 | Episode | 真实示教 | 连续正常仿真 | 仿真分叉与恢复 | JSON |
 |---|---|---|---|---|
@@ -18,7 +18,7 @@
 
 ## 完整五阶段与联合监督
 
-[第一枚骰子的五阶段图文样本](episodes/36743/object_1_sample.md)展示真实画面、正常分支、十个反事实及恢复。[完整任务 JSON](episodes/36743/object_1_sample.json)含真实交互和五个仿真阶段。每个阶段的单条联合记录同时保存正负动作的条件预测和失败末态恢复。[三路完整任务对照 GIF](episodes/36743/full_object_comparison/full_object_comparison.gif)显示正常、夹空后直接继续、夹空后恢复再继续。[任务与阶段粒度的调研和方案](docs/hierarchical-slow.md)
+[第一枚骰子的五阶段图文样本](episodes/36743/object_1_sample.md)展示真实画面和各阶段的一对正常、错误动作及恢复。[完整任务 JSON](episodes/36743/object_1_sample.json)含真实交互和五个仿真阶段。每条联合记录含一条正常动作、一条错误动作和对应恢复。不同错误类型编成独立增广样本，共 120 条阶段记录。[三路完整任务对照 GIF](episodes/36743/full_object_comparison/full_object_comparison.gif)显示正常、夹空后直接继续、夹空后恢复再继续。[任务与阶段粒度的调研和方案](docs/hierarchical-slow.md)
 
 ## 样本表达
 

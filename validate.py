@@ -88,14 +88,16 @@ def verify_hierarchy(folder):
     episode = json.loads((folder / tasks["episode_ref"]).read_text())
     bundles = json.loads((folder / tasks["stage_samples_ref"]).read_text())
     stage_rows = {s["fork_id"]: s for op in episode["simulation"]["object_interactions"] for s in op["stages"]}
-    assert set(stage_rows) == {s["sample_id"] for s in bundles}
-    assert len(bundles) == len(stage_rows)
+    branches = {branch["id"]: row["fork_id"] for row in stage_rows.values() for branch in row["counterfactuals"]}
+    lookup = {bundle["sample_id"]: bundle for bundle in bundles}
+    assert len(bundles) == len(lookup) and lookup.keys() == branches.keys()
     hierarchy_stages = [stage["stage_sample_id"] for task in tasks["object_tasks_in_demonstrated_order"]
                         for stage in task["plan_view"]["target"]]
-    assert hierarchy_stages == [s["sample_id"] for s in bundles]
+    assert [lookup[ident]["fork_id"] for ident in hierarchy_stages] == list(stage_rows)
     with np.load(folder / episode["trajectory_arrays"], allow_pickle=False) as archive:
         for bundle in bundles:
-            stage = stage_rows[bundle["sample_id"]]
+            assert branches[bundle["sample_id"]] == bundle["fork_id"]
+            stage = stage_rows[bundle["fork_id"]]
             forecast = bundle["forecast"]
             assert forecast["input"].keys() == {"rgb", "proprio", "candidates"}
             assert forecast["input"]["rgb"] == stage["input"]["rgb"]
@@ -104,7 +106,9 @@ def verify_hierarchy(folder):
             assert {c["candidate_id"] for c in forecast["input"]["candidates"]} == set(targets) == set(lineage)
             assert sum(t["after"]["world_state"]["local_goal_passed"] for t in targets.values()) == 1
             failures = {cid for cid, target in targets.items() if not target["after"]["world_state"]["local_goal_passed"]}
-            assert failures and failures == {r["candidate_id"] for r in bundle["recoveries"]}
+            assert len(targets) == 2 and len(failures) == len(bundle["recoveries"]) == 1
+            assert failures == {r["candidate_id"] for r in bundle["recoveries"]}
+            assert {lineage[cid]["counterfactual_id"] for cid in failures} == {bundle["sample_id"]}
             assert len({archive[row["controls_key"]].shape for row in lineage.values()}) == 1
             assert all(s["start_state_sha256"] == stage["input"]["integration_state_sha256"] for s in lineage.values())
             for recovery in bundle["recoveries"]:
@@ -118,7 +122,7 @@ def verify_hierarchy(folder):
     if not example_path.is_file():
         return
     example = json.loads(example_path.read_text())
-    assert example["stages"] == bundles[:5]
+    assert example["stages"] == [lookup[ident] for ident in hierarchy_stages[:5]]
     path = folder / example["executed_full_task_comparison"]
     comparison = json.loads(path.read_text())
     assert (path.parent / comparison["preview"]).is_file()

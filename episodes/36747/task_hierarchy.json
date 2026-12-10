@@ -61,7 +61,7 @@
               "jaw_alignment_cos",
               "jaw_half_opening_m"
             ],
-            "stage_sample_id": "ep36747_t1_approach"
+            "stage_sample_id": "ep36747_t1_approach_wrong_direction"
           },
           {
             "order": 2,
@@ -71,7 +71,7 @@
               "bilateral_contact",
               "rise_m"
             ],
-            "stage_sample_id": "ep36747_t1_grasp"
+            "stage_sample_id": "ep36747_t1_grasp_no_close"
           },
           {
             "order": 3,
@@ -82,7 +82,7 @@
               "floor_gap_m",
               "bilateral_contact"
             ],
-            "stage_sample_id": "ep36747_t1_insert"
+            "stage_sample_id": "ep36747_t1_insert_wrong_destination"
           },
           {
             "order": 4,
@@ -95,7 +95,7 @@
               "linear_speed_m_s",
               "angular_speed_rad_s"
             ],
-            "stage_sample_id": "ep36747_t1_release"
+            "stage_sample_id": "ep36747_t1_release_lift_before_release"
           },
           {
             "order": 5,
@@ -109,7 +109,7 @@
               "linear_speed_m_s",
               "angular_speed_rad_s"
             ],
-            "stage_sample_id": "ep36747_t1_return"
+            "stage_sample_id": "ep36747_t1_return_reverse_after_withdrawal"
           }
         ]
       }
@@ -169,7 +169,7 @@
               "jaw_alignment_cos",
               "jaw_half_opening_m"
             ],
-            "stage_sample_id": "ep36747_t2_approach"
+            "stage_sample_id": "ep36747_t2_approach_undershoot"
           },
           {
             "order": 2,
@@ -179,7 +179,7 @@
               "bilateral_contact",
               "rise_m"
             ],
-            "stage_sample_id": "ep36747_t2_grasp"
+            "stage_sample_id": "ep36747_t2_grasp_off_target_close"
           },
           {
             "order": 3,
@@ -190,7 +190,7 @@
               "floor_gap_m",
               "bilateral_contact"
             ],
-            "stage_sample_id": "ep36747_t2_insert"
+            "stage_sample_id": "ep36747_t2_insert_wrong_destination"
           },
           {
             "order": 4,
@@ -203,7 +203,7 @@
               "linear_speed_m_s",
               "angular_speed_rad_s"
             ],
-            "stage_sample_id": "ep36747_t2_release"
+            "stage_sample_id": "ep36747_t2_release_lift_before_release"
           },
           {
             "order": 5,
@@ -217,7 +217,7 @@
               "linear_speed_m_s",
               "angular_speed_rad_s"
             ],
-            "stage_sample_id": "ep36747_t2_return"
+            "stage_sample_id": "ep36747_t2_return_reverse_after_withdrawal"
           }
         ]
       }
@@ -277,7 +277,7 @@
               "jaw_alignment_cos",
               "jaw_half_opening_m"
             ],
-            "stage_sample_id": "ep36747_t3_approach"
+            "stage_sample_id": "ep36747_t3_approach_wrong_direction"
           },
           {
             "order": 2,
@@ -287,7 +287,7 @@
               "bilateral_contact",
               "rise_m"
             ],
-            "stage_sample_id": "ep36747_t3_grasp"
+            "stage_sample_id": "ep36747_t3_grasp_no_close"
           },
           {
             "order": 3,
@@ -298,7 +298,7 @@
               "floor_gap_m",
               "bilateral_contact"
             ],
-            "stage_sample_id": "ep36747_t3_insert"
+            "stage_sample_id": "ep36747_t3_insert_wrong_destination"
           },
           {
             "order": 4,
@@ -311,7 +311,7 @@
               "linear_speed_m_s",
               "angular_speed_rad_s"
             ],
-            "stage_sample_id": "ep36747_t3_release"
+            "stage_sample_id": "ep36747_t3_release_lift_before_release"
           },
           {
             "order": 5,
@@ -325,7 +325,7 @@
               "linear_speed_m_s",
               "angular_speed_rad_s"
             ],
-            "stage_sample_id": "ep36747_t3_return"
+            "stage_sample_id": "ep36747_t3_return_reverse_after_withdrawal"
           }
         ]
       }
@@ -385,7 +385,7 @@
               "jaw_alignment_cos",
               "jaw_half_opening_m"
             ],
-            "stage_sample_id": "ep36747_t4_approach"
+            "stage_sample_id": "ep36747_t4_approach_undershoot"
           },
           {
             "order": 2,
@@ -395,7 +395,7 @@
               "bilateral_contact",
               "rise_m"
             ],
-            "stage_sample_id": "ep36747_t4_grasp"
+            "stage_sample_id": "ep36747_t4_grasp_off_target_close"
           },
           {
             "order": 3,
@@ -406,7 +406,7 @@
               "floor_gap_m",
               "bilateral_contact"
             ],
-            "stage_sample_id": "ep36747_t4_insert"
+            "stage_sample_id": "ep36747_t4_insert_wrong_destination"
           },
           {
             "order": 4,
@@ -419,7 +419,7 @@
               "linear_speed_m_s",
               "angular_speed_rad_s"
             ],
-            "stage_sample_id": "ep36747_t4_release"
+            "stage_sample_id": "ep36747_t4_release_lift_before_release"
           },
           {
             "order": 5,
@@ -433,7 +433,7 @@
               "linear_speed_m_s",
               "angular_speed_rad_s"
             ],
-            "stage_sample_id": "ep36747_t4_return"
+            "stage_sample_id": "ep36747_t4_return_reverse_after_withdrawal"
           }
         ]
       }

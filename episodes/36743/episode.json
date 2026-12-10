@@ -1078,7 +1078,8 @@
                       }
                     }
                   },
-                  "remaining_object_stages_passed": true
+                  "remaining_object_stages_passed": true,
+                  "controls_consumed_from_next_stage": 0
                 },
                 "spatial_intervention_measurement": {
                   "axis_xy": [
@@ -1381,7 +1382,8 @@
                       }
                     }
                   },
-                  "remaining_object_stages_passed": true
+                  "remaining_object_stages_passed": true,
+                  "controls_consumed_from_next_stage": 0
                 },
                 "spatial_intervention_measurement": {
                   "axis_xy": [
@@ -1400,7 +1402,7 @@
             "goal": "抓住并抬升",
             "nominal_simulation_control_interval": [
               162,
-              225
+              269
             ],
             "input": {
               "rgb": "images/ep36743_t1_grasp_start.jpg",
@@ -1424,9 +1426,9 @@
             },
             "nominal": {
               "start_state_sha256": "b993f79735cfffd39012fb3ca466e6ab219d320ce04df5129cd615a75133f7cb",
-              "end_state_sha256": "5e6b47764efbaa5ceb46db76cb704fc6d88b9b8dc6e892f6c6cf20d190d9be42",
-              "steps": 63,
-              "duration_s": 2.1,
+              "end_state_sha256": "a762a1f32557ad185b2a1368c99b9db973e46d1c120a1f7617637347025fc6ef",
+              "steps": 107,
+              "duration_s": 3.566666666666667,
               "controls_key": "ep36743_t1_grasp_nominal_controls",
               "qpos_key": "ep36743_t1_grasp_nominal_qpos",
               "qvel_key": "ep36743_t1_grasp_nominal_qvel",
@@ -1440,13 +1442,13 @@
                   -0.10529051721096039,
                   -0.023654749616980553,
                   0.0009935346897691488,
-                  0.39343861357844934,
-                  1.7275704180262903,
-                  1.0883378101932184,
-                  -0.43686248560233354,
-                  0.17845596828594054,
-                  0.3179828214093058,
-                  0.032490076514168915
+                  0.3906918881305197,
+                  1.6475725069551388,
+                  1.383640429325651,
+                  -0.807950435469289,
+                  0.18059417990484686,
+                  0.3225725741322961,
+                  0.03250070291312682
                 ],
                 "world_state": {
                   "target_object": "cube",
@@ -1469,24 +1471,24 @@
                     }
                   ],
                   "held_by": null,
-                  "active_jaw_half_opening_m": 0.03188571225776818,
+                  "active_jaw_half_opening_m": 0.03187927886635286,
                   "object_xy_footprint_inside_bin": false,
-                  "object_bottom_gap_from_bin_floor_m": 0.032237060916040276,
-                  "grasp_point_distance_m": 0.0008232181811491201,
-                  "home_joint_max_error_rad": 1.6158535962365488,
+                  "object_bottom_gap_from_bin_floor_m": 0.12417047320480407,
+                  "grasp_point_distance_m": 0.0020396192691283753,
+                  "home_joint_max_error_rad": 1.5358556851653973,
                   "object_below_settling_speed_limits": false,
                   "epistemic_status": "derived_from_executed_simulation",
                   "object_xyz_m": [
-                    -0.14740473479263866,
-                    -0.06376884946992331,
-                    0.08987367844095977
+                    -0.1458121982017822,
+                    -0.06376676230723251,
+                    0.18355769566634195
                   ],
                   "gripper_xyz_m": [
-                    -0.14769085445646224,
-                    -0.06418988711208602,
-                    0.08552063362923018
+                    -0.146124385390098,
+                    -0.06399806177315445,
+                    0.18055996599761978
                   ],
-                  "object_rise_m": 0.037011798418146155,
+                  "object_rise_m": 0.13069581564352833,
                   "local_goal_passed": true,
                   "checks": {
                     "bilateral_contact": true,
@@ -1496,14 +1498,14 @@
               },
               "change": {
                 "object_translation_m": [
-                  0.0005994526734606487,
-                  -0.0004205638693444008,
-                  0.03701181252534202
+                  0.0021919892643171013,
+                  -0.0004184767066535977,
+                  0.1306958297507242
                 ],
                 "gripper_translation_m": [
-                  -0.00034302439304081944,
-                  -0.0005257468647944102,
-                  0.03564303869342175
+                  0.001223444673323415,
+                  -0.0003339215258628403,
+                  0.13068237106181135
                 ],
                 "floor_contact": [
                   false,
@@ -1533,8 +1535,8 @@
                 },
                 "rise_m": {
                   "passed": true,
-                  "minimum": 0.03160411609925254,
-                  "maximum": 0.037011798418146155,
+                  "minimum": 0.12811209755319158,
+                  "maximum": 0.13069581564352833,
                   "limits": {
                     "min": 0.03
                   }
@@ -1549,9 +1551,9 @@
                 "first_changed_control": 0,
                 "prediction_target": {
                   "start_state_sha256": "b993f79735cfffd39012fb3ca466e6ab219d320ce04df5129cd615a75133f7cb",
-                  "end_state_sha256": "a190ffa0e59acaad53f1ae3bef0d3572b0861ccada20d72ee642a46866e1f9f1",
-                  "steps": 63,
-                  "duration_s": 2.1,
+                  "end_state_sha256": "5901157db3fb70fc89e0877246defdfbb74695a9afea6687039ce1365aae46d6",
+                  "steps": 107,
+                  "duration_s": 3.566666666666667,
                   "controls_key": "ep36743_t1_grasp_no_close_wrong_controls",
                   "qpos_key": "ep36743_t1_grasp_no_close_wrong_qpos",
                   "qvel_key": "ep36743_t1_grasp_no_close_wrong_qvel",
@@ -1565,37 +1567,37 @@
                       -0.10529051721096039,
                       -0.023654749616980553,
                       0.0009935346897691488,
-                      0.3934350257515572,
-                      1.727175027579541,
-                      1.0886985795038335,
-                      -0.43661408125419926,
-                      0.17856411545074088,
-                      0.3179834899137131,
-                      0.04398411246456393
+                      0.3906726179159116,
+                      1.6471986837927541,
+                      1.383977275124318,
+                      -0.8077456493322862,
+                      0.18072602836223553,
+                      0.3225689452185411,
+                      0.0439856859832785
                     ],
                     "world_state": {
                       "target_object": "cube",
                       "active_arm": "right",
                       "relations": [],
                       "held_by": "none",
-                      "active_jaw_half_opening_m": 0.044003629561926355,
+                      "active_jaw_half_opening_m": 0.043999654130334395,
                       "object_xy_footprint_inside_bin": false,
-                      "object_bottom_gap_from_bin_floor_m": -0.004001211124574411,
-                      "grasp_point_distance_m": 0.03797976904176741,
-                      "home_joint_max_error_rad": 1.6154582057897995,
+                      "object_bottom_gap_from_bin_floor_m": -0.004001211413423918,
+                      "grasp_point_distance_m": 0.13301241591041194,
+                      "home_joint_max_error_rad": 1.5354818620030126,
                       "object_below_settling_speed_limits": true,
                       "epistemic_status": "derived_from_executed_simulation",
                       "object_xyz_m": [
-                        -0.14800418746451754,
-                        -0.06334828560053238,
-                        0.0528618653919481
+                        -0.14800418746341845,
+                        -0.06334828560050028,
+                        0.05286186510309612
                       ],
                       "gripper_xyz_m": [
-                        -0.1477441063650239,
-                        -0.06400638938734302,
-                        0.08583504163114972
+                        -0.1461343642478805,
+                        -0.06388999573491833,
+                        0.18086003463033928
                       ],
-                      "object_rise_m": -1.4630865512177404e-08,
+                      "object_rise_m": -1.4919717489236817e-08,
                       "local_goal_passed": false,
                       "checks": {
                         "bilateral_contact": false,
@@ -1605,14 +1607,14 @@
                   },
                   "change": {
                     "object_translation_m": [
-                      1.5817624987590762e-12,
-                      4.6532222519601874e-14,
-                      -5.236696493104986e-10
+                      2.6808555375623655e-12,
+                      7.863154571907671e-14,
+                      -8.125216263699109e-10
                     ],
                     "gripper_translation_m": [
-                      -0.0003962763016024662,
-                      -0.00034224914005140383,
-                      0.03595744669534129
+                      0.0012134658155409095,
+                      -0.0002258554876267138,
+                      0.13098243969453086
                     ],
                     "floor_contact": [
                       false,
@@ -1642,8 +1644,8 @@
                     },
                     "rise_m": {
                       "passed": false,
-                      "minimum": -1.4630865512177404e-08,
-                      "maximum": -1.2740654746490332e-08,
+                      "minimum": -1.4919717489236817e-08,
+                      "maximum": -1.4022775426947298e-08,
                       "limits": {
                         "min": 0.03
                       }
@@ -1667,37 +1669,37 @@
                       -0.10529051721096039,
                       -0.023654749616980553,
                       0.0009935346897691488,
-                      0.3934350257515572,
-                      1.727175027579541,
-                      1.0886985795038335,
-                      -0.43661408125419926,
-                      0.17856411545074088,
-                      0.3179834899137131,
-                      0.04398411246456393
+                      0.3906726179159116,
+                      1.6471986837927541,
+                      1.383977275124318,
+                      -0.8077456493322862,
+                      0.18072602836223553,
+                      0.3225689452185411,
+                      0.0439856859832785
                     ],
                     "world_state": {
                       "target_object": "cube",
                       "active_arm": "right",
                       "relations": [],
                       "held_by": "none",
-                      "active_jaw_half_opening_m": 0.044003629561926355,
+                      "active_jaw_half_opening_m": 0.043999654130334395,
                       "object_xy_footprint_inside_bin": false,
-                      "object_bottom_gap_from_bin_floor_m": -0.004001211124574411,
-                      "grasp_point_distance_m": 0.03797976904176741,
-                      "home_joint_max_error_rad": 1.6154582057897995,
+                      "object_bottom_gap_from_bin_floor_m": -0.004001211413423918,
+                      "grasp_point_distance_m": 0.13301241591041194,
+                      "home_joint_max_error_rad": 1.5354818620030126,
                       "object_below_settling_speed_limits": true,
                       "epistemic_status": "derived_from_executed_simulation",
                       "object_xyz_m": [
-                        -0.14800418746451754,
-                        -0.06334828560053238,
-                        0.0528618653919481
+                        -0.14800418746341845,
+                        -0.06334828560050028,
+                        0.05286186510309612
                       ],
                       "gripper_xyz_m": [
-                        -0.1477441063650239,
-                        -0.06400638938734302,
-                        0.08583504163114972
+                        -0.1461343642478805,
+                        -0.06388999573491833,
+                        0.18086003463033928
                       ],
-                      "object_rise_m": -1.4630865512177404e-08,
+                      "object_rise_m": -1.4919717489236817e-08,
                       "local_goal_passed": false,
                       "checks": {
                         "bilateral_contact": false,
@@ -1706,12 +1708,12 @@
                     }
                   },
                   "expert_action_description": "张开回退至抓取位，再闭合并抬升",
-                  "method": "retract_open_then_regrasp_x1",
+                  "method": "reopen_retrace_then_grasp_and_lift",
                   "executed": {
-                    "start_state_sha256": "a190ffa0e59acaad53f1ae3bef0d3572b0861ccada20d72ee642a46866e1f9f1",
-                    "end_state_sha256": "9b553be145f434871e585b07b28461e8272c4cab26b9c0b892df8db62cccc814",
-                    "steps": 139,
-                    "duration_s": 4.633333333333334,
+                    "start_state_sha256": "5901157db3fb70fc89e0877246defdfbb74695a9afea6687039ce1365aae46d6",
+                    "end_state_sha256": "761b9e6f665994939f4f769b807cbea35222c4eb81e10120efce92da0ccb0b59",
+                    "steps": 242,
+                    "duration_s": 8.066666666666666,
                     "controls_key": "ep36743_t1_grasp_no_close_repair_controls",
                     "qpos_key": "ep36743_t1_grasp_no_close_repair_qpos",
                     "qvel_key": "ep36743_t1_grasp_no_close_repair_qvel",
@@ -1725,13 +1727,13 @@
                         -0.10529051721096039,
                         -0.023654749616980553,
                         0.0009935346897691488,
-                        0.3934405396835556,
-                        1.727570607628398,
-                        1.0883376466194066,
-                        -0.43686248904876834,
-                        0.1784559169748242,
-                        0.3179828529131995,
-                        0.03249007597195824
+                        0.39069190131720344,
+                        1.647572454307222,
+                        1.3836404799442936,
+                        -0.8079503374860877,
+                        0.18059425372287,
+                        0.3225725855180839,
+                        0.032500703196737465
                       ],
                       "world_state": {
                         "target_object": "cube",
@@ -1754,24 +1756,24 @@
                           }
                         ],
                         "held_by": null,
-                        "active_jaw_half_opening_m": 0.03188571178046611,
+                        "active_jaw_half_opening_m": 0.0318792788463642,
                         "object_xy_footprint_inside_bin": false,
-                        "object_bottom_gap_from_bin_floor_m": 0.03221987943102898,
-                        "grasp_point_distance_m": 0.0008268409022448458,
-                        "home_joint_max_error_rad": 1.6158537858386566,
+                        "object_bottom_gap_from_bin_floor_m": 0.12417285791601004,
+                        "grasp_point_distance_m": 0.0020635077226215776,
+                        "home_joint_max_error_rad": 1.5358556325174806,
                         "object_below_settling_speed_limits": false,
                         "epistemic_status": "derived_from_executed_simulation",
                         "object_xyz_m": [
-                          -0.14740364546196694,
-                          -0.06382474874463692,
-                          0.08983698014991186
+                          -0.1458109897825516,
+                          -0.06382388027204106,
+                          0.18352789816037166
                         ],
                         "gripper_xyz_m": [
-                          -0.1476915965761252,
-                          -0.0641901946441211,
-                          0.08552049995798641
+                          -0.14612438947590115,
+                          -0.06399803084821903,
+                          0.18056001930103827
                         ],
-                        "object_rise_m": 0.036975100127098245,
+                        "object_rise_m": 0.13066601813755804,
                         "local_goal_passed": true,
                         "checks": {
                           "bilateral_contact": true,
@@ -1781,14 +1783,14 @@
                     },
                     "change": {
                       "object_translation_m": [
-                        0.0006005420025506081,
-                        -0.00047646314410454416,
-                        0.03697511475796376
+                        0.002193197680866843,
+                        -0.00047559467154077717,
+                        0.13066603305727553
                       ],
                       "gripper_translation_m": [
-                        5.250978889867475e-05,
-                        -0.00018380525677808013,
-                        -0.0003145416731633044
+                        9.974771979365249e-06,
+                        -0.00010803511330070847,
+                        -0.0003000153293010177
                       ],
                       "floor_contact": [
                         false,
@@ -1818,17 +1820,22 @@
                       },
                       "rise_m": {
                         "passed": true,
-                        "minimum": 0.03156735474094796,
-                        "maximum": 0.036975100127098245,
+                        "minimum": 0.12808227140271522,
+                        "maximum": 0.13066601813755804,
                         "limits": {
                           "min": 0.03
                         }
                       }
                     }
                   },
-                  "remaining_object_stages_passed": true
+                  "remaining_object_stages_passed": true,
+                  "controls_consumed_from_next_stage": 0
                 },
-                "spatial_intervention_measurement": null
+                "spatial_intervention_measurement": {
+                  "nominal_rise_m": 0.13069581564352833,
+                  "failure_rise_m": -1.4919717489236817e-08,
+                  "recovered_rise_m": 0.13066601813755804
+                }
               },
               {
                 "id": "ep36743_t1_grasp_late_close",
@@ -1837,9 +1844,9 @@
                 "first_changed_control": 0,
                 "prediction_target": {
                   "start_state_sha256": "b993f79735cfffd39012fb3ca466e6ab219d320ce04df5129cd615a75133f7cb",
-                  "end_state_sha256": "ced8262ba8ffc34eea4b0d6029cac69a953feeacae7105315b0cb22216859fa7",
-                  "steps": 63,
-                  "duration_s": 2.1,
+                  "end_state_sha256": "6ed983d0f29b46370f86833be437925160d6812f54c90339c9ddd2732afdd237",
+                  "steps": 107,
+                  "duration_s": 3.566666666666667,
                   "controls_key": "ep36743_t1_grasp_late_close_wrong_controls",
                   "qpos_key": "ep36743_t1_grasp_late_close_wrong_qpos",
                   "qvel_key": "ep36743_t1_grasp_late_close_wrong_qvel",
@@ -1853,37 +1860,37 @@
                       -0.10529051721096039,
                       -0.023654749616980553,
                       0.0009935346897691488,
-                      0.39342658868360075,
-                      1.6774182716859676,
-                      1.1996218766404663,
-                      -0.5968044350829335,
-                      0.17842364317962933,
-                      0.317912744860618,
-                      0.028950563528112327
+                      0.3906704931362686,
+                      1.6471985103839222,
+                      1.3839773714541581,
+                      -0.8077476755644492,
+                      0.18074898760535343,
+                      0.3225744726813161,
+                      0.029552227644988573
                     ],
                     "world_state": {
                       "target_object": "cube",
                       "active_arm": "right",
                       "relations": [],
                       "held_by": "none",
-                      "active_jaw_half_opening_m": 0.02885345142037906,
+                      "active_jaw_half_opening_m": 0.029513383490754795,
                       "object_xy_footprint_inside_bin": false,
-                      "object_bottom_gap_from_bin_floor_m": -0.004001211124574411,
-                      "grasp_point_distance_m": 0.07821235390816364,
-                      "home_joint_max_error_rad": 1.565701449896226,
+                      "object_bottom_gap_from_bin_floor_m": -0.004001211413423918,
+                      "grasp_point_distance_m": 0.13301301291852993,
+                      "home_joint_max_error_rad": 1.5354816885941807,
                       "object_below_settling_speed_limits": true,
                       "epistemic_status": "derived_from_executed_simulation",
                       "object_xyz_m": [
-                        -0.14800418746451754,
-                        -0.06334828560053238,
-                        0.0528618653919481
+                        -0.14800418746341845,
+                        -0.06334828560050028,
+                        0.05286186510309612
                       ],
                       "gripper_xyz_m": [
-                        -0.14766709353780713,
-                        -0.06424955057033988,
-                        0.1260682998650438
+                        -0.1461293628217059,
+                        -0.06388887193850429,
+                        0.18086056586606974
                       ],
-                      "object_rise_m": -1.4630865512177404e-08,
+                      "object_rise_m": -1.4919717489236817e-08,
                       "local_goal_passed": false,
                       "checks": {
                         "bilateral_contact": false,
@@ -1893,14 +1900,14 @@
                   },
                   "change": {
                     "object_translation_m": [
-                      1.5817624987590762e-12,
-                      4.6532222519601874e-14,
-                      -5.236696493104986e-10
+                      2.6808555375623655e-12,
+                      7.863154571907671e-14,
+                      -8.125216263699109e-10
                     ],
                     "gripper_translation_m": [
-                      -0.00031926347438571145,
-                      -0.0005854103230482632,
-                      0.07619070492923538
+                      0.0012184672417155096,
+                      -0.00022473169121267622,
+                      0.13098297093026132
                     ],
                     "floor_contact": [
                       false,
@@ -1930,8 +1937,8 @@
                     },
                     "rise_m": {
                       "passed": false,
-                      "minimum": -1.4630865512177404e-08,
-                      "maximum": -1.2740654746490332e-08,
+                      "minimum": -1.4919717489236817e-08,
+                      "maximum": -1.4022775426947298e-08,
                       "limits": {
                         "min": 0.03
                       }
@@ -1955,37 +1962,37 @@
                       -0.10529051721096039,
                       -0.023654749616980553,
                       0.0009935346897691488,
-                      0.39342658868360075,
-                      1.6774182716859676,
-                      1.1996218766404663,
-                      -0.5968044350829335,
-                      0.17842364317962933,
-                      0.317912744860618,
-                      0.028950563528112327
+                      0.3906704931362686,
+                      1.6471985103839222,
+                      1.3839773714541581,
+                      -0.8077476755644492,
+                      0.18074898760535343,
+                      0.3225744726813161,
+                      0.029552227644988573
                     ],
                     "world_state": {
                       "target_object": "cube",
                       "active_arm": "right",
                       "relations": [],
                       "held_by": "none",
-                      "active_jaw_half_opening_m": 0.02885345142037906,
+                      "active_jaw_half_opening_m": 0.029513383490754795,
                       "object_xy_footprint_inside_bin": false,
-                      "object_bottom_gap_from_bin_floor_m": -0.004001211124574411,
-                      "grasp_point_distance_m": 0.07821235390816364,
-                      "home_joint_max_error_rad": 1.565701449896226,
+                      "object_bottom_gap_from_bin_floor_m": -0.004001211413423918,
+                      "grasp_point_distance_m": 0.13301301291852993,
+                      "home_joint_max_error_rad": 1.5354816885941807,
                       "object_below_settling_speed_limits": true,
                       "epistemic_status": "derived_from_executed_simulation",
                       "object_xyz_m": [
-                        -0.14800418746451754,
-                        -0.06334828560053238,
-                        0.0528618653919481
+                        -0.14800418746341845,
+                        -0.06334828560050028,
+                        0.05286186510309612
                       ],
                       "gripper_xyz_m": [
-                        -0.14766709353780713,
-                        -0.06424955057033988,
-                        0.1260682998650438
+                        -0.1461293628217059,
+                        -0.06388887193850429,
+                        0.18086056586606974
                       ],
-                      "object_rise_m": -1.4630865512177404e-08,
+                      "object_rise_m": -1.4919717489236817e-08,
                       "local_goal_passed": false,
                       "checks": {
                         "bilateral_contact": false,
@@ -1994,12 +2001,12 @@
                     }
                   },
                   "expert_action_description": "先张开，下降重新抓取，再抬臂",
-                  "method": "reopen_lower_and_regrasp",
+                  "method": "reopen_retrace_then_grasp_and_lift",
                   "executed": {
-                    "start_state_sha256": "ced8262ba8ffc34eea4b0d6029cac69a953feeacae7105315b0cb22216859fa7",
-                    "end_state_sha256": "4777680990156065dccdf8de8d05b15e68ffbd05958c17a03bc67501edefcb03",
-                    "steps": 124,
-                    "duration_s": 4.133333333333334,
+                    "start_state_sha256": "6ed983d0f29b46370f86833be437925160d6812f54c90339c9ddd2732afdd237",
+                    "end_state_sha256": "5f91bb87cd983acc5e1ce399c593b02a3f5d3261e99e173caa1480dd17dbda44",
+                    "steps": 242,
+                    "duration_s": 8.066666666666666,
                     "controls_key": "ep36743_t1_grasp_late_close_repair_controls",
                     "qpos_key": "ep36743_t1_grasp_late_close_repair_qpos",
                     "qvel_key": "ep36743_t1_grasp_late_close_repair_qvel",
@@ -2013,13 +2020,13 @@
                         -0.10529051721096039,
                         -0.023654749616980553,
                         0.0009935346897691488,
-                        0.39344071660892804,
-                        1.727570631158165,
-                        1.0883376278034147,
-                        -0.4368624726517987,
-                        0.17845599272493967,
-                        0.31798286264361036,
-                        0.03249007552171513
+                        0.39069190131719783,
+                        1.6475724543072212,
+                        1.3836404799442943,
+                        -0.8079503374860864,
+                        0.18059425372287147,
+                        0.322572585518084,
+                        0.03250070319673749
                       ],
                       "world_state": {
                         "target_object": "cube",
@@ -2042,24 +2049,24 @@
                           }
                         ],
                         "held_by": null,
-                        "active_jaw_half_opening_m": 0.03188571132667674,
+                        "active_jaw_half_opening_m": 0.031879278846364226,
                         "object_xy_footprint_inside_bin": false,
-                        "object_bottom_gap_from_bin_floor_m": 0.032215098902341886,
-                        "grasp_point_distance_m": 0.0008250144208202521,
-                        "home_joint_max_error_rad": 1.6158538093684234,
+                        "object_bottom_gap_from_bin_floor_m": 0.12417285791648056,
+                        "grasp_point_distance_m": 0.0020635077223522666,
+                        "home_joint_max_error_rad": 1.5358556325174797,
                         "object_below_settling_speed_limits": false,
                         "epistemic_status": "derived_from_executed_simulation",
                         "object_xyz_m": [
-                          -0.1474029994851272,
-                          -0.06384318694631953,
-                          0.08982990930970887
+                          -0.1458109897825322,
+                          -0.06382388027283185,
+                          0.18352789816058082
                         ],
                         "gripper_xyz_m": [
-                          -0.14769165155029484,
-                          -0.06419021647850315,
-                          0.08552048825785907
+                          -0.14612438947589873,
+                          -0.0639980308482179,
+                          0.1805600193010392
                         ],
-                        "object_rise_m": 0.03696802928689526,
+                        "object_rise_m": 0.1306660181377672,
                         "local_goal_passed": true,
                         "checks": {
                           "bilateral_contact": true,
@@ -2069,14 +2076,14 @@
                     },
                     "change": {
                       "object_translation_m": [
-                        0.0006011879793903496,
-                        -0.0004949013457871548,
-                        0.03696804391776077
+                        0.002193197680886244,
+                        -0.00047559467233157515,
+                        0.1306660330574847
                       ],
                       "gripper_translation_m": [
-                        -2.4558012487713166e-05,
-                        5.933409183672689e-05,
-                        -0.040547811607184736
+                        4.973345807179896e-06,
+                        -0.00010915890971360809,
+                        -0.000300546565030535
                       ],
                       "floor_contact": [
                         false,
@@ -2106,29 +2113,36 @@
                       },
                       "rise_m": {
                         "passed": true,
-                        "minimum": 0.031560231277567366,
-                        "maximum": 0.03696802928689526,
+                        "minimum": 0.12808227140292394,
+                        "maximum": 0.1306660181377672,
                         "limits": {
                           "min": 0.03
                         }
                       }
                     }
                   },
-                  "remaining_object_stages_passed": true
+                  "remaining_object_stages_passed": true,
+                  "controls_consumed_from_next_stage": 0
                 },
                 "spatial_intervention_measurement": {
-                  "ee_above_cube_at_close_m": 0.07384341401271421,
-                  "executed_half_closure_m": 0.015141482448258935
+                  "nominal_rise_m": 0.13069581564352833,
+                  "failure_rise_m": -1.4919717489236817e-08,
+                  "recovered_rise_m": 0.1306660181377672,
+                  "ee_above_cube_at_close_m": 0.10271613792665552
                 }
               }
-            ]
+            ],
+            "lift_boundary": {
+              "added_controls": 44,
+              "max_horizontal_displacement_during_extension_m": 0.0015925379585632457
+            }
           },
           {
             "fork_id": "ep36743_t1_insert",
             "stage": "insert",
             "goal": "搬入并下降",
             "nominal_simulation_control_interval": [
-              225,
+              269,
               441
             ],
             "input": {
@@ -2141,21 +2155,21 @@
                 -0.10529051721096039,
                 -0.023654749616980553,
                 0.0009935346897691488,
-                0.39343861357844934,
-                1.7275704180262903,
-                1.0883378101932184,
-                -0.43686248560233354,
-                0.17845596828594054,
-                0.3179828214093058,
-                0.032490076514168915
+                0.3906918881305197,
+                1.6475725069551388,
+                1.383640429325651,
+                -0.807950435469289,
+                0.18059417990484686,
+                0.3225725741322961,
+                0.03250070291312682
               ],
-              "integration_state_sha256": "5e6b47764efbaa5ceb46db76cb704fc6d88b9b8dc6e892f6c6cf20d190d9be42"
+              "integration_state_sha256": "a762a1f32557ad185b2a1368c99b9db973e46d1c120a1f7617637347025fc6ef"
             },
             "nominal": {
-              "start_state_sha256": "5e6b47764efbaa5ceb46db76cb704fc6d88b9b8dc6e892f6c6cf20d190d9be42",
+              "start_state_sha256": "a762a1f32557ad185b2a1368c99b9db973e46d1c120a1f7617637347025fc6ef",
               "end_state_sha256": "33c391dfab63e1fc673547bb1d9ebee62ba01621f6f8b18dc62407dde5e3bf9f",
-              "steps": 216,
-              "duration_s": 7.2,
+              "steps": 172,
+              "duration_s": 5.733333333333333,
               "controls_key": "ep36743_t1_insert_nominal_controls",
               "qpos_key": "ep36743_t1_insert_nominal_qpos",
               "qvel_key": "ep36743_t1_insert_nominal_qvel",
@@ -2236,14 +2250,14 @@
               },
               "change": {
                 "object_translation_m": [
-                  0.34560739964626175,
-                  -0.02620902914973526,
-                  -0.03284503851409127
+                  0.3440148630554053,
+                  -0.026211116312426064,
+                  -0.12652905573947346
                 ],
                 "gripper_translation_m": [
-                  0.34675377890508596,
-                  -0.025487034451116053,
-                  -0.02743696624350278
+                  0.3451873098387217,
+                  -0.025678859790047623,
+                  -0.12247629861189238
                 ],
                 "floor_contact": [
                   false,
@@ -2295,12 +2309,12 @@
                 "id": "ep36743_t1_insert_insufficient_descent",
                 "intervention_family": "insufficient_descent",
                 "action_description": "搬到框上方但下降不足",
-                "first_changed_control": 144,
+                "first_changed_control": 100,
                 "prediction_target": {
-                  "start_state_sha256": "5e6b47764efbaa5ceb46db76cb704fc6d88b9b8dc6e892f6c6cf20d190d9be42",
+                  "start_state_sha256": "a762a1f32557ad185b2a1368c99b9db973e46d1c120a1f7617637347025fc6ef",
                   "end_state_sha256": "cb34e968ca671c884b58598e10cf543805610394c05a041b8412ddbfe27f3792",
-                  "steps": 216,
-                  "duration_s": 7.2,
+                  "steps": 172,
+                  "duration_s": 5.733333333333333,
                   "controls_key": "ep36743_t1_insert_insufficient_descent_wrong_controls",
                   "qpos_key": "ep36743_t1_insert_insufficient_descent_wrong_qpos",
                   "qvel_key": "ep36743_t1_insert_insufficient_descent_wrong_qvel",
@@ -2381,14 +2395,14 @@
                   },
                   "change": {
                     "object_translation_m": [
-                      0.3449750023151873,
-                      -0.026147072384979556,
-                      0.08460104165489225
+                      0.34338246572433084,
+                      -0.02614915954767036,
+                      -0.009082975570489926
                     ],
                     "gripper_translation_m": [
-                      0.3465810646508422,
-                      -0.025413484040811507,
-                      0.09113790807682076
+                      0.345014595584478,
+                      -0.025605309379743077,
+                      -0.003901424291568839
                     ],
                     "floor_contact": [
                       false,
@@ -2657,7 +2671,8 @@
                       }
                     }
                   },
-                  "remaining_object_stages_passed": true
+                  "remaining_object_stages_passed": true,
+                  "controls_consumed_from_next_stage": 0
                 },
                 "spatial_intervention_measurement": null
               },
@@ -2665,12 +2680,12 @@
                 "id": "ep36743_t1_insert_wrong_destination",
                 "intervention_family": "wrong_destination",
                 "action_description": "持物搬运途中折返",
-                "first_changed_control": 75,
+                "first_changed_control": 31,
                 "prediction_target": {
-                  "start_state_sha256": "5e6b47764efbaa5ceb46db76cb704fc6d88b9b8dc6e892f6c6cf20d190d9be42",
+                  "start_state_sha256": "a762a1f32557ad185b2a1368c99b9db973e46d1c120a1f7617637347025fc6ef",
                   "end_state_sha256": "979aae27a42ac65c4c522e3b3901b3904d8e68fbab6bae0b70b59e5fbf730566",
-                  "steps": 216,
-                  "duration_s": 7.2,
+                  "steps": 172,
+                  "duration_s": 5.733333333333333,
                   "controls_key": "ep36743_t1_insert_wrong_destination_wrong_controls",
                   "qpos_key": "ep36743_t1_insert_wrong_destination_wrong_qpos",
                   "qvel_key": "ep36743_t1_insert_wrong_destination_wrong_qvel",
@@ -2741,14 +2756,14 @@
                   },
                   "change": {
                     "object_translation_m": [
-                      0.00013855329624931634,
-                      -0.0017820856590250594,
-                      -0.004581863333808167
+                      -0.0014539832946071363,
+                      -0.0017841728217158626,
+                      -0.09826588055919035
                     ],
                     "gripper_translation_m": [
-                      7.712806129303584e-05,
-                      -0.0001826371471418814,
-                      0.0018367524032945615
+                      -0.0014893410050711986,
+                      -0.00037446248607345134,
+                      -0.09320257996509504
                     ],
                     "floor_contact": [
                       false,
@@ -3008,7 +3023,8 @@
                       }
                     }
                   },
-                  "remaining_object_stages_passed": true
+                  "remaining_object_stages_passed": true,
+                  "controls_consumed_from_next_stage": 0
                 },
                 "spatial_intervention_measurement": null
               }
@@ -3581,7 +3597,8 @@
                       }
                     }
                   },
-                  "remaining_object_stages_passed": true
+                  "remaining_object_stages_passed": true,
+                  "controls_consumed_from_next_stage": 0
                 },
                 "spatial_intervention_measurement": null
               },
@@ -3978,7 +3995,8 @@
                       }
                     }
                   },
-                  "remaining_object_stages_passed": true
+                  "remaining_object_stages_passed": true,
+                  "controls_consumed_from_next_stage": 0
                 },
                 "spatial_intervention_measurement": null
               }
@@ -4549,7 +4567,8 @@
                       }
                     }
                   },
-                  "remaining_object_stages_passed": true
+                  "remaining_object_stages_passed": true,
+                  "controls_consumed_from_next_stage": 0
                 },
                 "spatial_intervention_measurement": null
               },
@@ -4934,7 +4953,8 @@
                       }
                     }
                   },
-                  "remaining_object_stages_passed": true
+                  "remaining_object_stages_passed": true,
+                  "controls_consumed_from_next_stage": 0
                 },
                 "spatial_intervention_measurement": null
               }
@@ -17864,7 +17884,11 @@
           }
         ]
       }
-    ]
+    ],
+    "lift_boundary_refinement": {
+      "operation": 1,
+      "source_rollouts_sha256": "659f416fa18016595b5fac9fc3072238f5ff79b0f4e523993ea52d5fe0ca5dd2"
+    }
   },
   "trajectory_arrays": "trajectories.npz",
   "training_examples": "examples.json",

@@ -10,16 +10,16 @@
   "trajectory_arrays": "continuations.npz",
   "duration_convention": "30 Hz, arrays hold post-action states",
   "comparison_condition": "identical remaining commands from each alternate start state",
-  "source_archive_sha256": "d41253674b9ac90279c5a4eb51fca115fcf4cd2146b2ffcf9a75d34aa0e60f22",
+  "source_archive_sha256": "659f416fa18016595b5fac9fc3072238f5ff79b0f4e523993ea52d5fe0ca5dd2",
   "scene_sha256": "9a13076e0ada11c400ec6d242911bcabe3842c0a014ff18fb83781b858bedbc1",
   "without_recovery": {
     "object_task_passed": false,
     "suffix": [
       {
         "stage": "insert",
-        "start_state_sha256": "a190ffa0e59acaad53f1ae3bef0d3572b0861ccada20d72ee642a46866e1f9f1",
+        "start_state_sha256": "5901157db3fb70fc89e0877246defdfbb74695a9afea6687039ce1365aae46d6",
         "valid": true,
-        "peak_penetration_m": 0.0017662181074897688,
+        "peak_penetration_m": 1.2116394225332748e-06,
         "goal": {
           "passed": false,
           "checks": {
@@ -33,8 +33,8 @@
             },
             "floor_gap_m": {
               "passed": false,
-              "minimum": -0.004001211674262248,
-              "maximum": -0.004001211674262248,
+              "minimum": -0.004001202017828963,
+              "maximum": -0.004001168902566882,
               "limits": {
                 "min": -0.003,
                 "max": 0.008
@@ -52,30 +52,30 @@
         },
         "terminal_observation": {
           "ee_xyz_m": [
-            0.19926014403255327,
-            -0.0899675183451345,
-            0.05788731200701702
+            0.19926014403254919,
+            -0.0899675183451235,
+            0.05788731200701673
           ],
           "object_xyz_m": [
-            -0.14943277505200175,
-            -0.0730280318264641,
-            0.05286186484225676
+            -0.14800418745530713,
+            -0.06334828560025813,
+            0.052861874498757885
           ],
-          "grasp_distance_m": 0.349248060286779,
-          "jaw_alignment_cos": 0.9995628754112368,
-          "jaw_half_opening_m": 0.027868425737766652,
-          "rise_m": -1.5180556853233718e-08,
+          "grasp_distance_m": 0.3484273365751675,
+          "jaw_alignment_cos": 0.9995267933567815,
+          "jaw_half_opening_m": 0.027868425754473118,
+          "rise_m": -5.524055726735533e-09,
           "bilateral_contact": false,
           "robot_object_contact": false,
           "inside_bin": false,
-          "floor_gap_m": -0.004001211674262248,
+          "floor_gap_m": -0.004001202017828963,
           "floor_contact": false,
-          "target_xy_error_m": 0.3487808175485759,
-          "linear_speed_m_s": 7.676073126158415e-16,
-          "angular_speed_rad_s": 1.243136909448539e-15,
-          "home_error_rad": 1.9348411216255923
+          "target_xy_error_m": 0.3479564262400167,
+          "linear_speed_m_s": 2.1994635031837406e-07,
+          "angular_speed_rad_s": 4.699508362580563e-11,
+          "home_error_rad": 1.9348411216255932
         },
-        "end_state_sha256": "6de144ee41a73331ee702f2260ae427fad325ca852dfb3340c6ba075c09a4d2e",
+        "end_state_sha256": "679465c4ca09e8a0746f67ea4cc2546dccd9145b7942ea6ac3021a68392843ea",
         "rgb": "without_recovery_insert.jpg",
         "qpos_key": "without_recovery_insert_qpos",
         "qvel_key": "without_recovery_insert_qvel",
@@ -83,7 +83,7 @@
       },
       {
         "stage": "release",
-        "start_state_sha256": "6de144ee41a73331ee702f2260ae427fad325ca852dfb3340c6ba075c09a4d2e",
+        "start_state_sha256": "679465c4ca09e8a0746f67ea4cc2546dccd9145b7942ea6ac3021a68392843ea",
         "valid": true,
         "peak_penetration_m": 1.2116376319586272e-06,
         "goal": {
@@ -115,16 +115,16 @@
             },
             "linear_speed_m_s": {
               "passed": true,
-              "minimum": 7.720860297954855e-16,
-              "maximum": 7.833427341623555e-16,
+              "minimum": 3.96696164741594e-08,
+              "maximum": 4.3502562566744477e-07,
               "limits": {
                 "max": 0.03
               }
             },
             "angular_speed_rad_s": {
               "passed": true,
-              "minimum": 8.712150097489041e-16,
-              "maximum": 1.0667842238739146e-15,
+              "minimum": 2.0035408762153212e-11,
+              "maximum": 1.736675529896542e-09,
               "limits": {
                 "max": 0.15
               }
@@ -138,25 +138,25 @@
             0.05816993834988937
           ],
           "object_xyz_m": [
-            -0.14943277505200175,
-            -0.0730280318264641,
-            0.05286186484225676
+            -0.1480041874469775,
+            -0.06334828560000674,
+            0.05286188407024337
           ],
-          "grasp_distance_m": 0.34939202085321985,
-          "jaw_alignment_cos": 0.9995696194193574,
+          "grasp_distance_m": 0.34856872768827635,
+          "jaw_alignment_cos": 0.999519800570332,
           "jaw_half_opening_m": 0.04387594520921964,
-          "rise_m": -1.5180556853233718e-08,
+          "rise_m": 4.047429759401755e-09,
           "bilateral_contact": false,
           "robot_object_contact": false,
           "inside_bin": false,
-          "floor_gap_m": -0.004001211674262248,
+          "floor_gap_m": -0.004001192447601984,
           "floor_contact": false,
-          "target_xy_error_m": 0.3487808175485759,
-          "linear_speed_m_s": 7.833427341623555e-16,
-          "angular_speed_rad_s": 9.16415294395327e-16,
+          "target_xy_error_m": 0.3479564262317304,
+          "linear_speed_m_s": 4.3502562566744477e-07,
+          "angular_speed_rad_s": 9.111013110753601e-10,
           "home_error_rad": 1.9346453594622717
         },
-        "end_state_sha256": "6fc9c3094b341f68ad80103c22ced68c72fbba052b27f40edac13b10f3ed4e87",
+        "end_state_sha256": "ad9d60be6806ba8e67e575326d086b666dedf3d3d6f383cb1dc2769d494efd06",
         "rgb": "without_recovery_release.jpg",
         "qpos_key": "without_recovery_release_qpos",
         "qvel_key": "without_recovery_release_qvel",
@@ -164,7 +164,7 @@
       },
       {
         "stage": "return",
-        "start_state_sha256": "6fc9c3094b341f68ad80103c22ced68c72fbba052b27f40edac13b10f3ed4e87",
+        "start_state_sha256": "ad9d60be6806ba8e67e575326d086b666dedf3d3d6f383cb1dc2769d494efd06",
         "valid": true,
         "peak_penetration_m": 1.211673890479136e-06,
         "goal": {
@@ -204,16 +204,16 @@
             },
             "linear_speed_m_s": {
               "passed": true,
-              "minimum": 7.629431425772208e-16,
-              "maximum": 7.766636471349911e-16,
+              "minimum": 6.897823642859358e-09,
+              "maximum": 8.472995398076316e-07,
               "limits": {
                 "max": 0.03
               }
             },
             "angular_speed_rad_s": {
               "passed": true,
-              "minimum": 9.035386342316758e-16,
-              "maximum": 1.0499920970415098e-15,
+              "minimum": 7.620030558919086e-12,
+              "maximum": 1.0791759505286267e-09,
               "limits": {
                 "max": 0.15
               }
@@ -227,25 +227,25 @@
             0.22780066435572252
           ],
           "object_xyz_m": [
-            -0.14943277505200175,
-            -0.0730280318264641,
-            0.05286186484225676
+            -0.14800418741838445,
+            -0.06334828559914346,
+            0.05286187416886373
           ],
-          "grasp_distance_m": 0.29700806373903055,
-          "jaw_alignment_cos": 0.9335035072664911,
+          "grasp_distance_m": 0.30072857419346105,
+          "jaw_alignment_cos": 0.9123678660768113,
           "jaw_half_opening_m": 0.04399989863344668,
-          "rise_m": -1.5180556853233718e-08,
+          "rise_m": -5.8539498803966694e-09,
           "bilateral_contact": false,
           "robot_object_contact": false,
           "inside_bin": false,
-          "floor_gap_m": -0.004001211674262248,
+          "floor_gap_m": -0.0040012023478947015,
           "floor_contact": false,
-          "target_xy_error_m": 0.3487808175485759,
-          "linear_speed_m_s": 7.766636471349911e-16,
-          "angular_speed_rad_s": 1.012657165651985e-15,
+          "target_xy_error_m": 0.34795642620328593,
+          "linear_speed_m_s": 2.124226226452806e-07,
+          "angular_speed_rad_s": 1.6590332222526603e-10,
           "home_error_rad": 0.00050107154943696
         },
-        "end_state_sha256": "e7852bb1fa7e33c4dc7fe132e782da50b34d48a959f22e790c17efc29aa31364",
+        "end_state_sha256": "c865aca851a87c18f98ef2e4c6e67c851314f8e64ae15dbe4157947a4e294869",
         "rgb": "without_recovery_return.jpg",
         "qpos_key": "without_recovery_return_qpos",
         "qvel_key": "without_recovery_return_qvel",
@@ -258,9 +258,9 @@
     "suffix": [
       {
         "stage": "insert",
-        "start_state_sha256": "9b553be145f434871e585b07b28461e8272c4cab26b9c0b892df8db62cccc814",
+        "start_state_sha256": "761b9e6f665994939f4f769b807cbea35222c4eb81e10120efce92da0ccb0b59",
         "valid": true,
-        "peak_penetration_m": 0.0003933124072157903,
+        "peak_penetration_m": 0.00039331242435901873,
         "goal": {
           "passed": true,
           "checks": {
@@ -274,8 +274,8 @@
             },
             "floor_gap_m": {
               "passed": true,
-              "minimum": -6.405036683828497e-05,
-              "maximum": -6.111086030816809e-05,
+              "minimum": -6.400983713665542e-05,
+              "maximum": -6.107692691516287e-05,
               "limits": {
                 "min": -0.003,
                 "max": 0.008
@@ -293,30 +293,30 @@
         },
         "terminal_observation": {
           "ee_xyz_m": [
-            0.19906243562752443,
-            -0.08967961039317851,
-            0.058078748315780665
+            0.19906240007115675,
+            -0.08967978814164462,
+            0.058078375421247885
           ],
           "object_xyz_m": [
-            0.19815194951452894,
-            -0.08998035383460476,
-            0.056984835476990105
+            0.19815058661195825,
+            -0.08998052680391412,
+            0.056984360649238765
           ],
-          "grasp_distance_m": 0.006168890116244164,
-          "jaw_alignment_cos": 0.9999997070710801,
-          "jaw_half_opening_m": 0.031878336942723816,
-          "rise_m": 0.004122955454176493,
+          "grasp_distance_m": 0.006169186621332225,
+          "jaw_alignment_cos": 0.999999706555606,
+          "jaw_half_opening_m": 0.03187833656678561,
+          "rise_m": 0.004122480626425153,
           "bilateral_contact": true,
           "robot_object_contact": true,
           "inside_bin": true,
-          "floor_gap_m": -6.111086030816809e-05,
+          "floor_gap_m": -6.107692691516287e-05,
           "floor_contact": true,
-          "target_xy_error_m": 0.0008056650005366626,
-          "linear_speed_m_s": 0.0009202892309839258,
-          "angular_speed_rad_s": 0.007311831515758327,
-          "home_error_rad": 1.934589394133357
+          "target_xy_error_m": 0.0008070360821761457,
+          "linear_speed_m_s": 0.0009201062522850627,
+          "angular_speed_rad_s": 0.007297027005928166,
+          "home_error_rad": 1.9345900622005319
         },
-        "end_state_sha256": "ef00b7b982f49450733e651dce2fb316ad4b47851a26c180f8ba1dc5c741f6d5",
+        "end_state_sha256": "c8b688edd33c79d15d15699145c07a0212a27ed105dc05dd4c7c3b520a330f7e",
         "rgb": "after_recovery_insert.jpg",
         "qpos_key": "after_recovery_insert_qpos",
         "qvel_key": "after_recovery_insert_qvel",
@@ -324,9 +324,9 @@
       },
       {
         "stage": "release",
-        "start_state_sha256": "ef00b7b982f49450733e651dce2fb316ad4b47851a26c180f8ba1dc5c741f6d5",
+        "start_state_sha256": "c8b688edd33c79d15d15699145c07a0212a27ed105dc05dd4c7c3b520a330f7e",
         "valid": true,
-        "peak_penetration_m": 0.0003836800414101285,
+        "peak_penetration_m": 0.00038367751859383863,
         "goal": {
           "passed": true,
           "checks": {
@@ -356,16 +356,16 @@
             },
             "linear_speed_m_s": {
               "passed": true,
-              "minimum": 1.840452789609492e-15,
-              "maximum": 2.010394523066723e-14,
+              "minimum": 1.84204913868271e-15,
+              "maximum": 2.0140865937325817e-14,
               "limits": {
                 "max": 0.03
               }
             },
             "angular_speed_rad_s": {
               "passed": true,
-              "minimum": 2.6311514064650012e-14,
-              "maximum": 5.276819112026712e-13,
+              "minimum": 2.6397887333527758e-14,
+              "maximum": 5.281894113964234e-13,
               "limits": {
                 "max": 0.15
               }
@@ -374,30 +374,30 @@
         },
         "terminal_observation": {
           "ee_xyz_m": [
-            0.19939651280099846,
-            -0.08988034490923595,
-            0.0581691966913558
+            0.19939651394601846,
+            -0.08988034754126804,
+            0.05816919422953529
           ],
           "object_xyz_m": [
-            0.19834508078004612,
-            -0.08993799056134416,
-            0.05680489166464352
+            0.19834372704029168,
+            -0.08993810594507005,
+            0.056804891664643545
           ],
-          "grasp_distance_m": 0.0064508302402811754,
-          "jaw_alignment_cos": 0.9999997663649094,
-          "jaw_half_opening_m": 0.04387594540816311,
-          "rise_m": 0.003943011641829905,
+          "grasp_distance_m": 0.0064510497936046875,
+          "jaw_alignment_cos": 0.9999997664583524,
+          "jaw_half_opening_m": 0.043875945408025384,
+          "rise_m": 0.003943011641829933,
           "bilateral_contact": false,
           "robot_object_contact": false,
           "inside_bin": true,
-          "floor_gap_m": -5.8184851875510424e-05,
+          "floor_gap_m": -5.8184851875503485e-05,
           "floor_contact": true,
-          "target_xy_error_m": 0.0006080328806195023,
-          "linear_speed_m_s": 1.840452789609492e-15,
-          "angular_speed_rad_s": 2.6311514064650012e-14,
-          "home_error_rad": 1.9346495967127648
+          "target_xy_error_m": 0.0006093852837119346,
+          "linear_speed_m_s": 1.84204913868271e-15,
+          "angular_speed_rad_s": 2.6397887333527758e-14,
+          "home_error_rad": 1.9346496002788962
         },
-        "end_state_sha256": "b21b67196395fbcdbade3d358a2566741b4816718e0083430c0bc0a803913aa9",
+        "end_state_sha256": "15cf567909d72de9a84468932a8d5276884b3edb306eeae20e3cb110c948dbbf",
         "rgb": "after_recovery_release.jpg",
         "qpos_key": "after_recovery_release_qpos",
         "qvel_key": "after_recovery_release_qvel",
@@ -405,7 +405,7 @@
       },
       {
         "stage": "return",
-        "start_state_sha256": "b21b67196395fbcdbade3d358a2566741b4816718e0083430c0bc0a803913aa9",
+        "start_state_sha256": "15cf567909d72de9a84468932a8d5276884b3edb306eeae20e3cb110c948dbbf",
         "valid": true,
         "peak_penetration_m": 2.9092425937755212e-05,
         "goal": {
@@ -414,7 +414,7 @@
             "home_error_rad": {
               "passed": true,
               "minimum": 0.00050107154943696,
-              "maximum": 0.001030979888786615,
+              "maximum": 0.0010309798887866012,
               "limits": {
                 "max": 0.025
               }
@@ -445,16 +445,16 @@
             },
             "linear_speed_m_s": {
               "passed": true,
-              "minimum": 1.6446121604978118e-15,
-              "maximum": 1.656415060194054e-15,
+              "minimum": 1.6454938343925593e-15,
+              "maximum": 1.6594523610472702e-15,
               "limits": {
                 "max": 0.03
               }
             },
             "angular_speed_rad_s": {
               "passed": true,
-              "minimum": 8.511728291694663e-16,
-              "maximum": 1.1081988548800036e-15,
+              "minimum": 8.920244511796098e-16,
+              "maximum": 1.1416504388942153e-15,
               "limits": {
                 "max": 0.15
               }
@@ -468,25 +468,25 @@
             0.22780066435572252
           ],
           "object_xyz_m": [
-            0.19834508078004612,
-            -0.08993799056134416,
-            0.05680489166464352
+            0.19834372704029168,
+            -0.08993810594507005,
+            0.056804891664643545
           ],
-          "grasp_distance_m": 0.2646934095921387,
-          "jaw_alignment_cos": 0.9234054906215761,
+          "grasp_distance_m": 0.26469255826093235,
+          "jaw_alignment_cos": 0.9234055401633817,
           "jaw_half_opening_m": 0.04399989863344669,
-          "rise_m": 0.003943011641829905,
+          "rise_m": 0.003943011641829933,
           "bilateral_contact": false,
           "robot_object_contact": false,
           "inside_bin": true,
           "floor_gap_m": -5.818485187545491e-05,
           "floor_contact": true,
-          "target_xy_error_m": 0.0006080328806195023,
-          "linear_speed_m_s": 1.6494452157548274e-15,
-          "angular_speed_rad_s": 1.1081988548800036e-15,
+          "target_xy_error_m": 0.0006093852837119346,
+          "linear_speed_m_s": 1.6594523610472702e-15,
+          "angular_speed_rad_s": 1.1416504388942153e-15,
           "home_error_rad": 0.00050107154943696
         },
-        "end_state_sha256": "add8049f508ab08d789c565d0c382917d82eda9fcbe27d62f1e24aa5ae65ffe9",
+        "end_state_sha256": "b4f60f03a81fe0d50e11b5abd1a1a2f216673c00278906ec646f6188a996d19e",
         "rgb": "after_recovery_return.jpg",
         "qpos_key": "after_recovery_return_qpos",
         "qvel_key": "after_recovery_return_qvel",

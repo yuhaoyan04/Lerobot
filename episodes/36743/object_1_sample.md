@@ -1,285 +1,575 @@
-# FineART 36743 · 第一枚骰子的完整五阶段数据
+# FineART 36743 · 第一枚骰子的完整五阶段样本
 
-任务是把右侧大紫色骰子放进容器，释放后让机械臂回位。数据包括一段真实示教、五条连续正常仿真阶段、十条同起点反事实及对应的十条恢复轨迹。
+目标是将右侧大紫色骰子放入容器，松开夹爪并回位。这个完整任务样本含一段真机示教。仿真中的每个阶段各有一条正常动作、一条同起点的错误动作，以及从实际失败末态开始的恢复。
 
-[完整结构化 JSON](object_1_sample.json) · [带状态证据和数组键的轨迹 JSON](episode.json) · [完整 30 Hz 动作与状态](trajectories.npz)
+[完整任务 JSON](object_1_sample.json) · [阶段与候选库 JSON](episode.json) · [30 Hz 动作和状态](trajectories.npz)
 
-## 真实示教
+## 真机示教
 
-源片段动作帧为 **[159, 621)**，末端观测帧为 621，时长 15.40 秒。原始任务标注为 *Put the right big violet dice into the green bin*。实拍和仿真按第一枚骰子的交互关联，各自使用独立时间轴。
+源动作帧为 **[159, 621)**，末端观测为 621，时长 15.40 秒。真机与仿真通过物体交互对应，各自使用独立时间轴。
 
 ![第一枚骰子的完整真实示教](real_object_1.gif)
 
-| 帧 159 · 5.30 s | 帧 274 · 9.13 s | 帧 390 · 13.00 s |
+| 源帧 159 · 5.30 s | 源帧 274 · 9.13 s | 源帧 390 · 13.00 s |
 | --- | --- | --- |
-| ![实拍帧 159](images/real_00159.jpg) | ![实拍帧 274](images/real_00274.jpg) | ![实拍帧 390](images/real_00390.jpg) |
+| ![真机关键帧](images/real_00159.jpg) | ![真机关键帧](images/real_00274.jpg) | ![真机关键帧](images/real_00390.jpg) |
 
-| 帧 505 · 16.83 s | 帧 621 · 20.70 s |
+| 源帧 505 · 16.83 s | 源帧 621 · 20.70 s |
 | --- | --- |
-| ![实拍帧 505](images/real_00505.jpg) | ![实拍帧 621](images/real_00621.jpg) |
+| ![真机关键帧](images/real_00505.jpg) | ![真机关键帧](images/real_00621.jpg) |
 
-## 完整仿真回放
+## 仿真五阶段数据
 
-左列是连续正常执行。中列和右列在抓取阶段从同一个夹空末态出发，分别直接继续和先恢复再继续。两路最终均回位，中列骰子留在桌面，右列骰子稳定在框底。
-
-![五阶段完整回放，正常、夹空后继续、夹空后恢复再继续](full_object_comparison/full_object_comparison.gif)
-
-## 五阶段图文数据
-
-每个阶段的正常分支和两个反事实从同一仿真初态出发。恢复从对应失败末态连续执行。位移以各分支自己的起点为基准，使用仿真世界坐标 XYZ。表中的失败项来自阶段收尾窗口的物理检查。
+位移按仿真世界 XYZ 轴表示。正常和错误动作以共同初态为起点，恢复以对应失败末态为起点。
 
 ### 1 · 靠近并对准
 
 正常动作是朝骰子的抓取位置移动，保持夹爪张开并对准。正常仿真动作区间为 `[30, 162)`。
 
+**错误动作** · 横向偏离目标。
+
+**恢复动作** · 退回偏离前的位置，再对准抓取点。
+
 | 共同起点 | 正常末态 |
 | --- | --- |
-| ![阶段共同起点](images/ep36743_t1_approach_start.jpg) | ![正常动作的末态](images/ep36743_t1_approach_nominal.jpg) |
+| ![共享初始状态](images/ep36743_t1_approach_start.jpg) | ![正常动作后的状态](images/ep36743_t1_approach_nominal.jpg) |
 
-**反事实 1** · 横向偏离目标。恢复动作是退回偏离前的位置，再对准抓取点。
-
-沿名义接近轴偏差 -55.0 mm · 垂直于接近轴的水平偏差 95.0 mm。
-
-| 错误 1 · 实际失败末态 | 恢复 1 · 实际执行末态 |
+| 错误末态 | 从错误末态恢复后的画面 |
 | --- | --- |
-| ![错误 1 的末态](images/ep36743_t1_approach_wrong_direction_wrong.jpg) | ![恢复 1 的末态](images/ep36743_t1_approach_wrong_direction_repair.jpg) |
+| ![错误动作后的状态](images/ep36743_t1_approach_wrong_direction_wrong.jpg) | ![恢复后的状态](images/ep36743_t1_approach_wrong_direction_repair.jpg) |
 
-**反事实 2** · 沿接近方向越过目标。恢复动作是沿偏移路径退回，再到达抓取点。
-
-沿名义接近轴偏差 74.8 mm · 垂直于接近轴的水平偏差 0.3 mm。
-
-| 错误 2 · 实际失败末态 | 恢复 2 · 实际执行末态 |
-| --- | --- |
-| ![错误 2 的末态](images/ep36743_t1_approach_overshoot_wrong.jpg) | ![恢复 2 的末态](images/ep36743_t1_approach_overshoot_repair.jpg) |
-
-| 轨迹 | 本段起点 | 动作步数 / 时长 | 骰子位移 XYZ（mm） | 夹爪位移 XYZ（mm） | 双侧接触 / 框内 / 接触框底 | 未通过的判据 |
-| --- | --- | --- | --- | --- | --- | --- |
-| 正常 | 共同起点 | 132 / 4.40 s | (0.00, 0.00, 0.00) | (-189.44, 147.55, -177.92) | 否 / 否 / 否 | 全部通过 |
-| 错误 1 | 共同起点 | 132 / 4.40 s | (0.00, 0.00, 0.00) | (-141.74, 48.62, -142.93) | 否 / 否 / 否 | 夹爪到抓取点的距离 |
-| 恢复 1 | 错误 1 末态 | 96 / 3.20 s | (0.00, 0.00, 0.00) | (-47.69, 98.93, -34.99) | 否 / 否 / 否 | 全部通过 |
-| 错误 2 | 共同起点 | 132 / 4.40 s | (0.00, 0.00, 0.00) | (-264.09, 152.86, -132.80) | 否 / 否 / 否 | 夹爪到抓取点的距离 |
-| 恢复 2 | 错误 2 末态 | 96 / 3.20 s | (0.00, 0.00, 0.00) | (74.66, -5.31, -45.12) | 否 / 否 / 否 | 全部通过 |
+| 轨迹 | 本段起点 | 步数 / 时长 | 骰子位移 XYZ（mm） | 夹爪位移 XYZ（mm） | 阶段判据 |
+| --- | --- | --- | --- | --- | --- |
+| 正常 | 共同初态 | 132 / 4.40 s | (0.0, 0.0, 0.0) | (-189.4, 147.5, -177.9) | 通过 |
+| 错误 | 共同初态 | 132 / 4.40 s | (0.0, 0.0, 0.0) | (-141.7, 48.6, -142.9) | 未通过 · 抓取点距离 |
+| 恢复 | 错误末态 | 96 / 3.20 s | (0.0, 0.0, 0.0) | (-47.7, 98.9, -35.0) | 通过 |
 
 <details>
-<summary>完整判据与数值轨迹索引</summary>
+<summary>数值轨迹索引和检查条件</summary>
 
-分叉组 `ep36743_t1_approach`，共同起始积分状态 SHA-256 `924bf7dd1e068e624b6e5d5bd091d15c77d9a8f5f5363783060a56c3b6880a3e`。
+分叉组 `ep36743_t1_approach`，反事实样本 `ep36743_t1_approach_wrong_direction`。
 
-| 轨迹 | 物理量 | 要求 | 窗口最小值 | 窗口最大值 | 检查 |
-| --- | --- | --- | --- | --- | --- |
-| 正常 | 夹爪到抓取点的距离 | ≤ 18 mm | 2.1433 mm | 7.56027 mm | 通过 |
-| 正常 | 夹爪对齐余弦 | ≥ 0.97 | 0.999996 | 0.999997 | 通过 |
-| 正常 | 夹爪半开口 | ≥ 39 mm | 43.9894 mm | 43.9987 mm | 通过 |
-| 错误 1 | 夹爪到抓取点的距离 | ≤ 18 mm | 116.432 mm | 116.446 mm | 失败 |
-| 错误 1 | 夹爪对齐余弦 | ≥ 0.97 | 0.999995 | 0.999995 | 通过 |
-| 错误 1 | 夹爪半开口 | ≥ 39 mm | 43.999 mm | 43.9993 mm | 通过 |
-| 恢复 1 | 夹爪到抓取点的距离 | ≤ 18 mm | 2.14451 mm | 7.56077 mm | 通过 |
-| 恢复 1 | 夹爪对齐余弦 | ≥ 0.97 | 0.999996 | 0.999997 | 通过 |
-| 恢复 1 | 夹爪半开口 | ≥ 39 mm | 43.9891 mm | 43.9981 mm | 通过 |
-| 错误 2 | 夹爪到抓取点的距离 | ≤ 18 mm | 87.8796 mm | 87.8888 mm | 失败 |
-| 错误 2 | 夹爪对齐余弦 | ≥ 0.97 | 0.999998 | 0.999998 | 通过 |
-| 错误 2 | 夹爪半开口 | ≥ 39 mm | 43.9985 mm | 43.9986 mm | 通过 |
-| 恢复 2 | 夹爪到抓取点的距离 | ≤ 18 mm | 2.14362 mm | 7.56047 mm | 通过 |
-| 恢复 2 | 夹爪对齐余弦 | ≥ 0.97 | 0.999996 | 0.999997 | 通过 |
-| 恢复 2 | 夹爪半开口 | ≥ 39 mm | 43.9891 mm | 43.9981 mm | 通过 |
+共享起始积分状态 SHA-256 为 `924bf7dd1e068e624b6e5d5bd091d15c77d9a8f5f5363783060a56c3b6880a3e`。
 
-| 轨迹 | 30 Hz 动作数组键 | 位置数组键 | 速度数组键 |
+| 轨迹 | 动作键 | 位置键 | 速度键 |
 | --- | --- | --- | --- |
 | 正常 | `ep36743_t1_approach_nominal_controls` | `ep36743_t1_approach_nominal_qpos` | `ep36743_t1_approach_nominal_qvel` |
-| 错误 1 | `ep36743_t1_approach_wrong_direction_wrong_controls` | `ep36743_t1_approach_wrong_direction_wrong_qpos` | `ep36743_t1_approach_wrong_direction_wrong_qvel` |
-| 恢复 1 | `ep36743_t1_approach_wrong_direction_repair_controls` | `ep36743_t1_approach_wrong_direction_repair_qpos` | `ep36743_t1_approach_wrong_direction_repair_qvel` |
-| 错误 2 | `ep36743_t1_approach_overshoot_wrong_controls` | `ep36743_t1_approach_overshoot_wrong_qpos` | `ep36743_t1_approach_overshoot_wrong_qvel` |
-| 恢复 2 | `ep36743_t1_approach_overshoot_repair_controls` | `ep36743_t1_approach_overshoot_repair_qpos` | `ep36743_t1_approach_overshoot_repair_qvel` |
+| 错误 | `ep36743_t1_approach_wrong_direction_wrong_controls` | `ep36743_t1_approach_wrong_direction_wrong_qpos` | `ep36743_t1_approach_wrong_direction_wrong_qvel` |
+| 恢复 | `ep36743_t1_approach_wrong_direction_repair_controls` | `ep36743_t1_approach_wrong_direction_repair_qpos` | `ep36743_t1_approach_wrong_direction_repair_qvel` |
+
+**正常的阶段检查**
+
+```json
+{
+  "grasp_distance_m": {
+    "passed": true,
+    "minimum": 0.0021432994846122023,
+    "maximum": 0.007560271060324914,
+    "limits": {
+      "max": 0.018
+    }
+  },
+  "jaw_alignment_cos": {
+    "passed": true,
+    "minimum": 0.9999964253954697,
+    "maximum": 0.9999972142067651,
+    "limits": {
+      "min": 0.97
+    }
+  },
+  "jaw_half_opening_m": {
+    "passed": true,
+    "minimum": 0.043989449921174054,
+    "maximum": 0.04399873081704619,
+    "limits": {
+      "min": 0.039
+    }
+  }
+}
+```
+
+**错误的阶段检查**
+
+```json
+{
+  "grasp_distance_m": {
+    "passed": false,
+    "minimum": 0.1164319508064581,
+    "maximum": 0.11644591448638708,
+    "limits": {
+      "max": 0.018
+    }
+  },
+  "jaw_alignment_cos": {
+    "passed": true,
+    "minimum": 0.9999948449941942,
+    "maximum": 0.9999953350976682,
+    "limits": {
+      "min": 0.97
+    }
+  },
+  "jaw_half_opening_m": {
+    "passed": true,
+    "minimum": 0.04399901490772561,
+    "maximum": 0.04399934808765378,
+    "limits": {
+      "min": 0.039
+    }
+  }
+}
+```
+
+**恢复的阶段检查**
+
+```json
+{
+  "grasp_distance_m": {
+    "passed": true,
+    "minimum": 0.0021445113357932404,
+    "maximum": 0.007560768012747733,
+    "limits": {
+      "max": 0.018
+    }
+  },
+  "jaw_alignment_cos": {
+    "passed": true,
+    "minimum": 0.9999964050180064,
+    "maximum": 0.9999971887601371,
+    "limits": {
+      "min": 0.97
+    }
+  },
+  "jaw_half_opening_m": {
+    "passed": true,
+    "minimum": 0.043989065853095394,
+    "maximum": 0.04399812516705323,
+    "limits": {
+      "min": 0.039
+    }
+  }
+}
+```
 
 </details>
 
 ### 2 · 抓住并抬升
 
-正常动作是闭合夹爪接触骰子，持续夹持并抬升。正常仿真动作区间为 `[162, 225)`。
+正常动作是闭合夹爪，保持夹持并完成垂直抬升。正常仿真动作区间为 `[162, 269)`。
+
+**错误动作** · 保持夹爪张开并抬臂。
+
+**恢复动作** · 张开回退至抓取位，再闭合并抬升。
+
+抓取片段从闭夹前一直播放到垂直抬升结束。骰子在正常动作后升高 **130.7 mm**，夹空后仍在桌面，恢复后升高 **130.7 mm**。两列使用同一个固定近景。
+
+![抓取近景，左侧抓起并抬升，右侧夹空后重新抓起](grasp_fork.gif)
 
 | 共同起点 | 正常末态 |
 | --- | --- |
-| ![阶段共同起点](images/ep36743_t1_grasp_start.jpg) | ![正常动作的末态](images/ep36743_t1_grasp_nominal.jpg) |
+| ![共享初始状态](images/ep36743_t1_grasp_start.jpg) | ![正常动作后的状态](images/ep36743_t1_grasp_nominal.jpg) |
 
-**反事实 1** · 保持夹爪张开并抬臂。恢复动作是张开回退至抓取位，再闭合并抬升。
-
-| 错误 1 · 实际失败末态 | 恢复 1 · 实际执行末态 |
+| 错误末态 | 从错误末态恢复后的画面 |
 | --- | --- |
-| ![错误 1 的末态](images/ep36743_t1_grasp_no_close_wrong.jpg) | ![恢复 1 的末态](images/ep36743_t1_grasp_no_close_repair.jpg) |
+| ![错误动作后的状态](images/ep36743_t1_grasp_no_close_wrong.jpg) | ![恢复后的状态](images/ep36743_t1_grasp_no_close_repair.jpg) |
 
-**反事实 2** · 抬臂后才闭夹。恢复动作是先张开，下降重新抓取，再抬臂。
-
-开始闭夹时末端高于骰子中心 73.8 mm。
-
-| 错误 2 · 实际失败末态 | 恢复 2 · 实际执行末态 |
-| --- | --- |
-| ![错误 2 的末态](images/ep36743_t1_grasp_late_close_wrong.jpg) | ![恢复 2 的末态](images/ep36743_t1_grasp_late_close_repair.jpg) |
-
-| 轨迹 | 本段起点 | 动作步数 / 时长 | 骰子位移 XYZ（mm） | 夹爪位移 XYZ（mm） | 双侧接触 / 框内 / 接触框底 | 未通过的判据 |
-| --- | --- | --- | --- | --- | --- | --- |
-| 正常 | 共同起点 | 63 / 2.10 s | (0.60, -0.42, 37.01) | (-0.34, -0.53, 35.64) | 是 / 否 / 否 | 全部通过 |
-| 错误 1 | 共同起点 | 63 / 2.10 s | (0.00, 0.00, 0.00) | (-0.40, -0.34, 35.96) | 否 / 否 / 否 | 夹爪双侧接触骰子、相对物体交互起点的升高 |
-| 恢复 1 | 错误 1 末态 | 139 / 4.63 s | (0.60, -0.48, 36.98) | (0.05, -0.18, -0.31) | 是 / 否 / 否 | 全部通过 |
-| 错误 2 | 共同起点 | 63 / 2.10 s | (0.00, 0.00, 0.00) | (-0.32, -0.59, 76.19) | 否 / 否 / 否 | 夹爪双侧接触骰子、相对物体交互起点的升高 |
-| 恢复 2 | 错误 2 末态 | 124 / 4.13 s | (0.60, -0.49, 36.97) | (-0.02, 0.06, -40.55) | 是 / 否 / 否 | 全部通过 |
+| 轨迹 | 本段起点 | 步数 / 时长 | 骰子位移 XYZ（mm） | 夹爪位移 XYZ（mm） | 阶段判据 |
+| --- | --- | --- | --- | --- | --- |
+| 正常 | 共同初态 | 107 / 3.57 s | (2.2, -0.4, 130.7) | (1.2, -0.3, 130.7) | 通过 |
+| 错误 | 共同初态 | 107 / 3.57 s | (0.0, 0.0, 0.0) | (1.2, -0.2, 131.0) | 未通过 · 双侧接触、骰子抬升高度 |
+| 恢复 | 错误末态 | 242 / 8.07 s | (2.2, -0.5, 130.7) | (0.0, -0.1, -0.3) | 通过 |
 
 <details>
-<summary>完整判据与数值轨迹索引</summary>
+<summary>数值轨迹索引和检查条件</summary>
 
-分叉组 `ep36743_t1_grasp`，共同起始积分状态 SHA-256 `b993f79735cfffd39012fb3ca466e6ab219d320ce04df5129cd615a75133f7cb`。
+分叉组 `ep36743_t1_grasp`，反事实样本 `ep36743_t1_grasp_no_close`。
 
-| 轨迹 | 物理量 | 要求 | 窗口最小值 | 窗口最大值 | 检查 |
-| --- | --- | --- | --- | --- | --- |
-| 正常 | 夹爪双侧接触骰子 | 是 | 是 | 是 | 通过 |
-| 正常 | 相对物体交互起点的升高 | ≥ 30 mm | 31.6041 mm | 37.0118 mm | 通过 |
-| 错误 1 | 夹爪双侧接触骰子 | 是 | 否 | 否 | 失败 |
-| 错误 1 | 相对物体交互起点的升高 | ≥ 30 mm | -1.5e-05 mm | -1.3e-05 mm | 失败 |
-| 恢复 1 | 夹爪双侧接触骰子 | 是 | 是 | 是 | 通过 |
-| 恢复 1 | 相对物体交互起点的升高 | ≥ 30 mm | 31.5674 mm | 36.9751 mm | 通过 |
-| 错误 2 | 夹爪双侧接触骰子 | 是 | 否 | 否 | 失败 |
-| 错误 2 | 相对物体交互起点的升高 | ≥ 30 mm | -1.5e-05 mm | -1.3e-05 mm | 失败 |
-| 恢复 2 | 夹爪双侧接触骰子 | 是 | 是 | 是 | 通过 |
-| 恢复 2 | 相对物体交互起点的升高 | ≥ 30 mm | 31.5602 mm | 36.968 mm | 通过 |
+共享起始积分状态 SHA-256 为 `b993f79735cfffd39012fb3ca466e6ab219d320ce04df5129cd615a75133f7cb`。
 
-| 轨迹 | 30 Hz 动作数组键 | 位置数组键 | 速度数组键 |
+| 轨迹 | 动作键 | 位置键 | 速度键 |
 | --- | --- | --- | --- |
 | 正常 | `ep36743_t1_grasp_nominal_controls` | `ep36743_t1_grasp_nominal_qpos` | `ep36743_t1_grasp_nominal_qvel` |
-| 错误 1 | `ep36743_t1_grasp_no_close_wrong_controls` | `ep36743_t1_grasp_no_close_wrong_qpos` | `ep36743_t1_grasp_no_close_wrong_qvel` |
-| 恢复 1 | `ep36743_t1_grasp_no_close_repair_controls` | `ep36743_t1_grasp_no_close_repair_qpos` | `ep36743_t1_grasp_no_close_repair_qvel` |
-| 错误 2 | `ep36743_t1_grasp_late_close_wrong_controls` | `ep36743_t1_grasp_late_close_wrong_qpos` | `ep36743_t1_grasp_late_close_wrong_qvel` |
-| 恢复 2 | `ep36743_t1_grasp_late_close_repair_controls` | `ep36743_t1_grasp_late_close_repair_qpos` | `ep36743_t1_grasp_late_close_repair_qvel` |
+| 错误 | `ep36743_t1_grasp_no_close_wrong_controls` | `ep36743_t1_grasp_no_close_wrong_qpos` | `ep36743_t1_grasp_no_close_wrong_qvel` |
+| 恢复 | `ep36743_t1_grasp_no_close_repair_controls` | `ep36743_t1_grasp_no_close_repair_qpos` | `ep36743_t1_grasp_no_close_repair_qvel` |
+
+**正常的阶段检查**
+
+```json
+{
+  "bilateral_contact": {
+    "passed": true,
+    "minimum": true,
+    "maximum": true,
+    "limits": {
+      "min": 1
+    }
+  },
+  "rise_m": {
+    "passed": true,
+    "minimum": 0.12811209755319158,
+    "maximum": 0.13069581564352833,
+    "limits": {
+      "min": 0.03
+    }
+  }
+}
+```
+
+**错误的阶段检查**
+
+```json
+{
+  "bilateral_contact": {
+    "passed": false,
+    "minimum": false,
+    "maximum": false,
+    "limits": {
+      "min": 1
+    }
+  },
+  "rise_m": {
+    "passed": false,
+    "minimum": -1.4919717489236817e-08,
+    "maximum": -1.4022775426947298e-08,
+    "limits": {
+      "min": 0.03
+    }
+  }
+}
+```
+
+**恢复的阶段检查**
+
+```json
+{
+  "bilateral_contact": {
+    "passed": true,
+    "minimum": true,
+    "maximum": true,
+    "limits": {
+      "min": 1
+    }
+  },
+  "rise_m": {
+    "passed": true,
+    "minimum": 0.12808227140271522,
+    "maximum": 0.13066601813755804,
+    "limits": {
+      "min": 0.03
+    }
+  }
+}
+```
 
 </details>
 
 ### 3 · 搬入并下降
 
-正常动作是保持夹持，搬至框内并下降至可放置高度。正常仿真动作区间为 `[225, 441)`。
+正常动作是保持夹持，横向搬到框内并下降。正常仿真动作区间为 `[269, 441)`。
+
+**错误动作** · 持物搬运途中折返。
+
+**恢复动作** · 保持夹持，重新搬入并下降。
 
 | 共同起点 | 正常末态 |
 | --- | --- |
-| ![阶段共同起点](images/ep36743_t1_insert_start.jpg) | ![正常动作的末态](images/ep36743_t1_insert_nominal.jpg) |
+| ![共享初始状态](images/ep36743_t1_insert_start.jpg) | ![正常动作后的状态](images/ep36743_t1_insert_nominal.jpg) |
 
-**反事实 1** · 搬到框上方但下降不足。恢复动作是继续下降至可放置高度。
-
-| 错误 1 · 实际失败末态 | 恢复 1 · 实际执行末态 |
+| 错误末态 | 从错误末态恢复后的画面 |
 | --- | --- |
-| ![错误 1 的末态](images/ep36743_t1_insert_insufficient_descent_wrong.jpg) | ![恢复 1 的末态](images/ep36743_t1_insert_insufficient_descent_repair.jpg) |
+| ![错误动作后的状态](images/ep36743_t1_insert_wrong_destination_wrong.jpg) | ![恢复后的状态](images/ep36743_t1_insert_wrong_destination_repair.jpg) |
 
-**反事实 2** · 持物搬运途中折返。恢复动作是保持夹持，重新搬入并下降。
-
-| 错误 2 · 实际失败末态 | 恢复 2 · 实际执行末态 |
-| --- | --- |
-| ![错误 2 的末态](images/ep36743_t1_insert_wrong_destination_wrong.jpg) | ![恢复 2 的末态](images/ep36743_t1_insert_wrong_destination_repair.jpg) |
-
-| 轨迹 | 本段起点 | 动作步数 / 时长 | 骰子位移 XYZ（mm） | 夹爪位移 XYZ（mm） | 双侧接触 / 框内 / 接触框底 | 未通过的判据 |
-| --- | --- | --- | --- | --- | --- | --- |
-| 正常 | 共同起点 | 216 / 7.20 s | (345.61, -26.21, -32.85) | (346.75, -25.49, -27.44) | 是 / 是 / 是 | 全部通过 |
-| 错误 1 | 共同起点 | 216 / 7.20 s | (344.98, -26.15, 84.60) | (346.58, -25.41, 91.14) | 是 / 是 / 否 | 骰子底部与框底的间隙 |
-| 恢复 1 | 错误 1 末态 | 72 / 2.40 s | (0.40, 0.08, -117.67) | (0.20, 0.08, -118.32) | 是 / 是 / 是 | 全部通过 |
-| 错误 2 | 共同起点 | 216 / 7.20 s | (0.14, -1.78, -4.58) | (0.08, -0.18, 1.84) | 是 / 否 / 否 | 骰子水平投影在框内、骰子底部与框底的间隙 |
-| 恢复 2 | 错误 2 末态 | 228 / 7.60 s | (344.82, -24.08, -28.54) | (346.77, -24.95, -28.68) | 是 / 是 / 是 | 全部通过 |
+| 轨迹 | 本段起点 | 步数 / 时长 | 骰子位移 XYZ（mm） | 夹爪位移 XYZ（mm） | 阶段判据 |
+| --- | --- | --- | --- | --- | --- |
+| 正常 | 共同初态 | 172 / 5.73 s | (344.0, -26.2, -126.5) | (345.2, -25.7, -122.5) | 通过 |
+| 错误 | 共同初态 | 172 / 5.73 s | (-1.5, -1.8, -98.3) | (-1.5, -0.4, -93.2) | 未通过 · 物体水平投影在框内、骰子底部距框底高度 |
+| 恢复 | 错误末态 | 228 / 7.60 s | (344.8, -24.1, -28.5) | (346.8, -25.0, -28.7) | 通过 |
 
 <details>
-<summary>完整判据与数值轨迹索引</summary>
+<summary>数值轨迹索引和检查条件</summary>
 
-分叉组 `ep36743_t1_insert`，共同起始积分状态 SHA-256 `5e6b47764efbaa5ceb46db76cb704fc6d88b9b8dc6e892f6c6cf20d190d9be42`。
+分叉组 `ep36743_t1_insert`，反事实样本 `ep36743_t1_insert_wrong_destination`。
 
-| 轨迹 | 物理量 | 要求 | 窗口最小值 | 窗口最大值 | 检查 |
-| --- | --- | --- | --- | --- | --- |
-| 正常 | 骰子水平投影在框内 | 是 | 是 | 是 | 通过 |
-| 正常 | 骰子底部与框底的间隙 | ≥ -3 mm 且 ≤ 8 mm | -0.064423 mm | -0.061509 mm | 通过 |
-| 正常 | 夹爪双侧接触骰子 | 是 | 是 | 是 | 通过 |
-| 错误 1 | 骰子水平投影在框内 | 是 | 是 | 是 | 通过 |
-| 错误 1 | 骰子底部与框底的间隙 | ≥ -3 mm 且 ≤ 8 mm | 111.168 mm | 111.282 mm | 失败 |
-| 错误 1 | 夹爪双侧接触骰子 | 是 | 是 | 是 | 通过 |
-| 恢复 1 | 骰子水平投影在框内 | 是 | 是 | 是 | 通过 |
-| 恢复 1 | 骰子底部与框底的间隙 | ≥ -3 mm 且 ≤ 8 mm | -0.123543 mm | -0.107488 mm | 通过 |
-| 恢复 1 | 夹爪双侧接触骰子 | 是 | 是 | 是 | 通过 |
-| 错误 2 | 骰子水平投影在框内 | 是 | 否 | 否 | 失败 |
-| 错误 2 | 骰子底部与框底的间隙 | ≥ -3 mm 且 ≤ 8 mm | 20.326 mm | 20.4272 mm | 失败 |
-| 错误 2 | 夹爪双侧接触骰子 | 是 | 是 | 是 | 通过 |
-| 恢复 2 | 骰子水平投影在框内 | 是 | 是 | 是 | 通过 |
-| 恢复 2 | 骰子底部与框底的间隙 | ≥ -3 mm 且 ≤ 8 mm | -0.252024 mm | -0.199073 mm | 通过 |
-| 恢复 2 | 夹爪双侧接触骰子 | 是 | 是 | 是 | 通过 |
+共享起始积分状态 SHA-256 为 `a762a1f32557ad185b2a1368c99b9db973e46d1c120a1f7617637347025fc6ef`。
 
-| 轨迹 | 30 Hz 动作数组键 | 位置数组键 | 速度数组键 |
+| 轨迹 | 动作键 | 位置键 | 速度键 |
 | --- | --- | --- | --- |
 | 正常 | `ep36743_t1_insert_nominal_controls` | `ep36743_t1_insert_nominal_qpos` | `ep36743_t1_insert_nominal_qvel` |
-| 错误 1 | `ep36743_t1_insert_insufficient_descent_wrong_controls` | `ep36743_t1_insert_insufficient_descent_wrong_qpos` | `ep36743_t1_insert_insufficient_descent_wrong_qvel` |
-| 恢复 1 | `ep36743_t1_insert_insufficient_descent_repair_controls` | `ep36743_t1_insert_insufficient_descent_repair_qpos` | `ep36743_t1_insert_insufficient_descent_repair_qvel` |
-| 错误 2 | `ep36743_t1_insert_wrong_destination_wrong_controls` | `ep36743_t1_insert_wrong_destination_wrong_qpos` | `ep36743_t1_insert_wrong_destination_wrong_qvel` |
-| 恢复 2 | `ep36743_t1_insert_wrong_destination_repair_controls` | `ep36743_t1_insert_wrong_destination_repair_qpos` | `ep36743_t1_insert_wrong_destination_repair_qvel` |
+| 错误 | `ep36743_t1_insert_wrong_destination_wrong_controls` | `ep36743_t1_insert_wrong_destination_wrong_qpos` | `ep36743_t1_insert_wrong_destination_wrong_qvel` |
+| 恢复 | `ep36743_t1_insert_wrong_destination_repair_controls` | `ep36743_t1_insert_wrong_destination_repair_qpos` | `ep36743_t1_insert_wrong_destination_repair_qvel` |
+
+**正常的阶段检查**
+
+```json
+{
+  "inside_bin": {
+    "passed": true,
+    "minimum": true,
+    "maximum": true,
+    "limits": {
+      "min": 1
+    }
+  },
+  "floor_gap_m": {
+    "passed": true,
+    "minimum": -6.442315635442342e-05,
+    "maximum": -6.150917502914521e-05,
+    "limits": {
+      "min": -0.003,
+      "max": 0.008
+    }
+  },
+  "bilateral_contact": {
+    "passed": true,
+    "minimum": true,
+    "maximum": true,
+    "limits": {
+      "min": 1
+    }
+  }
+}
+```
+
+**错误的阶段检查**
+
+```json
+{
+  "inside_bin": {
+    "passed": false,
+    "minimum": false,
+    "maximum": false,
+    "limits": {
+      "min": 1
+    }
+  },
+  "floor_gap_m": {
+    "passed": false,
+    "minimum": 0.020325996774388212,
+    "maximum": 0.020427238358931753,
+    "limits": {
+      "min": -0.003,
+      "max": 0.008
+    }
+  },
+  "bilateral_contact": {
+    "passed": true,
+    "minimum": true,
+    "maximum": true,
+    "limits": {
+      "min": 1
+    }
+  }
+}
+```
+
+**恢复的阶段检查**
+
+```json
+{
+  "inside_bin": {
+    "passed": true,
+    "minimum": true,
+    "maximum": true,
+    "limits": {
+      "min": 1
+    }
+  },
+  "floor_gap_m": {
+    "passed": true,
+    "minimum": -0.00025202365496437146,
+    "maximum": -0.0001990729771855007,
+    "limits": {
+      "min": -0.003,
+      "max": 0.008
+    }
+  },
+  "bilateral_contact": {
+    "passed": true,
+    "minimum": true,
+    "maximum": true,
+    "limits": {
+      "min": 1
+    }
+  }
+}
+```
 
 </details>
 
 ### 4 · 在框底释放
 
-正常动作是张开夹爪，让骰子由框底支撑并稳定。正常仿真动作区间为 `[441, 494)`。
+正常动作是张开夹爪，让骰子由框底承托并稳定。正常仿真动作区间为 `[441, 494)`。
+
+**错误动作** · 未松手便重新抬升。
+
+**恢复动作** · 把持有的物体降回框底后松开。
 
 | 共同起点 | 正常末态 |
 | --- | --- |
-| ![阶段共同起点](images/ep36743_t1_release_start.jpg) | ![正常动作的末态](images/ep36743_t1_release_nominal.jpg) |
+| ![共享初始状态](images/ep36743_t1_release_start.jpg) | ![正常动作后的状态](images/ep36743_t1_release_nominal.jpg) |
 
-**反事实 1** · 到达框底仍保持夹持。恢复动作是继续执行松夹直至脱离物体。
-
-| 错误 1 · 实际失败末态 | 恢复 1 · 实际执行末态 |
+| 错误末态 | 从错误末态恢复后的画面 |
 | --- | --- |
-| ![错误 1 的末态](images/ep36743_t1_release_no_release_wrong.jpg) | ![恢复 1 的末态](images/ep36743_t1_release_no_release_repair.jpg) |
+| ![错误动作后的状态](images/ep36743_t1_release_lift_before_release_wrong.jpg) | ![恢复后的状态](images/ep36743_t1_release_lift_before_release_repair.jpg) |
 
-**反事实 2** · 未松手便重新抬升。恢复动作是把持有的物体降回框底后松开。
-
-| 错误 2 · 实际失败末态 | 恢复 2 · 实际执行末态 |
-| --- | --- |
-| ![错误 2 的末态](images/ep36743_t1_release_lift_before_release_wrong.jpg) | ![恢复 2 的末态](images/ep36743_t1_release_lift_before_release_repair.jpg) |
-
-| 轨迹 | 本段起点 | 动作步数 / 时长 | 骰子位移 XYZ（mm） | 夹爪位移 XYZ（mm） | 双侧接触 / 框内 / 接触框底 | 未通过的判据 |
-| --- | --- | --- | --- | --- | --- | --- |
-| 正常 | 共同起点 | 53 / 1.77 s | (0.19, 0.04, -0.22) | (0.33, -0.20, 0.08) | 否 / 是 / 是 | 全部通过 |
-| 错误 1 | 共同起点 | 53 / 1.77 s | (0.28, -0.22, -0.22) | (0.32, -0.21, 0.06) | 是 / 是 / 是 | 机械臂或夹爪仍与骰子接触 |
-| 恢复 1 | 错误 1 末态 | 53 / 1.77 s | (0.01, 0.19, 0.00) | (0.02, 0.00, 0.03) | 否 / 是 / 是 | 全部通过 |
-| 错误 2 | 共同起点 | 53 / 1.77 s | (-0.35, -0.12, 64.20) | (0.20, -0.11, 65.47) | 是 / 是 / 否 | 骰子接触框底、机械臂或夹爪仍与骰子接触 |
-| 恢复 2 | 错误 2 末态 | 99 / 3.30 s | (0.06, 0.31, -64.42) | (0.14, -0.08, -65.36) | 否 / 是 / 是 | 全部通过 |
+| 轨迹 | 本段起点 | 步数 / 时长 | 骰子位移 XYZ（mm） | 夹爪位移 XYZ（mm） | 阶段判据 |
+| --- | --- | --- | --- | --- | --- |
+| 正常 | 共同初态 | 53 / 1.77 s | (0.2, 0.0, -0.2) | (0.3, -0.2, 0.1) | 通过 |
+| 错误 | 共同初态 | 53 / 1.77 s | (-0.3, -0.1, 64.2) | (0.2, -0.1, 65.5) | 未通过 · 骰子接触框底、机器人与骰子脱离 |
+| 恢复 | 错误末态 | 99 / 3.30 s | (0.1, 0.3, -64.4) | (0.1, -0.1, -65.4) | 通过 |
 
 <details>
-<summary>完整判据与数值轨迹索引</summary>
+<summary>数值轨迹索引和检查条件</summary>
 
-分叉组 `ep36743_t1_release`，共同起始积分状态 SHA-256 `33c391dfab63e1fc673547bb1d9ebee62ba01621f6f8b18dc62407dde5e3bf9f`。
+分叉组 `ep36743_t1_release`，反事实样本 `ep36743_t1_release_lift_before_release`。
 
-| 轨迹 | 物理量 | 要求 | 窗口最小值 | 窗口最大值 | 检查 |
-| --- | --- | --- | --- | --- | --- |
-| 正常 | 骰子水平投影在框内 | 是 | 是 | 是 | 通过 |
-| 正常 | 骰子接触框底 | 是 | 是 | 是 | 通过 |
-| 正常 | 机械臂或夹爪仍与骰子接触 | 否 | 否 | 否 | 通过 |
-| 正常 | 骰子平移速度 | ≤ 30 mm/s | 0 mm/s | 0 mm/s | 通过 |
-| 正常 | 骰子角速度 | ≤ 0.15 rad/s | 0 rad/s | 0 rad/s | 通过 |
-| 错误 1 | 骰子水平投影在框内 | 是 | 是 | 是 | 通过 |
-| 错误 1 | 骰子接触框底 | 是 | 是 | 是 | 通过 |
-| 错误 1 | 机械臂或夹爪仍与骰子接触 | 否 | 是 | 是 | 失败 |
-| 错误 1 | 骰子平移速度 | ≤ 30 mm/s | 0.019349 mm/s | 0.024607 mm/s | 通过 |
-| 错误 1 | 骰子角速度 | ≤ 0.15 rad/s | 0.00032 rad/s | 0.000377 rad/s | 通过 |
-| 恢复 1 | 骰子水平投影在框内 | 是 | 是 | 是 | 通过 |
-| 恢复 1 | 骰子接触框底 | 是 | 是 | 是 | 通过 |
-| 恢复 1 | 机械臂或夹爪仍与骰子接触 | 否 | 否 | 否 | 通过 |
-| 恢复 1 | 骰子平移速度 | ≤ 30 mm/s | 0 mm/s | 0 mm/s | 通过 |
-| 恢复 1 | 骰子角速度 | ≤ 0.15 rad/s | 0 rad/s | 0 rad/s | 通过 |
-| 错误 2 | 骰子水平投影在框内 | 是 | 是 | 是 | 通过 |
-| 错误 2 | 骰子接触框底 | 是 | 否 | 否 | 失败 |
-| 错误 2 | 机械臂或夹爪仍与骰子接触 | 否 | 是 | 是 | 失败 |
-| 错误 2 | 骰子平移速度 | ≤ 30 mm/s | 5.63267 mm/s | 7.4611 mm/s | 通过 |
-| 错误 2 | 骰子角速度 | ≤ 0.15 rad/s | 0.052812 rad/s | 0.061047 rad/s | 通过 |
-| 恢复 2 | 骰子水平投影在框内 | 是 | 是 | 是 | 通过 |
-| 恢复 2 | 骰子接触框底 | 是 | 是 | 是 | 通过 |
-| 恢复 2 | 机械臂或夹爪仍与骰子接触 | 否 | 否 | 否 | 通过 |
-| 恢复 2 | 骰子平移速度 | ≤ 30 mm/s | 0 mm/s | 0 mm/s | 通过 |
-| 恢复 2 | 骰子角速度 | ≤ 0.15 rad/s | 0 rad/s | 0 rad/s | 通过 |
+共享起始积分状态 SHA-256 为 `33c391dfab63e1fc673547bb1d9ebee62ba01621f6f8b18dc62407dde5e3bf9f`。
 
-| 轨迹 | 30 Hz 动作数组键 | 位置数组键 | 速度数组键 |
+| 轨迹 | 动作键 | 位置键 | 速度键 |
 | --- | --- | --- | --- |
 | 正常 | `ep36743_t1_release_nominal_controls` | `ep36743_t1_release_nominal_qpos` | `ep36743_t1_release_nominal_qvel` |
-| 错误 1 | `ep36743_t1_release_no_release_wrong_controls` | `ep36743_t1_release_no_release_wrong_qpos` | `ep36743_t1_release_no_release_wrong_qvel` |
-| 恢复 1 | `ep36743_t1_release_no_release_repair_controls` | `ep36743_t1_release_no_release_repair_qpos` | `ep36743_t1_release_no_release_repair_qvel` |
-| 错误 2 | `ep36743_t1_release_lift_before_release_wrong_controls` | `ep36743_t1_release_lift_before_release_wrong_qpos` | `ep36743_t1_release_lift_before_release_wrong_qvel` |
-| 恢复 2 | `ep36743_t1_release_lift_before_release_repair_controls` | `ep36743_t1_release_lift_before_release_repair_qpos` | `ep36743_t1_release_lift_before_release_repair_qvel` |
+| 错误 | `ep36743_t1_release_lift_before_release_wrong_controls` | `ep36743_t1_release_lift_before_release_wrong_qpos` | `ep36743_t1_release_lift_before_release_wrong_qvel` |
+| 恢复 | `ep36743_t1_release_lift_before_release_repair_controls` | `ep36743_t1_release_lift_before_release_repair_qpos` | `ep36743_t1_release_lift_before_release_repair_qvel` |
+
+**正常的阶段检查**
+
+```json
+{
+  "inside_bin": {
+    "passed": true,
+    "minimum": true,
+    "maximum": true,
+    "limits": {
+      "min": 1
+    }
+  },
+  "floor_contact": {
+    "passed": true,
+    "minimum": true,
+    "maximum": true,
+    "limits": {
+      "min": 1
+    }
+  },
+  "robot_object_contact": {
+    "passed": true,
+    "minimum": false,
+    "maximum": false,
+    "limits": {
+      "max": 0
+    }
+  },
+  "linear_speed_m_s": {
+    "passed": true,
+    "minimum": 1.8476913908429886e-15,
+    "maximum": 2.3057654747680117e-14,
+    "limits": {
+      "max": 0.03
+    }
+  },
+  "angular_speed_rad_s": {
+    "passed": true,
+    "minimum": 2.698185176951201e-14,
+    "maximum": 5.401538915664951e-13,
+    "limits": {
+      "max": 0.15
+    }
+  }
+}
+```
+
+**错误的阶段检查**
+
+```json
+{
+  "inside_bin": {
+    "passed": true,
+    "minimum": true,
+    "maximum": true,
+    "limits": {
+      "min": 1
+    }
+  },
+  "floor_contact": {
+    "passed": false,
+    "minimum": false,
+    "maximum": false,
+    "limits": {
+      "min": 1
+    }
+  },
+  "robot_object_contact": {
+    "passed": false,
+    "minimum": true,
+    "maximum": true,
+    "limits": {
+      "max": 0
+    }
+  },
+  "linear_speed_m_s": {
+    "passed": true,
+    "minimum": 0.00563266908172078,
+    "maximum": 0.0074611027791118825,
+    "limits": {
+      "max": 0.03
+    }
+  },
+  "angular_speed_rad_s": {
+    "passed": true,
+    "minimum": 0.052812022434096516,
+    "maximum": 0.061046834428402606,
+    "limits": {
+      "max": 0.15
+    }
+  }
+}
+```
+
+**恢复的阶段检查**
+
+```json
+{
+  "inside_bin": {
+    "passed": true,
+    "minimum": true,
+    "maximum": true,
+    "limits": {
+      "min": 1
+    }
+  },
+  "floor_contact": {
+    "passed": true,
+    "minimum": true,
+    "maximum": true,
+    "limits": {
+      "min": 1
+    }
+  },
+  "robot_object_contact": {
+    "passed": true,
+    "minimum": false,
+    "maximum": false,
+    "limits": {
+      "max": 0
+    }
+  },
+  "linear_speed_m_s": {
+    "passed": true,
+    "minimum": 1.8018655065445382e-15,
+    "maximum": 1.7876730011007103e-14,
+    "limits": {
+      "max": 0.03
+    }
+  },
+  "angular_speed_rad_s": {
+    "passed": true,
+    "minimum": 1.3543224388707854e-14,
+    "maximum": 2.70557217201032e-13,
+    "limits": {
+      "max": 0.15
+    }
+  }
+}
+```
 
 </details>
 
@@ -287,93 +577,223 @@
 
 正常动作是撤离容器并回到初始关节位置。正常仿真动作区间为 `[494, 617)`。
 
+**错误动作** · 撤离后向框边折返。
+
+**恢复动作** · 重走撤离路径并回位。
+
 | 共同起点 | 正常末态 |
 | --- | --- |
-| ![阶段共同起点](images/ep36743_t1_return_start.jpg) | ![正常动作的末态](images/ep36743_t1_return_nominal.jpg) |
+| ![共享初始状态](images/ep36743_t1_return_start.jpg) | ![正常动作后的状态](images/ep36743_t1_return_nominal.jpg) |
 
-**反事实 1** · 撤离途中提前停住。恢复动作是补完撤离和回位。
-
-| 错误 1 · 实际失败末态 | 恢复 1 · 实际执行末态 |
+| 错误末态 | 从错误末态恢复后的画面 |
 | --- | --- |
-| ![错误 1 的末态](images/ep36743_t1_return_incomplete_return_wrong.jpg) | ![恢复 1 的末态](images/ep36743_t1_return_incomplete_return_repair.jpg) |
+| ![错误动作后的状态](images/ep36743_t1_return_reverse_after_withdrawal_wrong.jpg) | ![恢复后的状态](images/ep36743_t1_return_reverse_after_withdrawal_repair.jpg) |
 
-**反事实 2** · 撤离后向框边折返。恢复动作是重走撤离路径并回位。
-
-| 错误 2 · 实际失败末态 | 恢复 2 · 实际执行末态 |
-| --- | --- |
-| ![错误 2 的末态](images/ep36743_t1_return_reverse_after_withdrawal_wrong.jpg) | ![恢复 2 的末态](images/ep36743_t1_return_reverse_after_withdrawal_repair.jpg) |
-
-| 轨迹 | 本段起点 | 动作步数 / 时长 | 骰子位移 XYZ（mm） | 夹爪位移 XYZ（mm） | 双侧接触 / 框内 / 接触框底 | 未通过的判据 |
-| --- | --- | --- | --- | --- | --- | --- |
-| 正常 | 共同起点 | 123 / 4.10 s | (0.00, 0.00, 0.00) | (-157.17, -121.36, 169.63) | 否 / 是 / 是 | 全部通过 |
-| 错误 1 | 共同起点 | 123 / 4.10 s | (0.00, 0.00, 0.00) | (-0.07, -0.30, 93.78) | 否 / 是 / 是 | 回位最大关节误差 |
-| 恢复 1 | 错误 1 末态 | 78 / 2.60 s | (0.00, 0.00, 0.00) | (-157.10, -121.06, 75.85) | 否 / 是 / 是 | 全部通过 |
-| 错误 2 | 共同起点 | 123 / 4.10 s | (0.00, 0.00, 0.00) | (-0.10, -0.40, 36.50) | 否 / 是 / 是 | 回位最大关节误差 |
-| 恢复 2 | 错误 2 末态 | 107 / 3.57 s | (0.00, 0.00, 0.00) | (-157.08, -120.96, 133.13) | 否 / 是 / 是 | 全部通过 |
+| 轨迹 | 本段起点 | 步数 / 时长 | 骰子位移 XYZ（mm） | 夹爪位移 XYZ（mm） | 阶段判据 |
+| --- | --- | --- | --- | --- | --- |
+| 正常 | 共同初态 | 123 / 4.10 s | (0.0, 0.0, 0.0) | (-157.2, -121.4, 169.6) | 通过 |
+| 错误 | 共同初态 | 123 / 4.10 s | (0.0, 0.0, 0.0) | (-0.1, -0.4, 36.5) | 未通过 · 机械臂回位 |
+| 恢复 | 错误末态 | 107 / 3.57 s | (0.0, 0.0, 0.0) | (-157.1, -121.0, 133.1) | 通过 |
 
 <details>
-<summary>完整判据与数值轨迹索引</summary>
+<summary>数值轨迹索引和检查条件</summary>
 
-分叉组 `ep36743_t1_return`，共同起始积分状态 SHA-256 `876b0052b943f8bcef3b0251fa13c3e983124cf834e8bbcf581aa77025f0f307`。
+分叉组 `ep36743_t1_return`，反事实样本 `ep36743_t1_return_reverse_after_withdrawal`。
 
-| 轨迹 | 物理量 | 要求 | 窗口最小值 | 窗口最大值 | 检查 |
-| --- | --- | --- | --- | --- | --- |
-| 正常 | 回位最大关节误差 | ≤ 0.025 rad | 0.000501 rad | 0.001031 rad | 通过 |
-| 正常 | 骰子水平投影在框内 | 是 | 是 | 是 | 通过 |
-| 正常 | 骰子接触框底 | 是 | 是 | 是 | 通过 |
-| 正常 | 机械臂或夹爪仍与骰子接触 | 否 | 否 | 否 | 通过 |
-| 正常 | 骰子平移速度 | ≤ 30 mm/s | 0 mm/s | 0 mm/s | 通过 |
-| 正常 | 骰子角速度 | ≤ 0.15 rad/s | 0 rad/s | 0 rad/s | 通过 |
-| 错误 1 | 回位最大关节误差 | ≤ 0.025 rad | 1.82515 rad | 1.82515 rad | 失败 |
-| 错误 1 | 骰子水平投影在框内 | 是 | 是 | 是 | 通过 |
-| 错误 1 | 骰子接触框底 | 是 | 是 | 是 | 通过 |
-| 错误 1 | 机械臂或夹爪仍与骰子接触 | 否 | 否 | 否 | 通过 |
-| 错误 1 | 骰子平移速度 | ≤ 30 mm/s | 0 mm/s | 0 mm/s | 通过 |
-| 错误 1 | 骰子角速度 | ≤ 0.15 rad/s | 0 rad/s | 0 rad/s | 通过 |
-| 恢复 1 | 回位最大关节误差 | ≤ 0.025 rad | 0.000501 rad | 0.001031 rad | 通过 |
-| 恢复 1 | 骰子水平投影在框内 | 是 | 是 | 是 | 通过 |
-| 恢复 1 | 骰子接触框底 | 是 | 是 | 是 | 通过 |
-| 恢复 1 | 机械臂或夹爪仍与骰子接触 | 否 | 否 | 否 | 通过 |
-| 恢复 1 | 骰子平移速度 | ≤ 30 mm/s | 0 mm/s | 0 mm/s | 通过 |
-| 恢复 1 | 骰子角速度 | ≤ 0.15 rad/s | 0 rad/s | 0 rad/s | 通过 |
-| 错误 2 | 回位最大关节误差 | ≤ 0.025 rad | 1.87773 rad | 1.87779 rad | 失败 |
-| 错误 2 | 骰子水平投影在框内 | 是 | 是 | 是 | 通过 |
-| 错误 2 | 骰子接触框底 | 是 | 是 | 是 | 通过 |
-| 错误 2 | 机械臂或夹爪仍与骰子接触 | 否 | 否 | 否 | 通过 |
-| 错误 2 | 骰子平移速度 | ≤ 30 mm/s | 0 mm/s | 0 mm/s | 通过 |
-| 错误 2 | 骰子角速度 | ≤ 0.15 rad/s | 0 rad/s | 0 rad/s | 通过 |
-| 恢复 2 | 回位最大关节误差 | ≤ 0.025 rad | 0.000501 rad | 0.001031 rad | 通过 |
-| 恢复 2 | 骰子水平投影在框内 | 是 | 是 | 是 | 通过 |
-| 恢复 2 | 骰子接触框底 | 是 | 是 | 是 | 通过 |
-| 恢复 2 | 机械臂或夹爪仍与骰子接触 | 否 | 否 | 否 | 通过 |
-| 恢复 2 | 骰子平移速度 | ≤ 30 mm/s | 0 mm/s | 0 mm/s | 通过 |
-| 恢复 2 | 骰子角速度 | ≤ 0.15 rad/s | 0 rad/s | 0 rad/s | 通过 |
+共享起始积分状态 SHA-256 为 `876b0052b943f8bcef3b0251fa13c3e983124cf834e8bbcf581aa77025f0f307`。
 
-| 轨迹 | 30 Hz 动作数组键 | 位置数组键 | 速度数组键 |
+| 轨迹 | 动作键 | 位置键 | 速度键 |
 | --- | --- | --- | --- |
 | 正常 | `ep36743_t1_return_nominal_controls` | `ep36743_t1_return_nominal_qpos` | `ep36743_t1_return_nominal_qvel` |
-| 错误 1 | `ep36743_t1_return_incomplete_return_wrong_controls` | `ep36743_t1_return_incomplete_return_wrong_qpos` | `ep36743_t1_return_incomplete_return_wrong_qvel` |
-| 恢复 1 | `ep36743_t1_return_incomplete_return_repair_controls` | `ep36743_t1_return_incomplete_return_repair_qpos` | `ep36743_t1_return_incomplete_return_repair_qvel` |
-| 错误 2 | `ep36743_t1_return_reverse_after_withdrawal_wrong_controls` | `ep36743_t1_return_reverse_after_withdrawal_wrong_qpos` | `ep36743_t1_return_reverse_after_withdrawal_wrong_qvel` |
-| 恢复 2 | `ep36743_t1_return_reverse_after_withdrawal_repair_controls` | `ep36743_t1_return_reverse_after_withdrawal_repair_qpos` | `ep36743_t1_return_reverse_after_withdrawal_repair_qvel` |
+| 错误 | `ep36743_t1_return_reverse_after_withdrawal_wrong_controls` | `ep36743_t1_return_reverse_after_withdrawal_wrong_qpos` | `ep36743_t1_return_reverse_after_withdrawal_wrong_qvel` |
+| 恢复 | `ep36743_t1_return_reverse_after_withdrawal_repair_controls` | `ep36743_t1_return_reverse_after_withdrawal_repair_qpos` | `ep36743_t1_return_reverse_after_withdrawal_repair_qvel` |
+
+**正常的阶段检查**
+
+```json
+{
+  "home_error_rad": {
+    "passed": true,
+    "minimum": 0.00050107154943696,
+    "maximum": 0.001030979888786615,
+    "limits": {
+      "max": 0.025
+    }
+  },
+  "inside_bin": {
+    "passed": true,
+    "minimum": true,
+    "maximum": true,
+    "limits": {
+      "min": 1
+    }
+  },
+  "floor_contact": {
+    "passed": true,
+    "minimum": true,
+    "maximum": true,
+    "limits": {
+      "min": 1
+    }
+  },
+  "robot_object_contact": {
+    "passed": true,
+    "minimum": false,
+    "maximum": false,
+    "limits": {
+      "max": 0
+    }
+  },
+  "linear_speed_m_s": {
+    "passed": true,
+    "minimum": 1.6453528030348006e-15,
+    "maximum": 1.6663067649016898e-15,
+    "limits": {
+      "max": 0.03
+    }
+  },
+  "angular_speed_rad_s": {
+    "passed": true,
+    "minimum": 9.001469742285847e-16,
+    "maximum": 1.0893175139742881e-15,
+    "limits": {
+      "max": 0.15
+    }
+  }
+}
+```
+
+**错误的阶段检查**
+
+```json
+{
+  "home_error_rad": {
+    "passed": false,
+    "minimum": 1.8777297993464543,
+    "maximum": 1.8777918911511804,
+    "limits": {
+      "max": 0.025
+    }
+  },
+  "inside_bin": {
+    "passed": true,
+    "minimum": true,
+    "maximum": true,
+    "limits": {
+      "min": 1
+    }
+  },
+  "floor_contact": {
+    "passed": true,
+    "minimum": true,
+    "maximum": true,
+    "limits": {
+      "min": 1
+    }
+  },
+  "robot_object_contact": {
+    "passed": true,
+    "minimum": false,
+    "maximum": false,
+    "limits": {
+      "max": 0
+    }
+  },
+  "linear_speed_m_s": {
+    "passed": true,
+    "minimum": 1.6453528030348006e-15,
+    "maximum": 1.6663067649016898e-15,
+    "limits": {
+      "max": 0.03
+    }
+  },
+  "angular_speed_rad_s": {
+    "passed": true,
+    "minimum": 9.001469742285847e-16,
+    "maximum": 1.0893175139742881e-15,
+    "limits": {
+      "max": 0.15
+    }
+  }
+}
+```
+
+**恢复的阶段检查**
+
+```json
+{
+  "home_error_rad": {
+    "passed": true,
+    "minimum": 0.0005010715494369045,
+    "maximum": 0.0010309798887865873,
+    "limits": {
+      "max": 0.025
+    }
+  },
+  "inside_bin": {
+    "passed": true,
+    "minimum": true,
+    "maximum": true,
+    "limits": {
+      "min": 1
+    }
+  },
+  "floor_contact": {
+    "passed": true,
+    "minimum": true,
+    "maximum": true,
+    "limits": {
+      "min": 1
+    }
+  },
+  "robot_object_contact": {
+    "passed": true,
+    "minimum": false,
+    "maximum": false,
+    "limits": {
+      "max": 0
+    }
+  },
+  "linear_speed_m_s": {
+    "passed": true,
+    "minimum": 1.6408106616476494e-15,
+    "maximum": 1.663938139805902e-15,
+    "limits": {
+      "max": 0.03
+    }
+  },
+  "angular_speed_rad_s": {
+    "passed": true,
+    "minimum": 8.299986094563765e-16,
+    "maximum": 1.1615402141343925e-15,
+    "limits": {
+      "max": 0.15
+    }
+  }
+}
+```
 
 </details>
 
-## 同一夹空末态的后续对照
+## 完整五阶段对照
+
+左列正常完成。中列和右列在同一次夹空后分别直接执行剩余动作和先恢复再执行。中列骰子留在桌面，右列骰子稳定在框底。
+
+![完整五阶段对照，正常、夹空后继续、夹空后恢复再继续](full_object_comparison/full_object_comparison.gif)
 
 | 搬入并下降 · 直接继续 | 搬入并下降 · 恢复后继续 |
 | --- | --- |
-| ![直接继续的阶段末态](full_object_comparison/without_recovery_insert.jpg) | ![恢复后继续的阶段末态](full_object_comparison/after_recovery_insert.jpg) |
-| 未通过 · 骰子水平投影在框内、骰子底部与框底的间隙、夹爪双侧接触骰子 | 通过 · 骰子位于框内并接触框底 |
+| ![直接继续的末态](full_object_comparison/without_recovery_insert.jpg) | ![恢复并继续的末态](full_object_comparison/after_recovery_insert.jpg) |
+| 未通过 · 物体水平投影在框内、骰子底部距框底高度、双侧接触 | 通过 |
 
 | 在框底释放 · 直接继续 | 在框底释放 · 恢复后继续 |
 | --- | --- |
-| ![直接继续的阶段末态](full_object_comparison/without_recovery_release.jpg) | ![恢复后继续的阶段末态](full_object_comparison/after_recovery_release.jpg) |
-| 未通过 · 骰子水平投影在框内、骰子接触框底 | 通过 · 骰子位于框内并接触框底 |
+| ![直接继续的末态](full_object_comparison/without_recovery_release.jpg) | ![恢复并继续的末态](full_object_comparison/after_recovery_release.jpg) |
+| 未通过 · 物体水平投影在框内、骰子接触框底 | 通过 |
 
 | 撤离并回位 · 直接继续 | 撤离并回位 · 恢复后继续 |
 | --- | --- |
-| ![直接继续的阶段末态](full_object_comparison/without_recovery_return.jpg) | ![恢复后继续的阶段末态](full_object_comparison/after_recovery_return.jpg) |
-| 未通过 · 骰子水平投影在框内、骰子接触框底 | 通过 · 骰子位于框内并接触框底 |
+| ![直接继续的末态](full_object_comparison/without_recovery_return.jpg) | ![恢复并继续的末态](full_object_comparison/after_recovery_return.jpg) |
+| 未通过 · 物体水平投影在框内、骰子接触框底 | 通过 |
 
-[两路续跑的实测 JSON](full_object_comparison/comparison.json) · [两路续跑的原始数值轨迹](full_object_comparison/continuations.npz)
+[两路续跑的实测数据](full_object_comparison/comparison.json) · [续跑数值轨迹](full_object_comparison/continuations.npz)
