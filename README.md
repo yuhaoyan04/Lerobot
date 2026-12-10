@@ -18,7 +18,7 @@
 
 ## 完整五阶段与联合监督
 
-[第一枚骰子的完整任务样本](episodes/36743/object_1_sample.json)含真实交互和五个仿真阶段。每个阶段的单条联合记录同时保存正负动作的条件预测和失败末态恢复。[三路完整任务对照 GIF](episodes/36743/full_object_comparison/full_object_comparison.gif)显示正常、夹空后直接继续、夹空后恢复再继续。[任务与阶段粒度的调研和方案](docs/hierarchical-slow.md)
+[第一枚骰子的五阶段图文样本](episodes/36743/object_1_sample.md)展示真实画面、正常分支、十个反事实及恢复。[完整任务 JSON](episodes/36743/object_1_sample.json)含真实交互和五个仿真阶段。每个阶段的单条联合记录同时保存正负动作的条件预测和失败末态恢复。[三路完整任务对照 GIF](episodes/36743/full_object_comparison/full_object_comparison.gif)显示正常、夹空后直接继续、夹空后恢复再继续。[任务与阶段粒度的调研和方案](docs/hierarchical-slow.md)
 
 ## 样本表达
 
