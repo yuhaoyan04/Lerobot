@@ -223,6 +223,90 @@ def verify_recorded_act(folder):
     assert audit["serialized_roundtrip"]["checked_windows"] == len(rows)
 
 
+def verify_full_episode(folder):
+    directory = folder / "full_episode"
+    source = directory / "full_episode_sample.json"
+    if not source.is_file():
+        return
+    episode = json.loads(source.read_text())
+    assert (directory / episode["video"]).is_file()
+    initial = episode["initial_observation"]
+    assert (directory / initial["rgb"]).is_file()
+    assert initial["frame"] == episode["first_observable_frame"]
+    windows = {row["id"]: row for row in episode["control_windows"]}
+    rows = [json.loads(line) for line in (directory / episode["act_training_projection"]).read_text().splitlines()]
+    assert len(rows) == episode["unrolled_action_sample_count"]
+    assert {row["sample_id"] for row in rows} == {
+        key for key, item in windows.items() if item["observation_usable"]
+    }
+    cursor = 0
+    seen_windows = set()
+    fallbacks = set()
+    with np.load(directory / episode["source_arrays"], allow_pickle=False) as arrays:
+        state = arrays["states"]
+        actions = arrays["actions_with_next_observation"]
+        assert state.shape == (episode["source_state_count"], 14)
+        assert actions.shape == (episode["source_action_count_with_next_observation"], 14)
+        assert len(actions) + 1 == len(state)
+        assert arrays["terminal_action_without_next_observation"].shape == (14,)
+        np.testing.assert_array_equal(arrays["frame_indices"], np.arange(len(state)))
+        np.testing.assert_array_equal(state[1:], actions)
+        for segment in episode["segments"]:
+            lo, hi = segment["source_action_interval"]
+            assert lo == cursor < hi <= len(actions)
+            cursor = hi
+            assert segment["fact"]["action_rows"] == [lo, hi]
+            assert segment["fact"]["state_rows"] == [lo, hi + 1]
+            for obs in segment["fact"]["keyframes"]:
+                assert lo <= obs["frame"] <= hi and (directory / obs["rgb"]).is_file()
+                assert abs(obs["timestamp_s"] - float(arrays["timestamps_s"][obs["frame"]])) < 1e-6
+            act_interval = segment["fact"].get("act_source_interval")
+            current = act_interval[0] if act_interval else lo
+            for ident in segment["fact"]["act_window_ids"]:
+                window = windows[ident]
+                start, end = window["source_action_interval"]
+                assert start == current < end <= hi and window["segment_id"] == segment["id"]
+                current = end
+                assert ident not in seen_windows
+                seen_windows.add(ident)
+                assert sum(window["source_step_ticks"]) == end - start
+                assert len(window["control_steps"]) == len(window["source_step_ticks"])
+                assert 1 <= len(window["control_steps"]) <= episode["max_control_steps_per_window"]
+                assert (directory / window["current_rgb"]).is_file()
+            if segment["fact"]["act_status"] == "compiled_recorded_targets":
+                assert act_interval == [max(lo, episode["first_observable_frame"]), hi] and current == hi
+            if segment["annotation_status"] == "unlabeled":
+                assert segment["source_annotation"] is None
+                fallbacks.update(segment["fact"]["act_window_ids"])
+            sim = segment["simulation_review"]
+            assert not sim["real_conditioned_counterfactual_accepted"]
+            if sim["status"] == "fact_only":
+                assert "stages" not in sim
+                continue
+            assert sim["status"] == "adapted_simulation_review_only"
+            assert len(sim["stages"]) == 5
+            with np.load(directory / sim["trajectory_arrays"], allow_pickle=False) as sim_arrays:
+                for stage in sim["stages"]:
+                    assert (directory / stage["shared_start_rgb"]).is_file()
+                    for key in ("nominal", "counterfactual", "recovery"):
+                        branch = stage[key]
+                        assert (directory / branch["after_rgb"]).is_file()
+                        assert sim_arrays[branch["controls_key"]].shape[1] == 14
+    assert cursor == episode["source_action_count_with_next_observation"]
+    assert seen_windows == set(windows)
+    for row in rows:
+        window = windows[row["sample_id"]]
+        assert row["images"] == [window["current_rgb"]]
+        prompt = json.loads(row["messages"][1]["content"].partition(chr(10))[2])
+        assert set(prompt) == {"task", "state", "action_profile"}
+        assert row["messages"][1]["content"].count("<image>") == 1
+        assert prompt["state"] == window["state"]
+        decoded = json.loads(row["messages"][-1]["content"].split("</think>", 1)[-1])
+        assert decoded["steps"] == window["control_steps"]
+        if row["sample_id"] in fallbacks:
+            assert prompt["task"] == episode["task"] and decoded["progress"] is None
+
+
 if __name__ == "__main__":
     root = Path(__file__).resolve().parent
     episodes = sorted((root / "episodes").glob("*/episode.json"))
@@ -233,6 +317,7 @@ if __name__ == "__main__":
         verify_hierarchy(path.parent)
         verify_real_start_candidate(path.parent)
         verify_recorded_act(path.parent)
+        verify_full_episode(path.parent)
         totals.update(summary)
         print(path.parent.name, dict(summary))
     print("All episodes", dict(totals))
