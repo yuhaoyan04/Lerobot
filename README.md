@@ -20,9 +20,9 @@
 
 [第一枚骰子的五阶段图文样本](episodes/36743/object_1_sample.md)展示真实画面和各阶段的一对正常、错误动作及恢复。[完整任务 JSON](episodes/36743/object_1_sample.json)含真实交互和五个仿真阶段。每条联合记录含一条正常动作、一条错误动作和对应恢复。不同错误类型编成独立增广样本，共 120 条阶段记录。[三路完整任务对照 GIF](episodes/36743/full_object_comparison/full_object_comparison.gif)显示正常、夹空后直接继续、夹空后恢复再继续。[任务与阶段粒度的调研和方案](docs/hierarchical-slow.md)
 
-## 真机首帧与语言监督样例
+## 真机首帧与动作监督
 
-[真机输入与五阶段语言样例](episodes/36743/real_start_slow.md)展示模型所见的真机首帧、任务和初始状态，也在下方展示独立的仿真正误与恢复画面。原始动作重放及真实物体轨迹对齐仍待通过验收，样本状态为候选。
+[SLOW ACT 图文样本](episodes/36743/real_start_slow_act.md)展示真机同帧输入与模型的控制 JSON 监督目标。第一枚骰子的 462 个真机原始动作被编码为 35 个控制窗口。[五阶段仿真推演审核](episodes/36743/real_start_slow.md)保留相同仿真场景里的正误与恢复。跨域标签及物理执行仍待验证。
 
 ## 样本表达
 

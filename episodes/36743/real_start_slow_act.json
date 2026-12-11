@@ -1,0 +1,21 @@
+{
+  "sample_id": "ep36743_f00159_real_act",
+  "task_type": "slow_act",
+  "images": [
+    "images/real_00159.jpg"
+  ],
+  "messages": [
+    {
+      "role": "system",
+      "content": "Control FineART Trossen with ee_delta_mm_deg_v3. Output JSON with progress and 1 to 4 synchronized steps. Each step gives left and right arrays. Use signed world-axis roll, pitch, yaw in 0.1 degree increments then x, y, z in 0.1 mm increments then grip in 0.01 mm increments. Positive grip opens the single mirrored carriage, range 0 to 44 mm. Use wait for an unchanged arm and omit zero commands. Use the current pose, then the previous target as origin. In SLOW ACT a brief <think> block may precede the action JSON."
+    },
+    {
+      "role": "user",
+      "content": "cam_high <image>\n{\"task\":\"Put the right big violet dice into the green bin\",\"state\":{\"left\":{\"position_mm\":[30.26,655.95,153.09],\"quaternion_xyzw\":[0.021971,0.03673,-0.652308,0.756745],\"carriage_mm\":0.99},\"right\":{\"position_mm\":[62.09,246.35,188.72],\"quaternion_xyzw\":[0.086547,0.012807,0.563608,0.821396],\"carriage_mm\":0.41}},\"action_profile\":{\"protocol_id\":\"ee_delta_mm_deg_v3\",\"profile_id\":\"fineart_trossen_v1\",\"encoding_profile_id\":\"fineart_standard_v1\"}}"
+    },
+    {
+      "role": "assistant",
+      "content": "<think>Locate the large purple die on the right. Raise and reposition the left wrist as the right arm starts the approach. Check alignment before closing. Lifting with open fingers could leave the die on the table.</think>\n{\"progress\":\"Put the right big violet dice into the green bin\",\"steps\":[{\"left\":[\"rotate roll -4.6\",\"rotate pitch -1.8\",\"move y -0.9\",\"move z +21.3\"],\"right\":[\"rotate roll +0.1\",\"move z +0.3\"]},{\"left\":[\"rotate roll -1.6\",\"rotate pitch +2.3\",\"rotate yaw -0.1\",\"move y +0.1\",\"move z +5.3\"],\"right\":[\"wait\"]},{\"left\":[\"rotate roll -0.1\",\"rotate pitch +0.5\",\"rotate yaw +1.8\",\"move x +5.8\",\"move y +0.9\",\"move z +0.2\"],\"right\":[\"rotate roll -0.1\",\"rotate pitch -1.1\",\"rotate yaw -0.2\",\"move x +0.3\",\"move y -0.3\",\"move z +1.7\"]},{\"left\":[\"rotate pitch +0.1\",\"rotate yaw +3.2\",\"move x +10.0\",\"move y +2.1\",\"move z +0.2\"],\"right\":[\"rotate roll +2.6\",\"rotate pitch -3.4\",\"rotate yaw -0.5\",\"move x +0.1\",\"move y -2.0\",\"move z +16.3\",\"grip +0.01\"]}]}"
+    }
+  ]
+}

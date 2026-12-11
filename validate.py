@@ -178,6 +178,51 @@ def verify_real_start_candidate(folder):
         assert all(img != prompt["initial_rgb"] and (folder / img).is_file() for img in stage["review_images"].values())
 
 
+def verify_recorded_act(folder):
+    manifest = folder / "real_act_windows_audit.json"
+    if not manifest.is_file():
+        return
+    audit = json.loads(manifest.read_text())
+    rows = [json.loads(line) for line in (folder / "real_act_windows.jsonl").read_text().splitlines()]
+    first = json.loads((folder / "real_start_slow_act.json").read_text())
+    episode = json.loads((folder / "episode.json").read_text())
+    assert rows and first == rows[0]
+    assert audit["label_origin"] == "recorded_real_joint_targets_transcoded_by_pinned_FK"
+    assert audit["source_actions"] == episode["real"]["object_interactions"][0]["source_action_interval"]
+    assert first["images"] == [episode["real"]["object_interactions"][0]["keyframes"][0]["rgb"]]
+    cursor, end = audit["source_actions"]
+    steps = 0
+    with np.load(folder / episode["trajectory_arrays"], allow_pickle=False) as archive:
+        for row, trace in zip(rows, audit["windows"], strict=True):
+            start, stop = trace["source_actions"]
+            assert start == cursor < stop
+            cursor = stop
+            assert row["sample_id"] == trace["sample_id"]
+            assert trace["rgb_action_start_error_s"] < .001
+            assert len(row["images"]) == 1 and Path(row["images"][0]).name.startswith("real_")
+            assert (folder / row["images"][0]).is_file()
+            system, user, assistant = row["messages"]
+            assert [m["role"] for m in (system, user, assistant)] == ["system", "user", "assistant"]
+            assert user["content"].count("<image>") == 1
+            prompt = json.loads(user["content"].partition(chr(10))[2])
+            assert prompt.keys() == {"task", "state", "action_profile"}
+            assert set(prompt["state"]) == {"left", "right"}
+            reply = assistant["content"]
+            if row["task_type"] == "slow_act":
+                assert reply.startswith("<think>") and "</think>" in reply
+            reply = json.loads(reply.split("</think>", 1)[-1])
+            assert set(reply) == {"progress", "steps"}
+            assert len(reply["steps"]) == len(trace["source_step_ticks"])
+            assert 1 <= len(reply["steps"]) <= audit["max_steps_per_window"]
+            assert all(set(step) == {"left", "right"} for step in reply["steps"])
+            assert sum(trace["source_step_ticks"]) == stop - start
+            steps += len(reply["steps"])
+            origin = episode["real"]["npz_offset_source_frame"]
+            np.testing.assert_array_equal(archive["real_state"][start - origin], trace["source_joint_state"])
+    assert cursor == end and steps == audit["total_controller_steps"]
+    assert audit["serialized_roundtrip"]["checked_windows"] == len(rows)
+
+
 if __name__ == "__main__":
     root = Path(__file__).resolve().parent
     episodes = sorted((root / "episodes").glob("*/episode.json"))
@@ -187,6 +232,7 @@ if __name__ == "__main__":
         summary = verify_episode(path.parent)
         verify_hierarchy(path.parent)
         verify_real_start_candidate(path.parent)
+        verify_recorded_act(path.parent)
         totals.update(summary)
         print(path.parent.name, dict(summary))
     print("All episodes", dict(totals))
