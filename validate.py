@@ -142,6 +142,42 @@ def verify_hierarchy(folder):
             np.testing.assert_array_equal(arrays[a["controls_key"]], arrays[b["controls_key"]])
 
 
+def verify_real_start_candidate(folder):
+    candidate_path = folder / "real_start_slow_candidate.json"
+    if not candidate_path.is_file():
+        return
+    candidate = json.loads(candidate_path.read_text())
+    audit = json.loads((folder / "real_start_slow_audit.json").read_text())
+    episode = json.loads((folder / "episode.json").read_text())
+    assert candidate.keys() == {"input", "target_text"}
+    prompt = candidate["input"]
+    assert prompt.keys() == {"initial_rgb", "task", "initial_proprio"}
+    actual = episode["real"]["object_interactions"][audit["operation"] - 1]["keyframes"][0]
+    assert actual["epistemic_status"] == "observed"
+    assert prompt["initial_rgb"] == actual["rgb"] and (folder / actual["rgb"]).is_file()
+    assert prompt["initial_proprio"] == [round(v, 5) for v in actual["proprio"]]
+    assert audit["source_frame_index"] == actual["source_frame_index"]
+    text = candidate["target_text"]
+    assert isinstance(text, str) and len(text.splitlines()) == len(audit["stages"]) == 5
+    assert all(ext not in text.lower() for ext in (".jpg", ".png", ".gif", ".npz"))
+    sha = episode["simulation"]["scene_sha256"]
+    replay = json.loads((folder.parent.parent / "source_action_replay_alignment.json").read_text())
+    selected_replay = next(row for row in replay["episodes"] if row["episode"] == episode["episode"])
+    assert sha == selected_replay["scene_sha256"]
+    assert audit["gate"]["recorded_action_replay_passed"] == selected_replay["all_recorded_action_trials_passed"]
+    if not audit["gate"]["recorded_action_replay_passed"] or audit["gate"]["real_object_pose_error_m"] is None:
+        assert not audit["training_ready"]
+    refs = audit["audit_only"]
+    with np.load(folder / refs["trajectory_arrays"], allow_pickle=False) as arrays:
+        action, state = (arrays[refs[key]["key"]][slice(*refs[key]["interval"])]
+                         for key in ("real_action_rows", "real_state_rows"))
+        assert len(state) == len(action) + 1
+        np.testing.assert_array_equal(state[0], actual["proprio"])
+        np.testing.assert_array_equal(state[1:], action)
+    for stage in audit["stages"]:
+        assert all(img != prompt["initial_rgb"] and (folder / img).is_file() for img in stage["review_images"].values())
+
+
 if __name__ == "__main__":
     root = Path(__file__).resolve().parent
     episodes = sorted((root / "episodes").glob("*/episode.json"))
@@ -150,6 +186,7 @@ if __name__ == "__main__":
     for path in episodes:
         summary = verify_episode(path.parent)
         verify_hierarchy(path.parent)
+        verify_real_start_candidate(path.parent)
         totals.update(summary)
         print(path.parent.name, dict(summary))
     print("All episodes", dict(totals))

@@ -1,0 +1,142 @@
+{
+  "schema": "fineart_real_start_slow_candidate_v1",
+  "episode": 36743,
+  "operation": 1,
+  "split_group": "FineART-episode-36743",
+  "source_dataset": {
+    "dataset": "lerobot/FineART",
+    "license": "CC-BY-4.0",
+    "url": "https://huggingface.co/datasets/lerobot/FineART",
+    "source_manifest_sha256": "00582def43c6cb01b5735023c6ea4530dabf188c1d9b74babc029f9c43b34a2b"
+  },
+  "source_frame_index": 159,
+  "source_time_s": 5.300000190734863,
+  "camera": "cam_high",
+  "source_task_text": "Put the right big violet dice into the green bin",
+  "rgb_state_time_error_s": 1.9073486345888568e-07,
+  "initial_proprio_max_abs_error_by_channel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.6263032587282567e-19
+  ],
+  "proprio_convention": "FineART source positions, left and right each 6 angles in rad plus 1 jaw in m",
+  "language_label_origin": "conditional summary of executed MuJoCo branch evidence",
+  "training_ready": false,
+  "gate": {
+    "recorded_action_replay_passed": false,
+    "real_object_pose_error_m": null,
+    "alignment_status": "not_validated"
+  },
+  "text_token_count": {
+    "tokenizer": "Qwen3.5-9B",
+    "input": 136,
+    "target": 241,
+    "max_target": 384,
+    "max_total_text": 512
+  },
+  "audit_only": {
+    "trajectory_arrays": "trajectories.npz",
+    "source_interval": [
+      159,
+      621
+    ],
+    "real_action_rows": {
+      "key": "real_action",
+      "interval": [
+        0,
+        462
+      ]
+    },
+    "real_state_rows": {
+      "key": "real_state",
+      "interval": [
+        0,
+        463
+      ]
+    },
+    "all_stages": "object_1_sample.json"
+  },
+  "stages": [
+    {
+      "fork_id": "ep36743_t1_approach",
+      "negative_id": "ep36743_t1_approach_wrong_direction",
+      "review_images": {
+        "共同仿真起点": "images/ep36743_t1_approach_start.jpg",
+        "正常仿真结果": "images/ep36743_t1_approach_nominal.jpg",
+        "错误仿真结果": "images/ep36743_t1_approach_wrong_direction_wrong.jpg",
+        "恢复仿真结果": "images/ep36743_t1_approach_wrong_direction_repair.jpg"
+      },
+      "simulated_verification": {
+        "tested_failure_condition": "grasp_distance_m",
+        "remaining_object_stages_passed": true
+      }
+    },
+    {
+      "fork_id": "ep36743_t1_grasp",
+      "negative_id": "ep36743_t1_grasp_no_close",
+      "review_images": {
+        "共同仿真起点": "images/ep36743_t1_grasp_start.jpg",
+        "正常仿真结果": "images/ep36743_t1_grasp_nominal.jpg",
+        "错误仿真结果": "images/ep36743_t1_grasp_no_close_wrong.jpg",
+        "恢复仿真结果": "images/ep36743_t1_grasp_no_close_repair.jpg"
+      },
+      "simulated_verification": {
+        "tested_failure_condition": "bilateral_contact",
+        "remaining_object_stages_passed": true
+      }
+    },
+    {
+      "fork_id": "ep36743_t1_insert",
+      "negative_id": "ep36743_t1_insert_wrong_destination",
+      "review_images": {
+        "共同仿真起点": "images/ep36743_t1_insert_start.jpg",
+        "正常仿真结果": "images/ep36743_t1_insert_nominal.jpg",
+        "错误仿真结果": "images/ep36743_t1_insert_wrong_destination_wrong.jpg",
+        "恢复仿真结果": "images/ep36743_t1_insert_wrong_destination_repair.jpg"
+      },
+      "simulated_verification": {
+        "tested_failure_condition": "inside_bin",
+        "remaining_object_stages_passed": true
+      }
+    },
+    {
+      "fork_id": "ep36743_t1_release",
+      "negative_id": "ep36743_t1_release_lift_before_release",
+      "review_images": {
+        "共同仿真起点": "images/ep36743_t1_release_start.jpg",
+        "正常仿真结果": "images/ep36743_t1_release_nominal.jpg",
+        "错误仿真结果": "images/ep36743_t1_release_lift_before_release_wrong.jpg",
+        "恢复仿真结果": "images/ep36743_t1_release_lift_before_release_repair.jpg"
+      },
+      "simulated_verification": {
+        "tested_failure_condition": "robot_object_contact",
+        "remaining_object_stages_passed": true
+      }
+    },
+    {
+      "fork_id": "ep36743_t1_return",
+      "negative_id": "ep36743_t1_return_reverse_after_withdrawal",
+      "review_images": {
+        "共同仿真起点": "images/ep36743_t1_return_start.jpg",
+        "正常仿真结果": "images/ep36743_t1_return_nominal.jpg",
+        "错误仿真结果": "images/ep36743_t1_return_reverse_after_withdrawal_wrong.jpg",
+        "恢复仿真结果": "images/ep36743_t1_return_reverse_after_withdrawal_repair.jpg"
+      },
+      "simulated_verification": {
+        "tested_failure_condition": "home_error_rad",
+        "remaining_object_stages_passed": true
+      }
+    }
+  ]
+}

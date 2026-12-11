@@ -1,0 +1,768 @@
+{
+  "schema": "fineart_recorded_action_replay_audit_v1",
+  "scope": "four modeled objects per recorded demonstration",
+  "prescribed_mode": "overwrites robot joint trajectory for a kinematic diagnostic; object physics still integrated",
+  "position_action_mode": "actuator position targets in recorded order, with model range clipping",
+  "physical_thresholds": {
+    "lift_m": 0.03,
+    "bilateral_lift_frames": 3,
+    "supported_and_still_frames": 15,
+    "penetration_m": 0.003
+  },
+  "sim_version": "3.3.7",
+  "episodes": [
+    {
+      "episode": 36743,
+      "modeled_source_interval": [
+        159,
+        2094
+      ],
+      "object_count": 4,
+      "trials": [
+        {
+          "mode": "recorded_actions",
+          "initial_object_x_offset_m": 0.0,
+          "clips_action_scalars": 0,
+          "source_control_frames": 1935,
+          "tracking_joint_p95_rad": 0.03419981201116798,
+          "tracking_gripper_p95_m": 0.0016505609822924734,
+          "max_clock_error_s": 6.6120995683149886e-06,
+          "peak_object_penetration_m": 0.002731675753844338,
+          "peak_robot_environment_penetration_m": 0.0,
+          "physical_contact_passed": true,
+          "passed_objects": 0,
+          "objects": [
+            {
+              "object": "cube",
+              "source_frames": [
+                159,
+                621
+              ],
+              "max_rise_mm": 0.0,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "violet_upper",
+              "source_frames": [
+                621,
+                1152
+              ],
+              "max_rise_mm": 0.5865761684253901,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "orange",
+              "source_frames": [
+                1152,
+                1638
+              ],
+              "max_rise_mm": 0.0,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "red",
+              "source_frames": [
+                1638,
+                2094
+              ],
+              "max_rise_mm": 0.0,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            }
+          ]
+        },
+        {
+          "mode": "recorded_actions",
+          "initial_object_x_offset_m": -0.002,
+          "clips_action_scalars": 0,
+          "source_control_frames": 1935,
+          "tracking_joint_p95_rad": 0.03419981201116798,
+          "tracking_gripper_p95_m": 0.0016529806644352911,
+          "max_clock_error_s": 6.6120995683149886e-06,
+          "peak_object_penetration_m": 0.002727998825778893,
+          "peak_robot_environment_penetration_m": 0.0,
+          "physical_contact_passed": true,
+          "passed_objects": 0,
+          "objects": [
+            {
+              "object": "cube",
+              "source_frames": [
+                159,
+                621
+              ],
+              "max_rise_mm": 0.0,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "violet_upper",
+              "source_frames": [
+                621,
+                1152
+              ],
+              "max_rise_mm": 0.5103082827160113,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "orange",
+              "source_frames": [
+                1152,
+                1638
+              ],
+              "max_rise_mm": 0.0,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "red",
+              "source_frames": [
+                1638,
+                2094
+              ],
+              "max_rise_mm": 0.0,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            }
+          ]
+        },
+        {
+          "mode": "recorded_actions",
+          "initial_object_x_offset_m": 0.002,
+          "clips_action_scalars": 0,
+          "source_control_frames": 1935,
+          "tracking_joint_p95_rad": 0.03419981201116798,
+          "tracking_gripper_p95_m": 0.0016505609823089713,
+          "max_clock_error_s": 6.6120995683149886e-06,
+          "peak_object_penetration_m": 0.0027404966349582564,
+          "peak_robot_environment_penetration_m": 0.0,
+          "physical_contact_passed": true,
+          "passed_objects": 0,
+          "objects": [
+            {
+              "object": "cube",
+              "source_frames": [
+                159,
+                621
+              ],
+              "max_rise_mm": 0.0,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "violet_upper",
+              "source_frames": [
+                621,
+                1152
+              ],
+              "max_rise_mm": 0.6940189502354435,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "orange",
+              "source_frames": [
+                1152,
+                1638
+              ],
+              "max_rise_mm": 0.0,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "red",
+              "source_frames": [
+                1638,
+                2094
+              ],
+              "max_rise_mm": 0.0,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            }
+          ]
+        },
+        {
+          "mode": "prescribed",
+          "initial_object_x_offset_m": 0.0,
+          "clips_action_scalars": 0,
+          "source_control_frames": 1935,
+          "tracking_joint_p95_rad": 0.0,
+          "tracking_gripper_p95_m": 0.0,
+          "max_clock_error_s": 6.6120995683149886e-06,
+          "peak_object_penetration_m": 0.011985958645205639,
+          "peak_robot_environment_penetration_m": 0.0,
+          "physical_contact_passed": false,
+          "passed_objects": 0,
+          "objects": [
+            {
+              "object": "cube",
+              "source_frames": [
+                159,
+                621
+              ],
+              "max_rise_mm": 0.015552667427955191,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "violet_upper",
+              "source_frames": [
+                621,
+                1152
+              ],
+              "max_rise_mm": 0.4233060918666931,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "orange",
+              "source_frames": [
+                1152,
+                1638
+              ],
+              "max_rise_mm": 0.0,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "red",
+              "source_frames": [
+                1638,
+                2094
+              ],
+              "max_rise_mm": 0.0,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            }
+          ]
+        }
+      ],
+      "real_object_pose_error_m": null,
+      "source_manifest_sha256": "00582def43c6cb01b5735023c6ea4530dabf188c1d9b74babc029f9c43b34a2b",
+      "scene_sha256": "9a13076e0ada11c400ec6d242911bcabe3842c0a014ff18fb83781b858bedbc1",
+      "source_references_sha256": "2dc8460f43ae6c4336cefb1fd9c26fbb28e3cca5af660a44bc47d36738f73bb7",
+      "all_recorded_action_trials_passed": false
+    },
+    {
+      "episode": 36746,
+      "modeled_source_interval": [
+        63,
+        3570
+      ],
+      "object_count": 4,
+      "trials": [
+        {
+          "mode": "recorded_actions",
+          "initial_object_x_offset_m": 0.0,
+          "clips_action_scalars": 0,
+          "source_control_frames": 3507,
+          "tracking_joint_p95_rad": 0.021095630041272077,
+          "tracking_gripper_p95_m": 0.0003623602662637422,
+          "max_clock_error_s": 5.086352885541601e-06,
+          "peak_object_penetration_m": 0.001356876754469038,
+          "peak_robot_environment_penetration_m": 0.0,
+          "physical_contact_passed": true,
+          "passed_objects": 0,
+          "objects": [
+            {
+              "object": "cube",
+              "source_frames": [
+                63,
+                582
+              ],
+              "max_rise_mm": 0.0,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "cyan_left",
+              "source_frames": [
+                1500,
+                2265
+              ],
+              "max_rise_mm": 0.0,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "green_lower_left",
+              "source_frames": [
+                2265,
+                3570
+              ],
+              "max_rise_mm": 10.121482488186103,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "green_middle",
+              "source_frames": [
+                582,
+                1500
+              ],
+              "max_rise_mm": 1.6055602978796504,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            }
+          ]
+        },
+        {
+          "mode": "recorded_actions",
+          "initial_object_x_offset_m": -0.002,
+          "clips_action_scalars": 0,
+          "source_control_frames": 3507,
+          "tracking_joint_p95_rad": 0.021095630041272077,
+          "tracking_gripper_p95_m": 0.0003628431339441994,
+          "max_clock_error_s": 5.086352885541601e-06,
+          "peak_object_penetration_m": 0.0013587294125690463,
+          "peak_robot_environment_penetration_m": 0.0,
+          "physical_contact_passed": true,
+          "passed_objects": 0,
+          "objects": [
+            {
+              "object": "cube",
+              "source_frames": [
+                63,
+                582
+              ],
+              "max_rise_mm": 0.0,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "cyan_left",
+              "source_frames": [
+                1500,
+                2265
+              ],
+              "max_rise_mm": 0.005603020910606438,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "green_lower_left",
+              "source_frames": [
+                2265,
+                3570
+              ],
+              "max_rise_mm": 10.158065185898693,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "green_middle",
+              "source_frames": [
+                582,
+                1500
+              ],
+              "max_rise_mm": 1.5985554040316776,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            }
+          ]
+        },
+        {
+          "mode": "recorded_actions",
+          "initial_object_x_offset_m": 0.002,
+          "clips_action_scalars": 0,
+          "source_control_frames": 3507,
+          "tracking_joint_p95_rad": 0.02109563004127208,
+          "tracking_gripper_p95_m": 0.0003704558767350388,
+          "max_clock_error_s": 5.086352885541601e-06,
+          "peak_object_penetration_m": 0.0013575635924579508,
+          "peak_robot_environment_penetration_m": 0.0,
+          "physical_contact_passed": true,
+          "passed_objects": 0,
+          "objects": [
+            {
+              "object": "cube",
+              "source_frames": [
+                63,
+                582
+              ],
+              "max_rise_mm": 0.0,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "cyan_left",
+              "source_frames": [
+                1500,
+                2265
+              ],
+              "max_rise_mm": 4.234339954362065e-05,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "green_lower_left",
+              "source_frames": [
+                2265,
+                3570
+              ],
+              "max_rise_mm": 0.9262316830201539,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "green_middle",
+              "source_frames": [
+                582,
+                1500
+              ],
+              "max_rise_mm": 1.676071924353241,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            }
+          ]
+        },
+        {
+          "mode": "prescribed",
+          "initial_object_x_offset_m": 0.0,
+          "clips_action_scalars": 0,
+          "source_control_frames": 3507,
+          "tracking_joint_p95_rad": 0.0,
+          "tracking_gripper_p95_m": 0.0,
+          "max_clock_error_s": 5.086352885541601e-06,
+          "peak_object_penetration_m": 0.005871925667679589,
+          "peak_robot_environment_penetration_m": 0.0,
+          "physical_contact_passed": false,
+          "passed_objects": 0,
+          "objects": [
+            {
+              "object": "cube",
+              "source_frames": [
+                63,
+                582
+              ],
+              "max_rise_mm": 0.0,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "cyan_left",
+              "source_frames": [
+                1500,
+                2265
+              ],
+              "max_rise_mm": 0.0,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "green_lower_left",
+              "source_frames": [
+                2265,
+                3570
+              ],
+              "max_rise_mm": 0.1570759706469027,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "green_middle",
+              "source_frames": [
+                582,
+                1500
+              ],
+              "max_rise_mm": 0.5671861412168202,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            }
+          ]
+        }
+      ],
+      "real_object_pose_error_m": null,
+      "source_manifest_sha256": "dd639e642b4be3a595f2a9f49cc8cd40f27ce218b91988ec9857e494e473df57",
+      "scene_sha256": "d0031a9257cc895e0217f4e8cae4fe6e1fcc0e3ce124611c0bb902ef955cf133",
+      "source_references_sha256": "ca61efb2fa2e16269f80cca2c6f0263c1bd79d924a7e909147b9dd139afe9116",
+      "all_recorded_action_trials_passed": false
+    },
+    {
+      "episode": 36747,
+      "modeled_source_interval": [
+        138,
+        4074
+      ],
+      "object_count": 4,
+      "trials": [
+        {
+          "mode": "recorded_actions",
+          "initial_object_x_offset_m": 0.0,
+          "clips_action_scalars": 0,
+          "source_control_frames": 3936,
+          "tracking_joint_p95_rad": 0.046859602868683195,
+          "tracking_gripper_p95_m": 0.0018744187400256936,
+          "max_clock_error_s": 1.3224183362581243e-05,
+          "peak_object_penetration_m": 0.003465501260721375,
+          "peak_robot_environment_penetration_m": 0.0014841102155900043,
+          "physical_contact_passed": false,
+          "passed_objects": 0,
+          "objects": [
+            {
+              "object": "cube",
+              "source_frames": [
+                138,
+                720
+              ],
+              "max_rise_mm": 6.294425654892743,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "violet_left",
+              "source_frames": [
+                1080,
+                1983
+              ],
+              "max_rise_mm": 12.551945008956192,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "orange_lower",
+              "source_frames": [
+                1983,
+                4074
+              ],
+              "max_rise_mm": 0.023759330239660204,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "violet_lower",
+              "source_frames": [
+                720,
+                1080
+              ],
+              "max_rise_mm": 0.0,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            }
+          ]
+        },
+        {
+          "mode": "recorded_actions",
+          "initial_object_x_offset_m": -0.002,
+          "clips_action_scalars": 0,
+          "source_control_frames": 3936,
+          "tracking_joint_p95_rad": 0.046770334770561243,
+          "tracking_gripper_p95_m": 0.0017622468199491174,
+          "max_clock_error_s": 1.3224183362581243e-05,
+          "peak_object_penetration_m": 0.00337384132141433,
+          "peak_robot_environment_penetration_m": 0.001484111213145183,
+          "physical_contact_passed": false,
+          "passed_objects": 0,
+          "objects": [
+            {
+              "object": "cube",
+              "source_frames": [
+                138,
+                720
+              ],
+              "max_rise_mm": 6.08951798957047,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "violet_left",
+              "source_frames": [
+                1080,
+                1983
+              ],
+              "max_rise_mm": 12.508340222852423,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "orange_lower",
+              "source_frames": [
+                1983,
+                4074
+              ],
+              "max_rise_mm": 0.08744133549722088,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "violet_lower",
+              "source_frames": [
+                720,
+                1080
+              ],
+              "max_rise_mm": 0.0,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            }
+          ]
+        },
+        {
+          "mode": "recorded_actions",
+          "initial_object_x_offset_m": 0.002,
+          "clips_action_scalars": 0,
+          "source_control_frames": 3936,
+          "tracking_joint_p95_rad": 0.04685960301535323,
+          "tracking_gripper_p95_m": 0.0018707894781340923,
+          "max_clock_error_s": 1.3224183362581243e-05,
+          "peak_object_penetration_m": 0.003465114506484999,
+          "peak_robot_environment_penetration_m": 0.0014841114763252576,
+          "physical_contact_passed": false,
+          "passed_objects": 0,
+          "objects": [
+            {
+              "object": "cube",
+              "source_frames": [
+                138,
+                720
+              ],
+              "max_rise_mm": 6.3215306347700615,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "violet_left",
+              "source_frames": [
+                1080,
+                1983
+              ],
+              "max_rise_mm": 12.534755722975548,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "orange_lower",
+              "source_frames": [
+                1983,
+                4074
+              ],
+              "max_rise_mm": 0.4493017459506962,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "violet_lower",
+              "source_frames": [
+                720,
+                1080
+              ],
+              "max_rise_mm": 0.0,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            }
+          ]
+        },
+        {
+          "mode": "prescribed",
+          "initial_object_x_offset_m": 0.0,
+          "clips_action_scalars": 0,
+          "source_control_frames": 3936,
+          "tracking_joint_p95_rad": 0.0,
+          "tracking_gripper_p95_m": 0.0,
+          "max_clock_error_s": 1.3224183362581243e-05,
+          "peak_object_penetration_m": 0.013755754076922378,
+          "peak_robot_environment_penetration_m": 0.0,
+          "physical_contact_passed": false,
+          "passed_objects": 0,
+          "objects": [
+            {
+              "object": "cube",
+              "source_frames": [
+                138,
+                720
+              ],
+              "max_rise_mm": 0.0,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "violet_left",
+              "source_frames": [
+                1080,
+                1983
+              ],
+              "max_rise_mm": 2.8415388994102035,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "orange_lower",
+              "source_frames": [
+                1983,
+                4074
+              ],
+              "max_rise_mm": 2.4094777617203604,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            },
+            {
+              "object": "violet_lower",
+              "source_frames": [
+                720,
+                1080
+              ],
+              "max_rise_mm": 0.0,
+              "bilateral_lift_run_frames": 0,
+              "final_supported_in_bin_frames": 0,
+              "passed": false
+            }
+          ]
+        }
+      ],
+      "real_object_pose_error_m": null,
+      "source_manifest_sha256": "d7aaa06f2b84e7434c10bd9926025f869a830f12ccbd2dd4b535b31076521bf1",
+      "scene_sha256": "c64b17ca076a98d6dfc47dc0b2adb48ccd752410eb624aed143a96aae788558a",
+      "source_references_sha256": "c3c467249e0a3e5623958d2a8ccb7d3723ae1b9c1258cc2264f33b9ee7736797",
+      "all_recorded_action_trials_passed": false
+    }
+  ]
+}
