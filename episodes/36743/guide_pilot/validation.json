@@ -1,0 +1,29 @@
+{
+  "source_episode": 36743,
+  "split_group": "FineART-episode-36743",
+  "upstream_guide_commit": "5f3aacf6f3eec4936da8a2f301b006f4d72ca235",
+  "real_sample_count": 5,
+  "sim_preview_sample_count": 4,
+  "fork_count": 1,
+  "real_conditioned_sim_rows": 0,
+  "recovery_follow_on_pass": true,
+  "max_completion_tokens": 431,
+  "completion_tokens": {
+    "ep36743_f02094_act": 431,
+    "ep36743_f02442_act": 399,
+    "ep36743_f02646_act": 361,
+    "ep36743_f02856_act": 386,
+    "ep36743_f03087_act": 382,
+    "ep36743_t1_grasp_act": 78,
+    "ep36743_t1_grasp_predict_a": 76,
+    "ep36743_t1_grasp_predict_b": 77,
+    "ep36743_t1_grasp_recover": 122
+  },
+  "image_size_px": [
+    640,
+    360
+  ],
+  "tokenizer_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+  "exporter_sha256": "64867b1dfc72efd8a6e9a29751687fd50e1b92d3e914abb48df06fe494e0b0c0",
+  "fixed_window_split_assigned": false
+}
