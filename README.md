@@ -4,6 +4,12 @@
 
 共 3 条 episode、12 次物体交互、60 个阶段和 120 条反事实与恢复分支。导出 180 条结果预测样本和 120 条恢复样本。
 
+## 最新人工审核批次 v1
+
+[审核总览](review_batch_v1/README.md)收录 **124 条样本**，包括 28 条真机 FAST 动作窗和来自 24 组实跑分叉的 96 条仿真对话。每组有四视角输入、正常与反事实结果、恢复后的回位结果及控制 JSON。每条样本另附两种等义措辞。
+
+[36743](review_batch_v1/36743/README.md) · [36746](review_batch_v1/36746/README.md) · [36747](review_batch_v1/36747/README.md) · [验收统计](review_batch_v1/validation.json)
+
 ## 看样本
 
 ![正常抓取与夹空后恢复](episodes/36743/grasp_fork.gif)

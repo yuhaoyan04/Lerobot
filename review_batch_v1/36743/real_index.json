@@ -1,0 +1,136 @@
+{
+  "episode": 36743,
+  "task": "Pick & Place Dice",
+  "source_state_count": 4091,
+  "source_action_count_with_next_observation": 4090,
+  "annotations": [
+    {
+      "source_interval": [
+        159,
+        621
+      ],
+      "source_annotation": {
+        "text": "Put the right big violet dice into the green bin",
+        "timestamp_s": 5.300000190734863,
+        "frame": 159,
+        "source": "FineART_human_annotation"
+      },
+      "repeated_source_annotations": [],
+      "simulation_operation": 1
+    },
+    {
+      "source_interval": [
+        621,
+        1152
+      ],
+      "source_annotation": {
+        "text": "Put the big violet dice into the green bin",
+        "timestamp_s": 20.700000762939453,
+        "frame": 621,
+        "source": "FineART_human_annotation"
+      },
+      "repeated_source_annotations": [],
+      "simulation_operation": 2
+    },
+    {
+      "source_interval": [
+        1152,
+        1638
+      ],
+      "source_annotation": {
+        "text": "Put the big orange dice into the green bin",
+        "timestamp_s": 38.400001525878906,
+        "frame": 1152,
+        "source": "FineART_human_annotation"
+      },
+      "repeated_source_annotations": [],
+      "simulation_operation": 3
+    },
+    {
+      "source_interval": [
+        1638,
+        2094
+      ],
+      "source_annotation": {
+        "text": "Put the big red dice into the green bin",
+        "timestamp_s": 54.599998474121094,
+        "frame": 1638,
+        "source": "FineART_human_annotation"
+      },
+      "repeated_source_annotations": [],
+      "simulation_operation": 4
+    },
+    {
+      "source_interval": [
+        2094,
+        2442
+      ],
+      "source_annotation": {
+        "text": "Put the green dice into the green bin",
+        "timestamp_s": 69.80000305175781,
+        "frame": 2094,
+        "source": "FineART_human_annotation"
+      },
+      "repeated_source_annotations": [],
+      "simulation_operation": null
+    },
+    {
+      "source_interval": [
+        2442,
+        2646
+      ],
+      "source_annotation": {
+        "text": "Put the violet dice into the green bin",
+        "timestamp_s": 81.4000015258789,
+        "frame": 2442,
+        "source": "FineART_human_annotation"
+      },
+      "repeated_source_annotations": [],
+      "simulation_operation": null
+    },
+    {
+      "source_interval": [
+        2646,
+        2856
+      ],
+      "source_annotation": {
+        "text": "Put the red dice into the green bin",
+        "timestamp_s": 88.19999694824219,
+        "frame": 2646,
+        "source": "FineART_human_annotation"
+      },
+      "repeated_source_annotations": [],
+      "simulation_operation": null
+    },
+    {
+      "source_interval": [
+        2856,
+        3087
+      ],
+      "source_annotation": {
+        "text": "Put the orange dice into the green bin",
+        "timestamp_s": 95.19999694824219,
+        "frame": 2856,
+        "source": "FineART_human_annotation"
+      },
+      "repeated_source_annotations": [],
+      "simulation_operation": null
+    },
+    {
+      "source_interval": [
+        3087,
+        3279
+      ],
+      "source_annotation": {
+        "text": "Put the yellow dice into the green bin",
+        "timestamp_s": 102.9000015258789,
+        "frame": 3087,
+        "source": "FineART_human_annotation"
+      },
+      "repeated_source_annotations": [],
+      "simulation_operation": null
+    }
+  ],
+  "rejected_windows": [],
+  "exporter_sha256": "cb04d2641344e4dfe6a0e00525baf2f43454dc8ca5213241c8ecf46f32ab5a2c"
+}

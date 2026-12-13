@@ -1,0 +1,157 @@
+{
+  "episode": 36747,
+  "task": "Pick & Place Dice",
+  "source_state_count": 5814,
+  "source_action_count_with_next_observation": 5813,
+  "annotations": [
+    {
+      "source_interval": [
+        138,
+        720
+      ],
+      "source_annotation": {
+        "text": "Put the large red die into the blue bin",
+        "timestamp_s": 4.599999904632568,
+        "frame": 138,
+        "source": "FineART_human_annotation"
+      },
+      "repeated_source_annotations": [
+        {
+          "text": "Put the large red die into the blue bin",
+          "timestamp_s": 15.300000190734863,
+          "frame": 459,
+          "source": "FineART_human_annotation"
+        }
+      ],
+      "simulation_operation": 1
+    },
+    {
+      "source_interval": [
+        720,
+        1080
+      ],
+      "source_annotation": {
+        "text": "Put the bottom large purple die into the blue bin",
+        "timestamp_s": 24.0,
+        "frame": 720,
+        "source": "FineART_human_annotation"
+      },
+      "repeated_source_annotations": [
+        {
+          "text": "Put the bottom large purple die into the blue bin",
+          "timestamp_s": 31.799999237060547,
+          "frame": 954,
+          "source": "FineART_human_annotation"
+        }
+      ],
+      "simulation_operation": 2
+    },
+    {
+      "source_interval": [
+        1080,
+        1983
+      ],
+      "source_annotation": {
+        "text": "Put the large purple die into the blue bin",
+        "timestamp_s": 36.0,
+        "frame": 1080,
+        "source": "FineART_human_annotation"
+      },
+      "repeated_source_annotations": [
+        {
+          "text": "Put the large purple die into the blue bin",
+          "timestamp_s": 55.599998474121094,
+          "frame": 1668,
+          "source": "FineART_human_annotation"
+        }
+      ],
+      "simulation_operation": 3
+    },
+    {
+      "source_interval": [
+        1983,
+        4074
+      ],
+      "source_annotation": {
+        "text": "Put the large orange die into the blue bin",
+        "timestamp_s": 66.0999984741211,
+        "frame": 1983,
+        "source": "FineART_human_annotation"
+      },
+      "repeated_source_annotations": [
+        {
+          "text": "Put the large orange die into the blue bin",
+          "timestamp_s": 76.4000015258789,
+          "frame": 2292,
+          "source": "FineART_human_annotation"
+        }
+      ],
+      "simulation_operation": 4
+    },
+    {
+      "source_interval": [
+        4074,
+        4386
+      ],
+      "source_annotation": {
+        "text": "Put the small yellow die into the blue bin",
+        "timestamp_s": 135.8000030517578,
+        "frame": 4074,
+        "source": "FineART_human_annotation"
+      },
+      "repeated_source_annotations": [],
+      "simulation_operation": null
+    },
+    {
+      "source_interval": [
+        4386,
+        4701
+      ],
+      "source_annotation": {
+        "text": "Put the small dark green die into the blue bin",
+        "timestamp_s": 146.1999969482422,
+        "frame": 4386,
+        "source": "FineART_human_annotation"
+      },
+      "repeated_source_annotations": [],
+      "simulation_operation": null
+    },
+    {
+      "source_interval": [
+        4701,
+        5013
+      ],
+      "source_annotation": {
+        "text": "Put the small red die into the blue bin",
+        "timestamp_s": 156.6999969482422,
+        "frame": 4701,
+        "source": "FineART_human_annotation"
+      },
+      "repeated_source_annotations": [],
+      "simulation_operation": null
+    },
+    {
+      "source_interval": [
+        5013,
+        5514
+      ],
+      "source_annotation": {
+        "text": "Put the small light green die into the blue bin",
+        "timestamp_s": 167.10000610351562,
+        "frame": 5013,
+        "source": "FineART_human_annotation"
+      },
+      "repeated_source_annotations": [
+        {
+          "text": "Put the small light green die into the blue bin",
+          "timestamp_s": 178.3000030517578,
+          "frame": 5349,
+          "source": "FineART_human_annotation"
+        }
+      ],
+      "simulation_operation": null
+    }
+  ],
+  "rejected_windows": [],
+  "exporter_sha256": "cb04d2641344e4dfe6a0e00525baf2f43454dc8ca5213241c8ecf46f32ab5a2c"
+}

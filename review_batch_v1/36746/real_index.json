@@ -1,0 +1,164 @@
+{
+  "episode": 36746,
+  "task": "Pick & Place Dice",
+  "source_state_count": 5530,
+  "source_action_count_with_next_observation": 5529,
+  "annotations": [
+    {
+      "source_interval": [
+        63,
+        582
+      ],
+      "source_annotation": {
+        "text": "Put the big orange dice into the transparent bin",
+        "timestamp_s": 2.0999999046325684,
+        "frame": 63,
+        "source": "FineART_human_annotation"
+      },
+      "repeated_source_annotations": [],
+      "simulation_operation": 1
+    },
+    {
+      "source_interval": [
+        582,
+        1500
+      ],
+      "source_annotation": {
+        "text": "Put the top big green dice into the transparent bin",
+        "timestamp_s": 19.399999618530273,
+        "frame": 582,
+        "source": "FineART_human_annotation"
+      },
+      "repeated_source_annotations": [],
+      "simulation_operation": 2
+    },
+    {
+      "source_interval": [
+        1500,
+        2265
+      ],
+      "source_annotation": {
+        "text": "Put the big blue dice into the transparent bin",
+        "timestamp_s": 50.0,
+        "frame": 1500,
+        "source": "FineART_human_annotation"
+      },
+      "repeated_source_annotations": [],
+      "simulation_operation": 3
+    },
+    {
+      "source_interval": [
+        2265,
+        3570
+      ],
+      "source_annotation": {
+        "text": "Put the big green dice into the transparent bin",
+        "timestamp_s": 75.5,
+        "frame": 2265,
+        "source": "FineART_human_annotation"
+      },
+      "repeated_source_annotations": [],
+      "simulation_operation": 4
+    },
+    {
+      "source_interval": [
+        3570,
+        3978
+      ],
+      "source_annotation": {
+        "text": "Put the small violet dice into the transparent bin",
+        "timestamp_s": 119.0,
+        "frame": 3570,
+        "source": "FineART_human_annotation"
+      },
+      "repeated_source_annotations": [],
+      "simulation_operation": null
+    },
+    {
+      "source_interval": [
+        3978,
+        4167
+      ],
+      "source_annotation": {
+        "text": "Put the small yellow dice into the transparent bin",
+        "timestamp_s": 132.60000610351562,
+        "frame": 3978,
+        "source": "FineART_human_annotation"
+      },
+      "repeated_source_annotations": [],
+      "simulation_operation": null
+    },
+    {
+      "source_interval": [
+        4167,
+        4410
+      ],
+      "source_annotation": {
+        "text": "Put the top small black dice into the transparent bin",
+        "timestamp_s": 138.89999389648438,
+        "frame": 4167,
+        "source": "FineART_human_annotation"
+      },
+      "repeated_source_annotations": [],
+      "simulation_operation": null
+    },
+    {
+      "source_interval": [
+        4410,
+        4632
+      ],
+      "source_annotation": {
+        "text": "Put the small blue dice into the transparent bin",
+        "timestamp_s": 147.0,
+        "frame": 4410,
+        "source": "FineART_human_annotation"
+      },
+      "repeated_source_annotations": [],
+      "simulation_operation": null
+    },
+    {
+      "source_interval": [
+        4632,
+        4857
+      ],
+      "source_annotation": {
+        "text": "Put the small black dice into the transparent bin",
+        "timestamp_s": 154.39999389648438,
+        "frame": 4632,
+        "source": "FineART_human_annotation"
+      },
+      "repeated_source_annotations": [],
+      "simulation_operation": null
+    },
+    {
+      "source_interval": [
+        4857,
+        5118
+      ],
+      "source_annotation": {
+        "text": "Put the small red dice into the transparent bin",
+        "timestamp_s": 161.89999389648438,
+        "frame": 4857,
+        "source": "FineART_human_annotation"
+      },
+      "repeated_source_annotations": [],
+      "simulation_operation": null
+    },
+    {
+      "source_interval": [
+        5118,
+        5274
+      ],
+      "source_annotation": {
+        "text": "Put the small orange dice into the transparent bin",
+        "timestamp_s": 170.60000610351562,
+        "frame": 5118,
+        "source": "FineART_human_annotation"
+      },
+      "repeated_source_annotations": [],
+      "simulation_operation": null
+    }
+  ],
+  "rejected_windows": [],
+  "exporter_sha256": "cb04d2641344e4dfe6a0e00525baf2f43454dc8ca5213241c8ecf46f32ab5a2c"
+}

@@ -1,0 +1,169 @@
+{
+  "fork": {
+    "fork_group_id": "ep36747_t1_grasp_v1",
+    "split_group": "FineART-episode-36747",
+    "object": "large red die",
+    "object_number": 1,
+    "source_episode": 36747,
+    "stage": "grasp",
+    "negative_count": 1,
+    "act_sample": "ep36747_t1_grasp_v1_act",
+    "nominal_sample": "ep36747_t1_grasp_v1_predict_a",
+    "negative_sample": "ep36747_t1_grasp_v1_predict_b",
+    "recovery_sample": "ep36747_t1_grasp_v1_recover",
+    "intervention": "lift_with_open_jaws",
+    "start_sha256": "05995beef30f1b48c762ebe51bf5d53ae4a8de68b866863bbee22f4a2c2633e1",
+    "failure_sha256": "f0c09c274014accb2d8eaafa2146876ed949fdd99b76c0f41bb756b2669786a5"
+  },
+  "messages_with_current_four_views": [
+    {
+      "sample_id": "ep36747_t1_grasp_v1_act",
+      "sample_type": "slow_start_plan",
+      "visual_domain": "sim",
+      "split_group": "FineART-episode-36747",
+      "images": [
+        "36747/images/sim_ep36747_t1_grasp_v1_start_cam_high.jpg",
+        "36747/images/sim_ep36747_t1_grasp_v1_start_cam_low.jpg",
+        "36747/images/sim_ep36747_t1_grasp_v1_start_cam_left_wrist.jpg",
+        "36747/images/sim_ep36747_t1_grasp_v1_start_cam_right_wrist.jpg"
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use ee_delta_mm_deg_v3 with the FineART Trossen robot and the fixed schedule. Motion commands use signed world-axis translation in 0.1 mm increments and rotations in 0.1 degrees. Gripper carriage deltas are in 0.01 mm, with positive opening and targets between 0 and 44 mm. Briefly state the observation and action check in <think>, then output JSON with progress and synchronized left and right steps. Use wait for an unchanged arm."
+        },
+        {
+          "role": "user",
+          "content": "cam_high <image>\ncam_low <image>\ncam_left_wrist <image>\ncam_right_wrist <image>\n{\"task\":\"Put the dice into the bin.\",\"subtask\":\"Grasp and lift the large red die with the right arm.\",\"position_unit\":\"mm\",\"state\":{\"left\":{\"position_mm\":[23.54,667.68,180.83],\"quaternion_xyzw\":[0.045392,-0.054151,-0.636738,0.767836],\"carriage_mm\":3.08},\"right\":{\"position_mm\":[-111.8,297.3,12.81],\"quaternion_xyzw\":[0.509832,-0.489964,-0.508548,-0.49131],\"carriage_mm\":44.0}},\"action_profile\":{\"protocol_id\":\"ee_delta_mm_deg_v3\",\"profile_id\":\"fineart_trossen_v1\",\"encoding_profile_id\":\"fineart_standard_v1\"},\"control\":{\"source_fps\":30,\"step_ticks\":[36,52]},\"command_frame\":\"fineart_trossen_world\"}"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>The right jaws are positioned at the die. Close before lifting and check that the die follows.</think>\n{\"progress\":null,\"steps\":[{\"left\":[\"wait\"],\"right\":[\"grip -13.95\"]},{\"left\":[\"wait\"],\"right\":[\"move z +41.0\"]}]}"
+        }
+      ],
+      "scene_id": "ep36747_obj1",
+      "fork_group_id": "ep36747_t1_grasp_v1",
+      "cot_style": "free"
+    },
+    {
+      "sample_id": "ep36747_t1_grasp_v1_predict_a",
+      "sample_type": "counterfactual_predict",
+      "visual_domain": "sim",
+      "split_group": "FineART-episode-36747",
+      "images": [
+        "36747/images/sim_ep36747_t1_grasp_v1_start_cam_high.jpg",
+        "36747/images/sim_ep36747_t1_grasp_v1_start_cam_low.jpg",
+        "36747/images/sim_ep36747_t1_grasp_v1_start_cam_left_wrist.jpg",
+        "36747/images/sim_ep36747_t1_grasp_v1_start_cam_right_wrist.jpg"
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use the current four views, dual-arm state, fixed timestep schedule, and one candidate to predict the local physical result. Return JSON with outcome_category, failure_code, and after_state. Object positions are in cm in the named frame. Command and robot position units are mm. Mark whether the local stage goal was met with stage_goal_met."
+        },
+        {
+          "role": "user",
+          "content": "cam_high <image>\ncam_low <image>\ncam_left_wrist <image>\ncam_right_wrist <image>\n{\"task\":\"Put the dice into the bin.\",\"subtask\":\"Grasp and lift the large red die with the right arm.\",\"position_unit\":\"mm\",\"state\":{\"left\":{\"position_mm\":[23.54,667.68,180.83],\"quaternion_xyzw\":[0.045392,-0.054151,-0.636738,0.767836],\"carriage_mm\":3.08},\"right\":{\"position_mm\":[-111.8,297.3,12.81],\"quaternion_xyzw\":[0.509832,-0.489964,-0.508548,-0.49131],\"carriage_mm\":44.0}},\"action_profile\":{\"protocol_id\":\"ee_delta_mm_deg_v3\",\"profile_id\":\"fineart_trossen_v1\",\"encoding_profile_id\":\"fineart_standard_v1\"},\"control\":{\"source_fps\":30,\"step_ticks\":[36,52]},\"command_frame\":\"fineart_trossen_world\",\"candidate\":{\"progress\":null,\"steps\":[{\"left\":[\"wait\"],\"right\":[\"grip -13.95\"]},{\"left\":[\"wait\"],\"right\":[\"move z +41.0\"]}]},\"object_frame\":\"fineart_trossen_world\"}"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"outcome_category\":\"progressed\",\"failure_code\":null,\"stage_goal_met\":true,\"after_state\":{\"object_frame\":\"fineart_trossen_world\",\"objects\":[{\"name\":\"large red die\",\"pos_cm\":[-11.2,29.8,5.6],\"held_by\":\"right\",\"inside_bin_xy_extent\":false,\"supported_by_bin_floor\":false}]}}"
+        }
+      ],
+      "scene_id": "ep36747_obj1",
+      "fork_group_id": "ep36747_t1_grasp_v1",
+      "branch_type": "nominal"
+    },
+    {
+      "sample_id": "ep36747_t1_grasp_v1_predict_b",
+      "sample_type": "counterfactual_predict",
+      "visual_domain": "sim",
+      "split_group": "FineART-episode-36747",
+      "images": [
+        "36747/images/sim_ep36747_t1_grasp_v1_start_cam_high.jpg",
+        "36747/images/sim_ep36747_t1_grasp_v1_start_cam_low.jpg",
+        "36747/images/sim_ep36747_t1_grasp_v1_start_cam_left_wrist.jpg",
+        "36747/images/sim_ep36747_t1_grasp_v1_start_cam_right_wrist.jpg"
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use the current four views, dual-arm state, fixed timestep schedule, and one candidate to predict the local physical result. Return JSON with outcome_category, failure_code, and after_state. Object positions are in cm in the named frame. Command and robot position units are mm. Mark whether the local stage goal was met with stage_goal_met."
+        },
+        {
+          "role": "user",
+          "content": "cam_high <image>\ncam_low <image>\ncam_left_wrist <image>\ncam_right_wrist <image>\n{\"task\":\"Put the dice into the bin.\",\"subtask\":\"Grasp and lift the large red die with the right arm.\",\"position_unit\":\"mm\",\"state\":{\"left\":{\"position_mm\":[23.54,667.68,180.83],\"quaternion_xyzw\":[0.045392,-0.054151,-0.636738,0.767836],\"carriage_mm\":3.08},\"right\":{\"position_mm\":[-111.8,297.3,12.81],\"quaternion_xyzw\":[0.509832,-0.489964,-0.508548,-0.49131],\"carriage_mm\":44.0}},\"action_profile\":{\"protocol_id\":\"ee_delta_mm_deg_v3\",\"profile_id\":\"fineart_trossen_v1\",\"encoding_profile_id\":\"fineart_standard_v1\"},\"control\":{\"source_fps\":30,\"step_ticks\":[36,52]},\"command_frame\":\"fineart_trossen_world\",\"candidate\":{\"progress\":null,\"steps\":[{\"left\":[\"wait\"],\"right\":[\"wait\"]},{\"left\":[\"wait\"],\"right\":[\"move z +41.0\"]}]},\"object_frame\":\"fineart_trossen_world\"}"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"outcome_category\":\"missed_grasp\",\"failure_code\":\"MISSED_GRASP\",\"stage_goal_met\":false,\"after_state\":{\"object_frame\":\"fineart_trossen_world\",\"objects\":[{\"name\":\"large red die\",\"pos_cm\":[-11.2,29.8,1.6],\"held_by\":\"none\",\"inside_bin_xy_extent\":false,\"supported_by_bin_floor\":false}]}}"
+        }
+      ],
+      "scene_id": "ep36747_obj1",
+      "fork_group_id": "ep36747_t1_grasp_v1",
+      "branch_type": "counterfactual"
+    },
+    {
+      "sample_id": "ep36747_t1_grasp_v1_recover",
+      "sample_type": "slow_perturbation_replan",
+      "visual_domain": "sim",
+      "split_group": "FineART-episode-36747",
+      "images": [
+        "36747/images/sim_ep36747_t1_grasp_v1_negative_end_cam_high.jpg",
+        "36747/images/sim_ep36747_t1_grasp_v1_negative_end_cam_low.jpg",
+        "36747/images/sim_ep36747_t1_grasp_v1_negative_end_cam_left_wrist.jpg",
+        "36747/images/sim_ep36747_t1_grasp_v1_negative_end_cam_right_wrist.jpg"
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use ee_delta_mm_deg_v3 with the FineART Trossen robot and the fixed schedule. Motion commands use signed world-axis translation in 0.1 mm increments and rotations in 0.1 degrees. Gripper carriage deltas are in 0.01 mm, with positive opening and targets between 0 and 44 mm. Briefly state the observation and action check in <think>, then output JSON with progress and synchronized left and right steps. Use wait for an unchanged arm."
+        },
+        {
+          "role": "user",
+          "content": "cam_high <image>\ncam_low <image>\ncam_left_wrist <image>\ncam_right_wrist <image>\n{\"task\":\"Put the dice into the bin.\",\"subtask\":\"Grasp and lift the large red die with the right arm.\",\"position_unit\":\"mm\",\"state\":{\"left\":{\"position_mm\":[23.54,667.68,180.83],\"quaternion_xyzw\":[0.045392,-0.054151,-0.636738,0.767836],\"carriage_mm\":3.08},\"right\":{\"position_mm\":[-111.83,297.39,52.78],\"quaternion_xyzw\":[0.509779,-0.489938,-0.508603,-0.491334],\"carriage_mm\":44.0}},\"action_profile\":{\"protocol_id\":\"ee_delta_mm_deg_v3\",\"profile_id\":\"fineart_trossen_v1\",\"encoding_profile_id\":\"fineart_standard_v1\"},\"control\":{\"source_fps\":30,\"step_ticks\":[48,36,52]},\"command_frame\":\"fineart_trossen_world\"}"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>The right gripper rose without the die. Return to the grasp point, close, and lift again.</think>\n{\"progress\":null,\"steps\":[{\"left\":[\"wait\"],\"right\":[\"move z -40.0\"]},{\"left\":[\"wait\"],\"right\":[\"grip -13.95\"]},{\"left\":[\"wait\"],\"right\":[\"move z +41.0\"]}]}"
+        }
+      ],
+      "scene_id": "ep36747_obj1",
+      "fork_group_id": "ep36747_t1_grasp_v1",
+      "cot_style": "free"
+    }
+  ],
+  "alternate_subtask_wording": "Use the right gripper to pick up and raise the large red die.",
+  "images_after_audit": {
+    "nominal_end": {
+      "cam_high": "36747/images/sim_ep36747_t1_grasp_v1_nominal_end_cam_high.jpg",
+      "cam_low": "36747/images/sim_ep36747_t1_grasp_v1_nominal_end_cam_low.jpg",
+      "cam_left_wrist": "36747/images/sim_ep36747_t1_grasp_v1_nominal_end_cam_left_wrist.jpg",
+      "cam_right_wrist": "36747/images/sim_ep36747_t1_grasp_v1_nominal_end_cam_right_wrist.jpg"
+    },
+    "negative_end": {
+      "cam_high": "36747/images/sim_ep36747_t1_grasp_v1_negative_end_cam_high.jpg",
+      "cam_low": "36747/images/sim_ep36747_t1_grasp_v1_negative_end_cam_low.jpg",
+      "cam_left_wrist": "36747/images/sim_ep36747_t1_grasp_v1_negative_end_cam_left_wrist.jpg",
+      "cam_right_wrist": "36747/images/sim_ep36747_t1_grasp_v1_negative_end_cam_right_wrist.jpg"
+    },
+    "recovery_end": {
+      "cam_high": "36747/images/sim_ep36747_t1_grasp_v1_recovery_end_cam_high.jpg",
+      "cam_low": "36747/images/sim_ep36747_t1_grasp_v1_recovery_end_cam_low.jpg",
+      "cam_left_wrist": "36747/images/sim_ep36747_t1_grasp_v1_recovery_end_cam_left_wrist.jpg",
+      "cam_right_wrist": "36747/images/sim_ep36747_t1_grasp_v1_recovery_end_cam_right_wrist.jpg"
+    },
+    "nominal_placed": {
+      "cam_high": "36747/images/sim_ep36747_t1_grasp_v1_nominal_placed_cam_high.jpg",
+      "cam_low": "36747/images/sim_ep36747_t1_grasp_v1_nominal_placed_cam_low.jpg",
+      "cam_left_wrist": "36747/images/sim_ep36747_t1_grasp_v1_nominal_placed_cam_left_wrist.jpg",
+      "cam_right_wrist": "36747/images/sim_ep36747_t1_grasp_v1_nominal_placed_cam_right_wrist.jpg"
+    },
+    "recovery_placed": {
+      "cam_high": "36747/images/sim_ep36747_t1_grasp_v1_recovery_placed_cam_high.jpg",
+      "cam_low": "36747/images/sim_ep36747_t1_grasp_v1_recovery_placed_cam_low.jpg",
+      "cam_left_wrist": "36747/images/sim_ep36747_t1_grasp_v1_recovery_placed_cam_left_wrist.jpg",
+      "cam_right_wrist": "36747/images/sim_ep36747_t1_grasp_v1_recovery_placed_cam_right_wrist.jpg"
+    }
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "fork": {
+    "fork_group_id": "ep36746_t3_release_v1",
+    "split_group": "FineART-episode-36746",
+    "object": "large cyan die",
+    "object_number": 3,
+    "source_episode": 36746,
+    "stage": "release",
+    "negative_count": 1,
+    "act_sample": "ep36746_t3_release_v1_act",
+    "nominal_sample": "ep36746_t3_release_v1_predict_a",
+    "negative_sample": "ep36746_t3_release_v1_predict_b",
+    "recovery_sample": "ep36746_t3_release_v1_recover",
+    "intervention": "tighten_then_withdraw",
+    "start_sha256": "2901918ee71af7e901eab00da2f6250b9566da68df0d089e8139c3e15b7c1988",
+    "failure_sha256": "a6af51a4be5a7b61ddcadb8cfd0e8d28592469884c6e93d4da7e2a6025365271"
+  },
+  "messages_with_current_four_views": [
+    {
+      "sample_id": "ep36746_t3_release_v1_act",
+      "sample_type": "slow_start_plan",
+      "visual_domain": "sim",
+      "split_group": "FineART-episode-36746",
+      "images": [
+        "36746/images/sim_ep36746_t3_release_v1_start_cam_high.jpg",
+        "36746/images/sim_ep36746_t3_release_v1_start_cam_low.jpg",
+        "36746/images/sim_ep36746_t3_release_v1_start_cam_left_wrist.jpg",
+        "36746/images/sim_ep36746_t3_release_v1_start_cam_right_wrist.jpg"
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use ee_delta_mm_deg_v3 with the FineART Trossen robot and the fixed schedule. Motion commands use signed world-axis translation in 0.1 mm increments and rotations in 0.1 degrees. Gripper carriage deltas are in 0.01 mm, with positive opening and targets between 0 and 44 mm. Briefly state the observation and action check in <think>, then output JSON with progress and synchronized left and right steps. Use wait for an unchanged arm."
+        },
+        {
+          "role": "user",
+          "content": "cam_high <image>\ncam_low <image>\ncam_left_wrist <image>\ncam_right_wrist <image>\n{\"task\":\"Put the dice into the bin.\",\"subtask\":\"Release the large cyan die onto the bin floor, then raise the left gripper clear.\",\"position_unit\":\"mm\",\"state\":{\"left\":{\"position_mm\":[218.01,485.15,18.99],\"quaternion_xyzw\":[0.395657,0.396306,-0.585531,0.586131],\"carriage_mm\":33.53},\"right\":{\"position_mm\":[-185.72,132.15,197.88],\"quaternion_xyzw\":[0.044853,-0.041421,0.981288,0.182612],\"carriage_mm\":44.0}},\"action_profile\":{\"protocol_id\":\"ee_delta_mm_deg_v3\",\"profile_id\":\"fineart_trossen_v1\",\"encoding_profile_id\":\"fineart_standard_v1\"},\"control\":{\"source_fps\":30,\"step_ticks\":[45,42]},\"command_frame\":\"fineart_trossen_world\"}"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>The left jaws hold the die low inside the bin. Open, let it settle, then raise the gripper clear.</think>\n{\"progress\":null,\"steps\":[{\"left\":[\"grip +10.47\"],\"right\":[\"wait\"]},{\"left\":[\"move z +60.0\"],\"right\":[\"wait\"]}]}"
+        }
+      ],
+      "scene_id": "ep36746_obj3",
+      "fork_group_id": "ep36746_t3_release_v1",
+      "cot_style": "free"
+    },
+    {
+      "sample_id": "ep36746_t3_release_v1_predict_a",
+      "sample_type": "counterfactual_predict",
+      "visual_domain": "sim",
+      "split_group": "FineART-episode-36746",
+      "images": [
+        "36746/images/sim_ep36746_t3_release_v1_start_cam_high.jpg",
+        "36746/images/sim_ep36746_t3_release_v1_start_cam_low.jpg",
+        "36746/images/sim_ep36746_t3_release_v1_start_cam_left_wrist.jpg",
+        "36746/images/sim_ep36746_t3_release_v1_start_cam_right_wrist.jpg"
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use the current four views, dual-arm state, fixed timestep schedule, and one candidate to predict the local physical result. Return JSON with outcome_category, failure_code, and after_state. Object positions are in cm in the named frame. Command and robot position units are mm. Mark whether the local stage goal was met with stage_goal_met."
+        },
+        {
+          "role": "user",
+          "content": "cam_high <image>\ncam_low <image>\ncam_left_wrist <image>\ncam_right_wrist <image>\n{\"task\":\"Put the dice into the bin.\",\"subtask\":\"Release the large cyan die onto the bin floor, then raise the left gripper clear.\",\"position_unit\":\"mm\",\"state\":{\"left\":{\"position_mm\":[218.01,485.15,18.99],\"quaternion_xyzw\":[0.395657,0.396306,-0.585531,0.586131],\"carriage_mm\":33.53},\"right\":{\"position_mm\":[-185.72,132.15,197.88],\"quaternion_xyzw\":[0.044853,-0.041421,0.981288,0.182612],\"carriage_mm\":44.0}},\"action_profile\":{\"protocol_id\":\"ee_delta_mm_deg_v3\",\"profile_id\":\"fineart_trossen_v1\",\"encoding_profile_id\":\"fineart_standard_v1\"},\"control\":{\"source_fps\":30,\"step_ticks\":[45,42]},\"command_frame\":\"fineart_trossen_world\",\"candidate\":{\"progress\":null,\"steps\":[{\"left\":[\"grip +10.47\"],\"right\":[\"wait\"]},{\"left\":[\"move z +60.0\"],\"right\":[\"wait\"]}]},\"object_frame\":\"fineart_trossen_world\"}"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"outcome_category\":\"progressed\",\"failure_code\":null,\"stage_goal_met\":true,\"after_state\":{\"object_frame\":\"fineart_trossen_world\",\"objects\":[{\"name\":\"large cyan die\",\"pos_cm\":[21.8,48.7,1.9],\"held_by\":\"none\",\"inside_bin_xy_extent\":true,\"supported_by_bin_floor\":true}]}}"
+        }
+      ],
+      "scene_id": "ep36746_obj3",
+      "fork_group_id": "ep36746_t3_release_v1",
+      "branch_type": "nominal"
+    },
+    {
+      "sample_id": "ep36746_t3_release_v1_predict_b",
+      "sample_type": "counterfactual_predict",
+      "visual_domain": "sim",
+      "split_group": "FineART-episode-36746",
+      "images": [
+        "36746/images/sim_ep36746_t3_release_v1_start_cam_high.jpg",
+        "36746/images/sim_ep36746_t3_release_v1_start_cam_low.jpg",
+        "36746/images/sim_ep36746_t3_release_v1_start_cam_left_wrist.jpg",
+        "36746/images/sim_ep36746_t3_release_v1_start_cam_right_wrist.jpg"
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use the current four views, dual-arm state, fixed timestep schedule, and one candidate to predict the local physical result. Return JSON with outcome_category, failure_code, and after_state. Object positions are in cm in the named frame. Command and robot position units are mm. Mark whether the local stage goal was met with stage_goal_met."
+        },
+        {
+          "role": "user",
+          "content": "cam_high <image>\ncam_low <image>\ncam_left_wrist <image>\ncam_right_wrist <image>\n{\"task\":\"Put the dice into the bin.\",\"subtask\":\"Release the large cyan die onto the bin floor, then raise the left gripper clear.\",\"position_unit\":\"mm\",\"state\":{\"left\":{\"position_mm\":[218.01,485.15,18.99],\"quaternion_xyzw\":[0.395657,0.396306,-0.585531,0.586131],\"carriage_mm\":33.53},\"right\":{\"position_mm\":[-185.72,132.15,197.88],\"quaternion_xyzw\":[0.044853,-0.041421,0.981288,0.182612],\"carriage_mm\":44.0}},\"action_profile\":{\"protocol_id\":\"ee_delta_mm_deg_v3\",\"profile_id\":\"fineart_trossen_v1\",\"encoding_profile_id\":\"fineart_standard_v1\"},\"control\":{\"source_fps\":30,\"step_ticks\":[45,42]},\"command_frame\":\"fineart_trossen_world\",\"candidate\":{\"progress\":null,\"steps\":[{\"left\":[\"grip -4.64\"],\"right\":[\"wait\"]},{\"left\":[\"move z +60.0\"],\"right\":[\"wait\"]}]},\"object_frame\":\"fineart_trossen_world\"}"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"outcome_category\":\"stalled_or_noop\",\"failure_code\":\"RETAINED_GRASP\",\"stage_goal_met\":false,\"after_state\":{\"object_frame\":\"fineart_trossen_world\",\"objects\":[{\"name\":\"large cyan die\",\"pos_cm\":[21.8,48.7,7.6],\"held_by\":\"left\",\"inside_bin_xy_extent\":true,\"supported_by_bin_floor\":false}]}}"
+        }
+      ],
+      "scene_id": "ep36746_obj3",
+      "fork_group_id": "ep36746_t3_release_v1",
+      "branch_type": "counterfactual"
+    },
+    {
+      "sample_id": "ep36746_t3_release_v1_recover",
+      "sample_type": "slow_perturbation_replan",
+      "visual_domain": "sim",
+      "split_group": "FineART-episode-36746",
+      "images": [
+        "36746/images/sim_ep36746_t3_release_v1_negative_end_cam_high.jpg",
+        "36746/images/sim_ep36746_t3_release_v1_negative_end_cam_low.jpg",
+        "36746/images/sim_ep36746_t3_release_v1_negative_end_cam_left_wrist.jpg",
+        "36746/images/sim_ep36746_t3_release_v1_negative_end_cam_right_wrist.jpg"
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use ee_delta_mm_deg_v3 with the FineART Trossen robot and the fixed schedule. Motion commands use signed world-axis translation in 0.1 mm increments and rotations in 0.1 degrees. Gripper carriage deltas are in 0.01 mm, with positive opening and targets between 0 and 44 mm. Briefly state the observation and action check in <think>, then output JSON with progress and synchronized left and right steps. Use wait for an unchanged arm."
+        },
+        {
+          "role": "user",
+          "content": "cam_high <image>\ncam_low <image>\ncam_left_wrist <image>\ncam_right_wrist <image>\n{\"task\":\"Put the dice into the bin.\",\"subtask\":\"Release the large cyan die onto the bin floor, then raise the left gripper clear.\",\"position_unit\":\"mm\",\"state\":{\"left\":{\"position_mm\":[218.03,485.16,77.02],\"quaternion_xyzw\":[0.395752,0.396524,-0.585449,0.586002],\"carriage_mm\":33.52},\"right\":{\"position_mm\":[-185.72,132.15,197.88],\"quaternion_xyzw\":[0.044853,-0.041421,0.981288,0.182612],\"carriage_mm\":44.0}},\"action_profile\":{\"protocol_id\":\"ee_delta_mm_deg_v3\",\"profile_id\":\"fineart_trossen_v1\",\"encoding_profile_id\":\"fineart_standard_v1\"},\"control\":{\"source_fps\":30,\"step_ticks\":[42,45,42]},\"command_frame\":\"fineart_trossen_world\"}"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>The die rose with the left jaws. Lower it back inside the bin, open, and check that it stays before lifting clear.</think>\n{\"progress\":null,\"steps\":[{\"left\":[\"move z -58.0\"],\"right\":[\"wait\"]},{\"left\":[\"grip +10.48\"],\"right\":[\"wait\"]},{\"left\":[\"move z +60.0\"],\"right\":[\"wait\"]}]}"
+        }
+      ],
+      "scene_id": "ep36746_obj3",
+      "fork_group_id": "ep36746_t3_release_v1",
+      "cot_style": "free"
+    }
+  ],
+  "alternate_subtask_wording": "Let go of the large cyan die at the bottom of the bin before lifting the left gripper away.",
+  "images_after_audit": {
+    "nominal_end": {
+      "cam_high": "36746/images/sim_ep36746_t3_release_v1_nominal_end_cam_high.jpg",
+      "cam_low": "36746/images/sim_ep36746_t3_release_v1_nominal_end_cam_low.jpg",
+      "cam_left_wrist": "36746/images/sim_ep36746_t3_release_v1_nominal_end_cam_left_wrist.jpg",
+      "cam_right_wrist": "36746/images/sim_ep36746_t3_release_v1_nominal_end_cam_right_wrist.jpg"
+    },
+    "negative_end": {
+      "cam_high": "36746/images/sim_ep36746_t3_release_v1_negative_end_cam_high.jpg",
+      "cam_low": "36746/images/sim_ep36746_t3_release_v1_negative_end_cam_low.jpg",
+      "cam_left_wrist": "36746/images/sim_ep36746_t3_release_v1_negative_end_cam_left_wrist.jpg",
+      "cam_right_wrist": "36746/images/sim_ep36746_t3_release_v1_negative_end_cam_right_wrist.jpg"
+    },
+    "recovery_end": {
+      "cam_high": "36746/images/sim_ep36746_t3_release_v1_recovery_end_cam_high.jpg",
+      "cam_low": "36746/images/sim_ep36746_t3_release_v1_recovery_end_cam_low.jpg",
+      "cam_left_wrist": "36746/images/sim_ep36746_t3_release_v1_recovery_end_cam_left_wrist.jpg",
+      "cam_right_wrist": "36746/images/sim_ep36746_t3_release_v1_recovery_end_cam_right_wrist.jpg"
+    },
+    "nominal_placed": {
+      "cam_high": "36746/images/sim_ep36746_t3_release_v1_nominal_placed_cam_high.jpg",
+      "cam_low": "36746/images/sim_ep36746_t3_release_v1_nominal_placed_cam_low.jpg",
+      "cam_left_wrist": "36746/images/sim_ep36746_t3_release_v1_nominal_placed_cam_left_wrist.jpg",
+      "cam_right_wrist": "36746/images/sim_ep36746_t3_release_v1_nominal_placed_cam_right_wrist.jpg"
+    },
+    "recovery_placed": {
+      "cam_high": "36746/images/sim_ep36746_t3_release_v1_recovery_placed_cam_high.jpg",
+      "cam_low": "36746/images/sim_ep36746_t3_release_v1_recovery_placed_cam_low.jpg",
+      "cam_left_wrist": "36746/images/sim_ep36746_t3_release_v1_recovery_placed_cam_left_wrist.jpg",
+      "cam_right_wrist": "36746/images/sim_ep36746_t3_release_v1_recovery_placed_cam_right_wrist.jpg"
+    }
+  }
+}
