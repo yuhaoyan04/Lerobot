@@ -4,7 +4,15 @@
 
 [批次入口与使用说明](production_batch_20261222/README.md)新增 **147 条实际记录**：24 条 FineART 真机动作窗口、1 条 DROID 比较窗口和 122 条新执行的独立仿真记录。包含 FAST、SLOW、48 条反事实预测及恢复/比较证据，采用 `wm_sample_v1`，附图像、分支证据、校验清单和验收统计。
 
-**全批待语义审核，正式训练导出为 0。真机场景重建尚未通过验收，25 条真机记录全部阻断对应反事实；仿真只声明 `sim_internal`，不声明与 FineART 真机场景等价。** [统一记录](production_batch_20261222/release/records.jsonl) · [训练候选](production_batch_20261222/release/sft_candidates.jsonl) · [验收报告](production_batch_20261222/REPORT.md)
+**全批待语义审核，正式训练导出为 0。真机场景重建尚未通过验收，25 条真机记录全部阻断对应反事实；仿真只声明 `sim_internal`，不声明与 FineART 真机场景等价。** [Markdown 图文样例](production_batch_20261222/SAMPLES.md) · [统一记录](production_batch_20261222/release/records.jsonl) · [训练候选](production_batch_20261222/release/sft_candidates.jsonl) · [验收报告](production_batch_20261222/REPORT.md)
+
+### 实际样本预览
+
+| 真机 FAST 当前帧 | 仿真正常动作结果 | 同一起点反事实结果 |
+| --- | --- | --- |
+| ![真机 FAST](production_batch_20261222/release/assets/66b1c095215725271f1f0ebe41e3d4473214fdfac0a0d0fb4f75e8e8587e1024.jpg) | ![正常结果](production_batch_20261222/release/assets/b47fc9bf69304be3b703eddf9bbf36f0b7085607eea599e603c1f0c489097ee7.jpg) | ![反事实结果](production_batch_20261222/release/assets/09e24fe2e4372e30f341b4129205a9a55eb6fe2df27aa6095af685b2192b3ec8.jpg) |
+
+[真机 FAST](production_batch_20261222/examples/real_fast.md) · [正常预测](production_batch_20261222/examples/predict_nominal.md) · [反事实预测](production_batch_20261222/examples/predict_counterfactual.md) · [SLOW Free](production_batch_20261222/examples/slow_free.md) · [SLOW Sim](production_batch_20261222/examples/slow_sim.md) · [失败恢复](production_batch_20261222/examples/recovery.md) · [DROID 比较](production_batch_20261222/examples/droid_compare.md)
 
 这份 SLOW 数据样例把真实示教与模拟器中的分叉轨迹放在同一条 episode 记录内。每条示教覆盖四枚大骰子。仿真依次完成靠近、抓取、搬入、释放和回位，为同一阶段的初始状态执行正常动作、错误动作，以及从错误结果出发的恢复动作。
 

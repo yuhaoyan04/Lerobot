@@ -28,15 +28,15 @@
 - `release/{sft,evaluation,sealed,review_only}_candidates.jsonl`：模型对话候选；训练候选的实际文件名是 `sft_candidates.jsonl`。
 - `release/sft_train.jsonl`：本批为空，不将待审候选自动视为可训练数据。
 - `release/assets/`：相对路径媒体和直接证据引用；记录和候选中的这些路径均相对于 `release/`。
-- `release/review.html`：交互式审阅页，展示非封存记录的前后图像和实际对话。GitHub 不执行该 HTML，请克隆后本地打开或启动静态服务器。
+- `SAMPLES.md`、`examples/*.md`：可直接在 GitHub 浏览的多视角图像、实际模型输入、监督输出和分支证据，涵盖 FAST、正常/反事实预测、SLOW Free/Sim、恢复和 DROID 比较。
 - `evidence/`、`schema/`、`provenance.json`：验收统计、测试命令、统一 Schema 和生产版本；原始绝对路径保留作来源追踪，不是可移植媒体地址。
 
 ```bash
 git clone https://github.com/yuhaoyan04/Lerobot.git
 cd Lerobot
 python3 production_batch_20261222/verify.py
-python3 -m http.server 8000 --directory production_batch_20261222/release
-# 浏览器打开 http://localhost:8000/review.html
+python3 production_batch_20261222/render_samples_md.py
+# 直接在 GitHub 或 Markdown 阅读器中打开 SAMPLES.md
 ```
 
 `verify.py` 仅用 Python 标准库，核对发布文件摘要、147 条记录、直接媒体/标签/fork 引用、候选分区及前向图像隔离。完整 schema/物理语义和生产回归在原生产环境中验收，198 项测试通过；这不替代逐条独立语义复核。
