@@ -1,5 +1,11 @@
 # FineART 分叉空间推理数据集
 
+## 2026-12-22 统一 Schema 生产批次
+
+[批次入口与使用说明](production_batch_20261222/README.md)新增 **147 条实际记录**：24 条 FineART 真机动作窗口、1 条 DROID 比较窗口和 122 条新执行的独立仿真记录。包含 FAST、SLOW、48 条反事实预测及恢复/比较证据，采用 `wm_sample_v1`，附图像、分支证据、校验清单和验收统计。
+
+**全批待语义审核，正式训练导出为 0。真机场景重建尚未通过验收，25 条真机记录全部阻断对应反事实；仿真只声明 `sim_internal`，不声明与 FineART 真机场景等价。** [统一记录](production_batch_20261222/release/records.jsonl) · [训练候选](production_batch_20261222/release/sft_candidates.jsonl) · [验收报告](production_batch_20261222/REPORT.md)
+
 这份 SLOW 数据样例把真实示教与模拟器中的分叉轨迹放在同一条 episode 记录内。每条示教覆盖四枚大骰子。仿真依次完成靠近、抓取、搬入、释放和回位，为同一阶段的初始状态执行正常动作、错误动作，以及从错误结果出发的恢复动作。
 
 共 3 条 episode、12 次物体交互、60 个阶段和 120 条反事实与恢复分支。导出 180 条结果预测样本和 120 条恢复样本。

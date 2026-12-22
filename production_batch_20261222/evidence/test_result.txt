@@ -1,0 +1,6 @@
+Final verification: 198 passed in 33.67s
+Working directory: /opt/huawei/explorer-env/dataset/ag_data/code/wmLLM
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /opt/huawei/explorer-env/dataset/ag_data/wm_runtime/envs/production-py311/bin/python -m pytest -q -p no:cacheprovider tests/test_production_dataset.py tests/test_cot_fork_contract.py tests/test_cot_fork_hash.py tests/test_cot_trajectory.py tests/test_cot_counterfactual.py tests/test_native_gate.py tests/test_cot_real.py tests/test_blind_shortcut.py tests/test_physical_facts.py tests/test_cot_continuation.py tests/test_bimanual_continuation.py tests/test_state_predict_physical.py
+
+Core touched file whitespace check: passed (git diff --check with per-command safe.directory).
+Whole release and job file manifests: passed; see audit_result.json.

@@ -1,0 +1,21 @@
+{
+  "batch_id": "fineart_pilot_20261222_v3",
+  "release_id": "3e03d882441f4f0caf7f9c8a9cf21e02204a0234a0fcbc2dde7a49b507394027",
+  "producer_repository": "https://github.com/Anguo-star/wmLLM",
+  "producer_code_snapshot_sha256": "087ca4097912697663fdbc633675ad3fdc664cdc2e0ed910b70265ee34004d3c",
+  "producer_environment": {
+    "av": "16.1.0",
+    "msgpack": "1.1.2",
+    "numpy": "1.26.4",
+    "pyarrow": "23.0.1",
+    "scipy": "1.17.1"
+  },
+  "source_batch_signature": "ca7f2af9b070db653d3b908d40e5ea01dd747d18a2982682fe1539d42de06421",
+  "source_manifest_sha256": "d0cbcb20935f83b24e0cb9ec81af390e5d4d8c8de84d9e27b8beecae515772cd",
+  "review_status": "pending",
+  "training_released": 0,
+  "real_sim_equivalence_claims": 0,
+  "producer_code_status": "local snapshot; this upload contains data and evidence, not producer implementation",
+  "release_integrity": "release/ is copied byte-for-byte; files.json verifies the original files",
+  "local_absolute_paths": "Original producer paths retained as provenance; media and direct label/fork references are relative to release/"
+}

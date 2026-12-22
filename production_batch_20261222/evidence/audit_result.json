@@ -1,0 +1,63 @@
+{
+  "batch": "/opt/huawei/explorer-env/dataset/ag_data/wm_runtime/outputs/production/fineart_pilot_20261222_v3",
+  "release": "/opt/huawei/explorer-env/dataset/ag_data/wm_runtime/outputs/production/fineart_pilot_20261222_v3/releases/3e03d882441f4f0caf7f9c8a9cf21e02204a0234a0fcbc2dde7a49b507394027.1797935072074860758",
+  "jobs_verified": 37,
+  "job_attempts": {
+    "1": 37
+  },
+  "job_events": {
+    "completed": 37,
+    "running": 37
+  },
+  "records_validated": 147,
+  "counts": {
+    "sft_candidates": 88,
+    "evaluation_candidates": 44,
+    "sealed_candidates": 15,
+    "review_only_candidates": 0,
+    "type:fast_continuation": 62,
+    "domain:real": 25,
+    "type:counterfactual_predict": 48,
+    "domain:sim": 122,
+    "type:slow_start_plan": 24,
+    "type:slow_perturbation_replan": 6,
+    "type:compare": 7
+  },
+  "future_image_leaks": 0,
+  "candidate_projection_mismatches": 0,
+  "cross_split_alias_conflicts": 0,
+  "missing_sim_measured_states": 0,
+  "unapproved_training_rows": 0,
+  "real_equivalence_claims": 0,
+  "real_frame_pts_checked": 198,
+  "max_real_pts_residual_s": 1.4241536462122895e-05,
+  "fineart_actual_frame_counts": {
+    "16": 16,
+    "8": 8
+  },
+  "max_endpoint_encoding_error_mm_deg_mm": [
+    0.07633630294450051,
+    0.08127039047580581,
+    0.004955552816390707
+  ],
+  "continuation_layouts": 6,
+  "continuation_comparisons": 24,
+  "continuation_totals": {
+    "paired": 24,
+    "b_only": 0,
+    "c_only": 18,
+    "both_failed": 6,
+    "both_success": 0,
+    "unscored": 0
+  },
+  "tests": {
+    "passed": 198,
+    "duration_s": 33.67
+  },
+  "limits": [
+    "Pending semantic review",
+    "Assisted simulator; no real scene equivalence",
+    "Tokenizer budget unmeasured",
+    "No large-scale throughput benchmark"
+  ]
+}
