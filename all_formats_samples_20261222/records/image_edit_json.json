@@ -1,0 +1,44 @@
+{
+  "inspection_schema": "source_format_preview_v1",
+  "source": "image_editing/multiref",
+  "format": "JSON 列表 · 多参考图路径与编辑指令",
+  "status": "sampled",
+  "training_export_allowed": false,
+  "source_identity": {
+    "path": "image_editing/multiref/combined1990.json",
+    "locator": "row=0",
+    "bytes": 900888,
+    "mtime_ns": 1787518939204077339
+  },
+  "extraction_error": null,
+  "notes": [
+    {
+      "unresolved_source_image_refs": [
+        "compressed_images/imgur_i66Jq_002_829hMi7.png"
+      ],
+      "status": "media_missing_in_local_source"
+    }
+  ],
+  "preview_policy": "One real row/first time step. Long strings, lists and arrays explicitly truncated. Media max six views, binary payloads replaced by content hashes. Not a wm_sample_v1 training conversion.",
+  "media": [
+    {
+      "asset_ref": "assets/3b8525ddf1b90a5c9b260613c08ad0c0f0e29599b505704d92b33a7e06167be9.jpg",
+      "sha256": "3b8525ddf1b90a5c9b260613c08ad0c0f0e29599b505704d92b33a7e06167be9",
+      "size_wh": [
+        480,
+        320
+      ],
+      "label": "compressed_images/imgur_i66Jq_001_5ax4AG8.jpg"
+    }
+  ],
+  "row_preview": {
+    "row_id": 0,
+    "prompt": "Edit image <image2> by replacing the face in the helmet with the face from <image1>.",
+    "image_path_mapping": {
+      "image1": "compressed_images/imgur_i66Jq_001_5ax4AG8.jpg",
+      "image2": "compressed_images/imgur_i66Jq_002_829hMi7.png"
+    },
+    "category": "Realistic",
+    "sub_category": "Element Replacement"
+  }
+}

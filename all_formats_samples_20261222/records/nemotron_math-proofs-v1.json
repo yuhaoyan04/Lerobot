@@ -1,0 +1,32 @@
+{
+  "inspection_schema": "source_format_preview_v1",
+  "source": "nvidia/Nemotron-Post-Training-v3/Nemotron-Math-Proofs-v1",
+  "format": "JSONL/Parquet · 后训练/工具/偏好任务（按原字段）",
+  "status": "sampled",
+  "training_export_allowed": false,
+  "source_identity": {
+    "path": "nvidia/Nemotron-Post-Training-v3/Nemotron-Math-Proofs-v1/data/lean.jsonl",
+    "locator": "line=1",
+    "bytes": 29525155225,
+    "mtime_ns": 1775125735135409966
+  },
+  "extraction_error": null,
+  "notes": [],
+  "preview_policy": "One real row/first time step. Long strings, lists and arrays explicitly truncated. Media max six views, binary payloads replaced by content hashes. Not a wm_sample_v1 training conversion.",
+  "media": [],
+  "row_preview": {
+    "problem": "Prove that there exists a polynomial $ P \\in \\mathbb{Z}[X] $ such that the number \n$$\n\\sqrt[2003]{5 - 2\\sqrt{6}} + \\sqrt[2003]{5 + 2\\sqrt{6}}\n$$\nis a root of $ P $.",
+    "source": "aops",
+    "formal_statement": "theorem problem_568570 :\n    ∃ P : Polynomial ℤ,\n      IsRoot (P.map (Int.castRingHom ℝ))\n        ((5 - 2 * Real.sqrt (6 : ℝ)) ^ (1 / (2003 : ℝ)) +\n          (5 + 2 * Real.sqrt (6 : ℝ)) ^ (1 / (2003 : ℝ))) := by sorry",
+    "lean_header": "import Mathlib\nimport Aesop\nimport Mathlib\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\nopen Polynomial",
+    "url": null,
+    "user_name": null,
+    "user_url": null,
+    "sft_line_number": null,
+    "messages": [],
+    "uuid": "b2ee7144-44aa-5d7f-8acc-812fae259c90",
+    "used_in": [],
+    "tools": [],
+    "license": "cc-by-4.0"
+  }
+}

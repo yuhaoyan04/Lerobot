@@ -1,0 +1,25 @@
+{
+  "inspection_schema": "source_format_preview_v1",
+  "source": "world_model/datasets",
+  "format": "空数据目录/占位目录",
+  "status": "empty_directory",
+  "training_export_allowed": false,
+  "source_identity": {
+    "path": "world_model/datasets",
+    "locator": "row=0"
+  },
+  "extraction_error": null,
+  "notes": [],
+  "preview_policy": "One real row/first time step. Long strings, lists and arrays explicitly truncated. Media max six views, binary payloads replaced by content hashes. Not a wm_sample_v1 training conversion.",
+  "media": [],
+  "row_preview": {
+    "directory": "world_model/datasets",
+    "children": [
+      "quentinll--ogbench--cube_single_expert.h5",
+      "quentinll--pusht_expert_train.h5",
+      "quentinll--tworoom.h5",
+      "quentinll--reacher.h5"
+    ],
+    "status": "no_payload_found"
+  }
+}

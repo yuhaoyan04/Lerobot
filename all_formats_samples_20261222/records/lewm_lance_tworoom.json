@@ -1,0 +1,48 @@
+{
+  "inspection_schema": "source_format_preview_v1",
+  "source": "world_model/lance-format/LeWorldModel/lewm_tworoom",
+  "format": "Lance · 单帧 pixels/action/observation",
+  "status": "sampled",
+  "training_export_allowed": false,
+  "source_identity": {
+    "path": "world_model/lance-format/LeWorldModel/data/lewm_tworoom.lance",
+    "locator": "row=0"
+  },
+  "extraction_error": null,
+  "notes": [],
+  "preview_policy": "One real row/first time step. Long strings, lists and arrays explicitly truncated. Media max six views, binary payloads replaced by content hashes. Not a wm_sample_v1 training conversion.",
+  "media": [
+    {
+      "asset_ref": "assets/36a2f5c55add5aad2c1887b495e25ec9224669d4619d070888a75bfa83e23dd6.jpg",
+      "sha256": "36a2f5c55add5aad2c1887b495e25ec9224669d4619d070888a75bfa83e23dd6",
+      "size_wh": [
+        224,
+        224
+      ],
+      "label": "row.pixels"
+    }
+  ],
+  "row_preview": {
+    "episode_idx": 0,
+    "step_idx": 0,
+    "pixels": {
+      "asset_ref": "assets/36a2f5c55add5aad2c1887b495e25ec9224669d4619d070888a75bfa83e23dd6.jpg",
+      "sha256": "36a2f5c55add5aad2c1887b495e25ec9224669d4619d070888a75bfa83e23dd6",
+      "size_wh": [
+        224,
+        224
+      ],
+      "label": "row.pixels"
+    },
+    "pixels_h": 224,
+    "pixels_w": 224,
+    "action": [
+      -0.4363047480583191,
+      -1.0
+    ],
+    "proprio": [
+      169.432373046875,
+      65.93359375
+    ]
+  }
+}

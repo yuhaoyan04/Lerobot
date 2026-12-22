@@ -1,5 +1,17 @@
 # FineART 分叉空间推理数据集
 
+## 全部本地格式样本检查
+
+[查看全部来源与格式的 Markdown 目录](all_formats_samples_20261222/README.md)：已覆盖原盘点的 **47 个来源根目录**，连同本地派生与格式变体共 **112 个检查点**，其中 107 个原始样本读取成功、1 个质量阻断、3 个空目录、1 个仅有分组元数据。包含 LeRobot v2/v3、Lance、HDF5、Parquet 内嵌图像、JSON/JSONL、TAR 图像包、SPAR BIN/DATA/NPY、Arrow、NPZ、CSV，以及工具调用、过程评分、VQA、数学/编程等语义。
+
+| Hy 的 Lance 实际图像 | HDF5 cube 实际图像 | SPAR 二进制帧实际图像 |
+| --- | --- | --- |
+| ![Hy Lance](all_formats_samples_20261222/assets/ba5ece486136d227747d16af5f7a7577981e84357dc1a758407b031606a1ea40.jpg) | ![HDF5 cube](all_formats_samples_20261222/assets/38c952b38c8e52eaddd4781e0f165a8d71a771d1257804cf34572b653173c42b.png) | ![SPAR BIN](all_formats_samples_20261222/assets/9af947e7d9277016731a47b6245d9384aa39b74374ce5e9395144b6cecc919d3.jpg) |
+
+[按来源检查](all_formats_samples_20261222/README.md#原有-47-个来源逐项覆盖) · [按格式检查](all_formats_samples_20261222/README.md#按格式语义找样本) · [覆盖与问题统计](all_formats_samples_20261222/validation.json)
+
+这些是**从真实文件读取的原生格式检查样本**，不代表所有来源均已转成训练用 FAST/SLOW 或通过反事实物理验证。空目录、失效图片路径和内容混入工作日志的问题均明确标记。
+
 ## 2026-12-22 统一 Schema 生产批次
 
 [批次入口与使用说明](production_batch_20261222/README.md)新增 **147 条实际记录**：24 条 FineART 真机动作窗口、1 条 DROID 比较窗口和 122 条新执行的独立仿真记录。包含 FAST、SLOW、48 条反事实预测及恢复/比较证据，采用 `wm_sample_v1`，附图像、分支证据、校验清单和验收统计。

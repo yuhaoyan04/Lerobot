@@ -1,0 +1,81 @@
+{
+  "inspection_schema": "source_format_preview_v1",
+  "source": "Robot-Use-Agent-SFTData",
+  "format": "JSONL robot_controller 多轮工具记录 + TAR 引用",
+  "status": "quality_blocked",
+  "training_export_allowed": false,
+  "source_identity": {
+    "path": "Robot-Use-Agent-SFTData/sft.jsonl",
+    "locator": "line=1",
+    "bytes": 77390062,
+    "mtime_ns": 1797236488736721572
+  },
+  "extraction_error": null,
+  "notes": [],
+  "preview_policy": "One real row/first time step. Long strings, lists and arrays explicitly truncated. Media max six views, binary payloads replaced by content hashes. Not a wm_sample_v1 training conversion.",
+  "media": [],
+  "row_preview": {
+    "id": "2026-09-01_01a05ddc_00#full",
+    "meta": {
+      "episode": "2026-09-01_01a05ddc_00",
+      "source": "rct_dataset",
+      "benchmark": "robodojo",
+      "task": "2026-09-01_01a05ddc_00",
+      "instruction": "我们先复现 cycle vla？",
+      "total_steps": 3,
+      "n_images": 4,
+      "supervise_turns": [
+        2,
+        5,
+        8
+      ],
+      "host_final_success": false
+    },
+    "field_names": [
+      "id",
+      "images",
+      "tools",
+      "messages",
+      "meta"
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "robot_controller",
+          "description": "Execute robot primitive actions, motion commands, or skill policies on the robot.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "commands": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Sequence of primitive commands to execute (e.g. 'left move x +20.0', 'right grasp')."
+              },
+              "skill": {
+                "type": "string",
+                "description": "Skill name if calling high-level skills (e.g. 'grasp', 'place', 'retreat')."
+              },
+              "target_point": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "description": "Target coordinate [u, v] in the camera image."
+              }
+            },
+            "required": [
+              "commands"
+            ]
+          }
+        }
+      }
+    ],
+    "messages": {
+      "not_exported": true,
+      "reason": "Unrelated project discussion/collaboration logs in robot-labeled source row; not a verified manipulation dialogue"
+    }
+  }
+}

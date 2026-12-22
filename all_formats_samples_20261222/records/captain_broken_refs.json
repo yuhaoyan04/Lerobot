@@ -1,0 +1,216 @@
+{
+  "inspection_schema": "source_format_preview_v1",
+  "source": "CaPtain-SFT-Data/first_row_missing_media",
+  "format": "JSONL 视觉 QA · 原始失效图片引用示例",
+  "status": "sampled",
+  "training_export_allowed": false,
+  "source_identity": {
+    "path": "CaPtain-SFT-Data/data/sft.jsonl",
+    "locator": "line=1",
+    "bytes": 2334281837,
+    "mtime_ns": 1797237909703522316
+  },
+  "extraction_error": null,
+  "notes": [
+    {
+      "unresolved_source_image_refs": [
+        "images/qa_sim/03/libero_spatial_5_seed-22__obs_001_head.png",
+        "images/qa_sim/03/libero_90_56_seed-1__obs_001_head.png",
+        "images/qa_sim/05/libero_spatial_0_seed-1__obs_001_head.png",
+        "images/qa_sim/05/libero_spatial_2_seed-7.infra-092157__obs_001_head.png",
+        "images/qa_sim/01/libero_10_9_seed-1031__obs_001_head.png",
+        "images/qa_sim/04/libero_10_6_seed-1004__obs_001_head.png"
+      ],
+      "status": "media_missing_in_local_source"
+    }
+  ],
+  "preview_policy": "One real row/first time step. Long strings, lists and arrays explicitly truncated. Media max six views, binary payloads replaced by content hashes. Not a wm_sample_v1 training conversion.",
+  "media": [],
+  "row_preview": {
+    "id": "qapack:auxqa:3309",
+    "images": {
+      "source_count": 40,
+      "preview": [
+        "images/qa_sim/03/libero_spatial_5_seed-22__obs_001_head.png",
+        "images/qa_sim/03/libero_90_56_seed-1__obs_001_head.png",
+        "images/qa_sim/05/libero_spatial_0_seed-1__obs_001_head.png",
+        "images/qa_sim/05/libero_spatial_2_seed-7.infra-092157__obs_001_head.png",
+        "images/qa_sim/01/libero_10_9_seed-1031__obs_001_head.png",
+        "images/qa_sim/04/libero_10_6_seed-1004__obs_001_head.png",
+        "images/qa_sim/04/libero_90_51_seed-1003__obs_001_head.png",
+        "images/qa_sim/01/libero_90_64_seed-1__obs_016_wrist.png",
+        "images/qa_sim/04/libero_spatial_3_seed-1001__obs_001_head.png",
+        "images/qa_sim/02/libero_90_17_seed-1003__obs_001_head.png",
+        "images/qa_sim/02/libero_90_60_seed-1001__obs_006_wrist.png",
+        "images/qa_sim/03/libero_90_58_seed-7__obs_006_head.png",
+        "images/qa_sim/04/libero_90_53_seed-1006__obs_001_head.png",
+        "images/qa_sim/05/libero_10_1_seed-18__obs_001_head.png",
+        "images/qa_sim/05/libero_object_9_seed-22__obs_005_wrist.png",
+        "images/qa_sim/01/libero_90_62_seed-1__obs_001_head.png"
+      ],
+      "truncated": true
+    },
+    "messages": {
+      "source_count": 80,
+      "preview": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "image",
+              "image": "images/qa_sim/03/libero_spatial_5_seed-22__obs_001_head.png"
+            },
+            {
+              "type": "text",
+              "text": "Is there a plate in this image? Answer yes or no."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "yes"
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "image",
+              "image": "images/qa_sim/03/libero_90_56_seed-1__obs_001_head.png"
+            },
+            {
+              "type": "text",
+              "text": "Does this scene contain a wooden tray? Answer yes or no."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "yes"
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "image",
+              "image": "images/qa_sim/05/libero_spatial_0_seed-1__obs_001_head.png"
+            },
+            {
+              "type": "text",
+              "text": "Mark the black bowl with a single point. Reply with [x, y] in normalized image coordinates (0-1)."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "[0.739, 0.597]"
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "image",
+              "image": "images/qa_sim/05/libero_spatial_2_seed-7.infra-092157__obs_001_head.png"
+            },
+            {
+              "type": "text",
+              "text": "In this image, is the black bowl to the left or to the right of the plate? Answer left or right."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "left"
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "image",
+              "image": "images/qa_sim/01/libero_10_9_seed-1031__obs_001_head.png"
+            },
+            {
+              "type": "text",
+              "text": "Does this scene contain a chocolate pudding box? Answer yes or no."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "no"
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "image",
+              "image": "images/qa_sim/04/libero_10_6_seed-1004__obs_001_head.png"
+            },
+            {
+              "type": "text",
+              "text": "Is the chocolate pudding box on the living room table right now? Answer yes or no."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "no"
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "image",
+              "image": "images/qa_sim/04/libero_90_51_seed-1003__obs_001_head.png"
+            },
+            {
+              "type": "text",
+              "text": "Locate the basket in the head camera image and answer with its normalized [x, y] position."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "[0.857, 0.457]"
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "image",
+              "image": "images/qa_sim/01/libero_90_64_seed-1__obs_016_wrist.png"
+            },
+            {
+              "type": "text",
+              "text": "Is the gripper holding the black bowl? Answer yes or no."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "yes"
+        }
+      ],
+      "truncated": true
+    },
+    "meta": {
+      "episode": "qapack-3309",
+      "source": "qapack",
+      "subset": "visual_qa",
+      "total_tokens": 11681,
+      "n_items": 40,
+      "item_sources": {
+        "auxqa": 40
+      },
+      "qtypes": {
+        "present": 6,
+        "point": 11,
+        "leftright": 4,
+        "state": 2,
+        "holding": 11,
+        "list": 2,
+        "identify": 3,
+        "closer": 1
+      }
+    }
+  }
+}

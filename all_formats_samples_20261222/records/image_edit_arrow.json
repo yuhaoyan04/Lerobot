@@ -1,0 +1,47 @@
+{
+  "inspection_schema": "source_format_preview_v1",
+  "source": "image_editing/omnicontext",
+  "format": "Arrow IPC stream · 编辑指令 + 内嵌输入图",
+  "status": "sampled",
+  "training_export_allowed": false,
+  "source_identity": {
+    "path": "image_editing/omnicontext/data-00000-of-00002.arrow",
+    "locator": "row=0",
+    "bytes": 251509264,
+    "mtime_ns": 1787519143254274915
+  },
+  "extraction_error": null,
+  "notes": [],
+  "preview_policy": "One real row/first time step. Long strings, lists and arrays explicitly truncated. Media max six views, binary payloads replaced by content hashes. Not a wm_sample_v1 training conversion.",
+  "media": [
+    {
+      "asset_ref": "assets/a063515caacb2be84e1085ab25df319f52c9625590547a661cdb70c15d1e4ce4.png",
+      "sha256": "a063515caacb2be84e1085ab25df319f52c9625590547a661cdb70c15d1e4ce4",
+      "size_wh": [
+        767,
+        1024
+      ],
+      "label": "row.input_images[0].bytes"
+    }
+  ],
+  "row_preview": {
+    "task_type": "single_character",
+    "instruction": "He crouches in a dense, mist-laced forest, carefully examining a strange bioluminescent plant whose faint glow contrasts with the shifting golden sunlight filtering through the moving canopy above. As he jots notes into a weathered field journal with one hand, the other delicately lifts a translucent leaf with tweezers. Dewdrops cling to his sleeves, and a startled lizard scurries past his boots. Birds chirp overhead, their sounds echoing softly through the layered foliage, while dust motes swirl in the filtered light.",
+    "input_images": [
+      {
+        "bytes": {
+          "asset_ref": "assets/a063515caacb2be84e1085ab25df319f52c9625590547a661cdb70c15d1e4ce4.png",
+          "sha256": "a063515caacb2be84e1085ab25df319f52c9625590547a661cdb70c15d1e4ce4",
+          "size_wh": [
+            767,
+            1024
+          ],
+          "label": "row.input_images[0].bytes"
+        },
+        "path": null
+      }
+    ],
+    "instruction_language": "en",
+    "key": "21b9d0ae-bebf-4242-8e6e-e5637e4b86dd"
+  }
+}

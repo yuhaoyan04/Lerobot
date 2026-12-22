@@ -1,0 +1,92 @@
+{
+  "inspection_schema": "source_format_preview_v1",
+  "source": "world_model/ContextWorld-expanded-training-v1-hf",
+  "format": "ContextWorld manifest → Lance · 隐变量/动作块/配对证据",
+  "status": "sampled",
+  "training_export_allowed": false,
+  "source_identity": {
+    "path": "world_model/ContextWorld-expanded-training-v1-hf/components/cube-gripper-carry/v1/training/data.lance",
+    "locator": "row=0"
+  },
+  "extraction_error": null,
+  "notes": [],
+  "preview_policy": "One real row/first time step. Long strings, lists and arrays explicitly truncated. Media max six views, binary payloads replaced by content hashes. Not a wm_sample_v1 training conversion.",
+  "media": [
+    {
+      "asset_ref": "assets/0f61728ce4f5a20b8cdbf338d71da33069c1ef11cf4a3032c121709752d5b2d6.jpg",
+      "sha256": "0f61728ce4f5a20b8cdbf338d71da33069c1ef11cf4a3032c121709752d5b2d6",
+      "size_wh": [
+        224,
+        224
+      ],
+      "label": "row.data_row.pixels"
+    }
+  ],
+  "row_preview": {
+    "manifest_payload": {
+      "bytes": 20240260,
+      "component": "cube_gripper_carry",
+      "path": "components/cube-gripper-carry/v1/training/data.lance/data/111111111000100110100100ed27554be6806a9e164faab796.lance",
+      "role": "dataset_payload",
+      "sha256": "6fa97b0b27b7360d7c8766395a2cfc0c34fe719f380b87aee7209293b10ed481",
+      "source_bundle": "ContextWorld-cube-gripper-carry-10k-independent-v2",
+      "source_path": "components/cube-gripper-carry/v1/training/data.lance/data/111111111000100110100100ed27554be6806a9e164faab796.lance",
+      "source_sha256": "6fa97b0b27b7360d7c8766395a2cfc0c34fe719f380b87aee7209293b10ed481",
+      "split": "training"
+    },
+    "data_row": {
+      "episode_idx": 0,
+      "model_step_idx": 0,
+      "pixels": {
+        "asset_ref": "assets/0f61728ce4f5a20b8cdbf338d71da33069c1ef11cf4a3032c121709752d5b2d6.jpg",
+        "sha256": "0f61728ce4f5a20b8cdbf338d71da33069c1ef11cf4a3032c121709752d5b2d6",
+        "size_wh": [
+          224,
+          224
+        ],
+        "label": "row.data_row.pixels"
+      },
+      "action_block": {
+        "source_count": 25,
+        "preview": [
+          0.0,
+          0.0,
+          0.3367786407470703,
+          0.0,
+          0.4000000059604645,
+          0.0,
+          0.0,
+          0.0061740875244140625,
+          0.0,
+          0.4000000059604645,
+          0.0,
+          0.0
+        ],
+        "truncated": true
+      },
+      "physical_state": [
+        0.41849079728126526,
+        0.12224581837654114,
+        0.4187396764755249,
+        0.12403400987386703,
+        0.019949542358517647,
+        0.5608174800872803,
+        0.01963026262819767
+      ],
+      "hidden_grasp_enabled": [
+        0.0
+      ],
+      "pair_id": "cube-carry-v4r1-train-000000",
+      "hidden_mode": "cannot_hold",
+      "split": "train",
+      "catalog_index": 2000000,
+      "source_row": 1338889,
+      "source_episode": 6661,
+      "source_step": 28,
+      "action_anchor_id": "endpoint4",
+      "action_profile_id": "2dfade59b7b5fecf17ac693d12dd69f106b1fc1b182d0e8c5d34d1d9719381f9",
+      "scene_template_content_hash": "e369530b9f94e7778c4cd6018e125ea91fe2f21450e764e02f0ca8e896519e91",
+      "pair_content_hash": "88f66d13eb3de694b8980dd333925cc6b401c69aca54e4e0622a6ac1b99dd8a9"
+    }
+  }
+}

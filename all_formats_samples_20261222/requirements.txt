@@ -1,0 +1,7 @@
+numpy==1.26.4
+pyarrow==23.0.1
+Pillow==11.3.0
+av==16.1.0
+h5py==3.16.0
+pylance==15.0.0
+hdf5plugin==7.1.0

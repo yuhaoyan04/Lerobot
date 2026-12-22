@@ -1,0 +1,157 @@
+{
+  "inspection_schema": "source_format_preview_v1",
+  "source": "HoneyDataV2",
+  "format": "Parquet · 分组 VQA/多份推理 + 内嵌 WebP",
+  "status": "sampled",
+  "training_export_allowed": false,
+  "source_identity": {
+    "path": "HoneyDataV2/Honey-Data-V2/Caption/ST-VQA/train-00000-of-00011.parquet",
+    "locator": "row=0",
+    "bytes": 271984494,
+    "mtime_ns": 1796117199455790721
+  },
+  "extraction_error": null,
+  "notes": [],
+  "preview_policy": "One real row/first time step. Long strings, lists and arrays explicitly truncated. Media max six views, binary payloads replaced by content hashes. Not a wm_sample_v1 training conversion.",
+  "media": [
+    {
+      "asset_ref": "assets/ec4922d50b53165b59593dd1131fc9193e172443be3805405e712ffb0c7d19e9.webp",
+      "sha256": "ec4922d50b53165b59593dd1131fc9193e172443be3805405e712ffb0c7d19e9",
+      "size_wh": [
+        968,
+        1296
+      ],
+      "label": "row.images[0].bytes"
+    }
+  ],
+  "row_preview": {
+    "id": "156cca4435e4c1150a29d4013f61ef09",
+    "images": [
+      {
+        "bytes": {
+          "asset_ref": "assets/ec4922d50b53165b59593dd1131fc9193e172443be3805405e712ffb0c7d19e9.webp",
+          "sha256": "ec4922d50b53165b59593dd1131fc9193e172443be3805405e712ffb0c7d19e9",
+          "size_wh": [
+            968,
+            1296
+          ],
+          "label": "row.images[0].bytes"
+        },
+        "path": null
+      }
+    ],
+    "n_images": 1,
+    "image_sizes": [
+      [
+        968,
+        1296
+      ]
+    ],
+    "image_phashes": [
+      "c3d13c66e2338dcc"
+    ],
+    "category": "Caption",
+    "source_subset": "ST-VQA",
+    "categories": [
+      "Caption"
+    ],
+    "sources": [
+      "Honey-Data-15M-Rollout1",
+      "Honey-Data-15M-Rollout2",
+      "Honey-Data-15M-Rollout3"
+    ],
+    "source_subsets": [
+      "ST-VQA",
+      "st_vqa_cauldron_llava_format"
+    ],
+    "data": [
+      {
+        "id": "f9a7a0deac3a87f397ef5728a44b621a",
+        "ori_id": "cauldron/st_vqa/images/st_vqa_00004876.png",
+        "subset": "ST-VQA",
+        "messages": [
+          {
+            "from": "human",
+            "value": "<image>\nWhat brand is the crock pot?"
+          },
+          {
+            "from": "gpt",
+            "value": "<think>\n\n</think>\n\nBased on the text clearly visible in the image, the brand of the crock pot is **Rival**.\n\nThe image shows the words \"RIVAL\" printed at the top, followed by \"CROCK-POT®\" in large, bold letters, and then \"SLOW COOKER\" underneath.\n\nWhile \"Crock-Pot\" is the well-known product name and is often used generically for slow cookers, the actual manufacturer/brand name shown on this specific appliance is **Rival**.\n\nThe Rival Company acquired the Crock-Pot brand in the 1970s and produced these slow cookers for many years. So, this is a **Rival Crock-Pot slow cooker**."
+          }
+        ],
+        "n_turns": 1,
+        "cot_level": "short",
+        "original_answers": [
+          "Rival."
+        ],
+        "provenance": {
+          "question_image_consist": null,
+          "answer_rewrite": "Qwen3-VL-235B-A22B-Instruct",
+          "reasoning_rewrite": null,
+          "answer_consist": "Qwen3-235B-A22B-Instruct-2507-FP8"
+        },
+        "source": "Honey-Data-15M-Rollout1",
+        "source_subset": "ST-VQA",
+        "category": "Caption"
+      },
+      {
+        "id": "90cdb06dc5b3dc214d6e1c533c79c64a",
+        "ori_id": "cauldron/st_vqa/images/st_vqa_00004876.png",
+        "subset": "st_vqa_cauldron_llava_format",
+        "messages": [
+          {
+            "from": "human",
+            "value": "<image>\nWhat brand is the crock pot?"
+          },
+          {
+            "from": "gpt",
+            "value": "<think>\n\n</think>\n\nBased on the text clearly visible on the appliance in the image:\n\nThe brand is **Rival**.\n\nThe appliance is specifically a **Rival Crock-Pot Slow Cooker**.\n\nIt's important to note that while \"Crock-Pot\" is a very well-known brand name for slow cookers, it is actually a trademarked brand name owned by the company **Rival** (and later by other companies like Jarden and Conair). In this case, the manufacturer listed on the unit itself is \"Rival\", with \"Crock-Pot\" being the product line name.\n\nSo, the brand of this specific crock pot is **Rival**."
+          }
+        ],
+        "n_turns": 1,
+        "cot_level": "short",
+        "original_answers": [
+          "Rival."
+        ],
+        "provenance": {
+          "question_image_consist": null,
+          "answer_rewrite": "Qwen3-VL-235B-A22B-Instruct-FP8",
+          "reasoning_rewrite": null,
+          "answer_consist": "Qwen3-235B-A22B-Instruct-2507-FP8"
+        },
+        "source": "Honey-Data-15M-Rollout2",
+        "source_subset": "st_vqa_cauldron_llava_format",
+        "category": "Caption"
+      },
+      {
+        "id": "2776d29a1baa7f8fbaab82fa7d8e6c01",
+        "ori_id": "cauldron/st_vqa/images/st_vqa_00004876.png",
+        "subset": "st_vqa_cauldron_llava_format",
+        "messages": [
+          {
+            "from": "human",
+            "value": "<image>\nWhat brand is the crock pot?"
+          },
+          {
+            "from": "gpt",
+            "value": "<think>\n\n</think>\n\nThe brand of the crock pot is **Rival**. This is visible at the top of the appliance, printed above the \"CROCK-POT\" logo."
+          }
+        ],
+        "n_turns": 1,
+        "cot_level": "short",
+        "original_answers": [
+          "Rival."
+        ],
+        "provenance": {
+          "question_image_consist": null,
+          "answer_rewrite": "Kimi-K2.5",
+          "reasoning_rewrite": null,
+          "answer_consist": null
+        },
+        "source": "Honey-Data-15M-Rollout3",
+        "source_subset": "st_vqa_cauldron_llava_format",
+        "category": "Caption"
+      }
+    ]
+  }
+}

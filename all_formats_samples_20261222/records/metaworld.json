@@ -1,0 +1,202 @@
+{
+  "inspection_schema": "source_format_preview_v1",
+  "source": "world_model/lerobot/metaworld_mt50",
+  "format": "LeRobot · Parquet 内嵌 PNG + 数值状态/动作",
+  "status": "sampled",
+  "training_export_allowed": false,
+  "source_identity": {
+    "path": "world_model/lerobot/metaworld_mt50/data/chunk-000/file-000.parquet",
+    "locator": "row=min(30, num_rows-1); frame_index=30",
+    "bytes": 99730976,
+    "mtime_ns": 1782444047310245926
+  },
+  "extraction_error": null,
+  "notes": [],
+  "preview_policy": "One real row/first time step. Long strings, lists and arrays explicitly truncated. Media max six views, binary payloads replaced by content hashes. Not a wm_sample_v1 training conversion.",
+  "media": [
+    {
+      "asset_ref": "assets/eeb71581068877bbaac4ca4c08439c3884f3e586cb8c8c6c96339876e3ebc242.png",
+      "sha256": "eeb71581068877bbaac4ca4c08439c3884f3e586cb8c8c6c96339876e3ebc242",
+      "size_wh": [
+        480,
+        480
+      ],
+      "label": "row.data_row.observation.image.bytes"
+    }
+  ],
+  "row_preview": {
+    "data_row": {
+      "observation.state": [
+        0.11709453910589218,
+        0.603463888168335,
+        0.06575827300548553,
+        0.47126302123069763
+      ],
+      "action": [
+        0.0,
+        0.0,
+        1.7605681419372559,
+        0.6000000238418579
+      ],
+      "next.reward": 1.883119821548462,
+      "next.success": false,
+      "observation.environment_state": {
+        "source_count": 39,
+        "preview": [
+          0.11709453910589218,
+          0.603463888168335,
+          0.06575827300548553,
+          0.47126302123069763,
+          0.13129423558712006,
+          0.6032698154449463,
+          0.020747648552060127,
+          0.69014972448349,
+          0.0009558256715536118,
+          0.0033677842002362013,
+          0.7236581444740295,
+          0.0
+        ],
+        "truncated": true
+      },
+      "observation.image": {
+        "bytes": {
+          "asset_ref": "assets/eeb71581068877bbaac4ca4c08439c3884f3e586cb8c8c6c96339876e3ebc242.png",
+          "sha256": "eeb71581068877bbaac4ca4c08439c3884f3e586cb8c8c6c96339876e3ebc242",
+          "size_wh": [
+            480,
+            480
+          ],
+          "label": "row.data_row.observation.image.bytes"
+        },
+        "path": "frame_000030.png"
+      },
+      "task_id": 0,
+      "timestamp": 0.375,
+      "frame_index": 30,
+      "episode_index": 0,
+      "index": 30,
+      "task_index": 0
+    },
+    "task_metadata": {
+      "task_index": 0,
+      "__index_level_0__": "Pick up a nut and place it onto a peg"
+    },
+    "fps": 80,
+    "robot_type": "metaworld",
+    "features": {
+      "observation.state": {
+        "dtype": "float32",
+        "shape": [
+          4
+        ],
+        "names": {
+          "axes": null
+        },
+        "fps": 80
+      },
+      "action": {
+        "dtype": "float32",
+        "shape": [
+          4
+        ],
+        "names": {
+          "axes": [
+            "x",
+            "y",
+            "z",
+            "gripper"
+          ]
+        },
+        "fps": 80
+      },
+      "next.reward": {
+        "dtype": "float32",
+        "shape": [
+          1
+        ],
+        "names": null,
+        "fps": 80
+      },
+      "next.success": {
+        "dtype": "bool",
+        "shape": [
+          1
+        ],
+        "names": null,
+        "fps": 80
+      },
+      "observation.environment_state": {
+        "dtype": "float32",
+        "shape": [
+          39
+        ],
+        "names": [
+          "keypoints"
+        ],
+        "fps": 80
+      },
+      "observation.image": {
+        "dtype": "image",
+        "shape": [
+          3,
+          480,
+          480
+        ],
+        "names": [
+          "channels",
+          "height",
+          "width"
+        ],
+        "fps": 80
+      },
+      "task_id": {
+        "dtype": "int16",
+        "shape": [
+          1
+        ],
+        "names": null,
+        "fps": 80
+      },
+      "timestamp": {
+        "dtype": "float32",
+        "shape": [
+          1
+        ],
+        "names": null,
+        "fps": 80
+      },
+      "frame_index": {
+        "dtype": "int64",
+        "shape": [
+          1
+        ],
+        "names": null,
+        "fps": 80
+      },
+      "episode_index": {
+        "dtype": "int64",
+        "shape": [
+          1
+        ],
+        "names": null,
+        "fps": 80
+      },
+      "index": {
+        "dtype": "int64",
+        "shape": [
+          1
+        ],
+        "names": null,
+        "fps": 80
+      },
+      "task_index": {
+        "dtype": "int64",
+        "shape": [
+          1
+        ],
+        "names": null,
+        "fps": 80
+      }
+    }
+  }
+}

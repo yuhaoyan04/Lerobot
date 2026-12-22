@@ -1,5 +1,7 @@
 # 实际样本：Markdown 图文示例
 
+全部数据来源和格式的样本检查请看 [全格式 Markdown 目录](../all_formats_samples_20261222/README.md)。本页仅为首批生产数据。
+
 以下七条均来自已上传的实际记录，直接在 GitHub 的 Markdown 页面查看图片和对话。仅选非封存记录；全批待独立语义审核。仿真属于 `sim_internal`，不声明与 FineART 真机场景等价。
 
 每个详情页包含前后多视角图像、原始 system/user 输入、完整 assistant 监督输出，以及覆盖门控和分支证据。前向任务的 AFTER 只供审核；DROID 比较任务明确以 BEFORE 和 AFTER 两组为输入。

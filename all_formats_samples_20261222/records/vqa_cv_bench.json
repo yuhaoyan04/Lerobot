@@ -1,0 +1,60 @@
+{
+  "inspection_schema": "source_format_preview_v1",
+  "source": "vqa_benchmarks/cv_bench",
+  "format": "Parquet · 视觉选择题 + 内嵌图像",
+  "status": "sampled",
+  "training_export_allowed": false,
+  "source_identity": {
+    "path": "vqa_benchmarks/cv_bench/test-00000-of-00002.parquet",
+    "locator": "row=0",
+    "bytes": 184906137,
+    "mtime_ns": 1796894405683302929
+  },
+  "extraction_error": null,
+  "notes": [],
+  "preview_policy": "One real row/first time step. Long strings, lists and arrays explicitly truncated. Media max six views, binary payloads replaced by content hashes. Not a wm_sample_v1 training conversion.",
+  "media": [
+    {
+      "asset_ref": "assets/416ad33e74cb200a0f5084ae864fe007056b627faae63b4510f4394805b5a922.jpg",
+      "sha256": "416ad33e74cb200a0f5084ae864fe007056b627faae63b4510f4394805b5a922",
+      "size_wh": [
+        256,
+        256
+      ],
+      "label": "row.image.bytes"
+    }
+  ],
+  "row_preview": {
+    "idx": 0,
+    "type": "2D",
+    "task": "Count",
+    "image": {
+      "bytes": {
+        "asset_ref": "assets/416ad33e74cb200a0f5084ae864fe007056b627faae63b4510f4394805b5a922.jpg",
+        "sha256": "416ad33e74cb200a0f5084ae864fe007056b627faae63b4510f4394805b5a922",
+        "size_wh": [
+          256,
+          256
+        ],
+        "label": "row.image.bytes"
+      },
+      "path": null
+    },
+    "question": "How many organs are in the image?",
+    "choices": [
+      "3",
+      "2",
+      "1",
+      "0"
+    ],
+    "answer": "(C)",
+    "prompt": "How many organs are in the image? Select from the following choices.\n(A) 3\n(B) 2\n(C) 1\n(D) 0",
+    "filename": "img/2D/count/ade20k_10.png",
+    "source": "ADE20K",
+    "source_dataset": "ADE20K Validation Set",
+    "source_filename": "ADE_val_00000248.jpg",
+    "target_class": null,
+    "target_size": null,
+    "bbox": null
+  }
+}

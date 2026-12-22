@@ -1,0 +1,34 @@
+{
+  "inspection_schema": "source_format_preview_v1",
+  "source": "Agent-as-Policy/agent-as-policy/crops",
+  "format": "CSV · 图像裁剪与映射标注表",
+  "status": "sampled",
+  "training_export_allowed": false,
+  "source_identity": {
+    "path": "Agent-as-Policy/agent-as-policy/crops/crops-b01.csv",
+    "locator": "row=0",
+    "bytes": 13333,
+    "mtime_ns": 1796287212555315762
+  },
+  "extraction_error": null,
+  "notes": [],
+  "preview_policy": "One real row/first time step. Long strings, lists and arrays explicitly truncated. Media max six views, binary payloads replaced by content hashes. Not a wm_sample_v1 training conversion.",
+  "media": [],
+  "row_preview": {
+    "session_id": "20260904_155618_paper_pyramid_tools1_01",
+    "task": "pyramid",
+    "arms": "left",
+    "camera_serial": "178B0DAE",
+    "source_width": "1920",
+    "source_height": "1080",
+    "crop_x": "0",
+    "crop_y": "0",
+    "crop_w": "1184",
+    "crop_h": "960",
+    "basis": "task_arm_union",
+    "margin_px": "200",
+    "snap_px": "16",
+    "n_clicks": "15",
+    "n_pose_points": "57"
+  }
+}

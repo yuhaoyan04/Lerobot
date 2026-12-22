@@ -1,0 +1,40 @@
+{
+  "inspection_schema": "source_format_preview_v1",
+  "source": "nvidia/Nemotron-RL-coding-competitive_coding",
+  "format": "Parquet · RL 编程监督与测试",
+  "status": "sampled",
+  "training_export_allowed": false,
+  "source_identity": {
+    "path": "nvidia/Nemotron-RL-coding-competitive_coding/data/train-00000-of-00011.parquet",
+    "locator": "row=0",
+    "bytes": 288937866,
+    "mtime_ns": 1777017328975600255
+  },
+  "extraction_error": null,
+  "notes": [],
+  "preview_policy": "One real row/first time step. Long strings, lists and arrays explicitly truncated. Media max six views, binary payloads replaced by content hashes. Not a wm_sample_v1 training conversion.",
+  "media": [],
+  "row_preview": {
+    "responses_create_params": {
+      "input": [
+        {
+          "role": "user",
+          "content": "You are a helpful and harmless assistant. You should think step-by-step before responding to the instruction below.\n\nPlease use python programming language only.\n\nYou must use ```python for just the final solution code block with the following format:\n```python\n# Your code here\n```\n\nIt is lunch time for Mole. His friend, Marmot, prepared him a nice game for lunch.\n\nMarmot brought Mole n ordered piles of worms such that i-th pile contains a_{i} worms. He labeled all these worms with consecutive integers: worms in first pile are labeled with numbers 1 to a_1, worms in second pile are labeled with numbers a_1 + 1 to a_1 + a_2 and so on. See the example for a better understanding.\n\nMole can't eat all the worms (Marmot brought a lot) and, as we all know, Mole is blind, so Marmot tells him the labels of the best juicy worms. Marmot will only give Mole a worm if Mole says correctly in which pile this worm is contained.\n\nPoor Mole asks for your help. For all juicy worms said by Marmot, tell Mole the correct answers.\n\n\n-----Input-----\n\nThe first line contains a single integer n (1 ≤ n ≤ 10^5), the number of piles.\n\nThe second line contains n integers a_1, a_2, ..., a_{n} (1 ≤ a_{i} ≤ 10^3, a_1 + a_2 + ... + a_{n} ≤ 10^6), where a_{i} is the number of worms in the i-th pile.\n\nThe third line contains single integer m (1 ≤ m ≤ 10^5), the number of juicy worms said by Marmot.\n\nThe fourth line contains m integers q_1, q_2, ..., q_{m} (1 ≤ q_{i} ≤ a_1 + a_2 + ... + a_{n}), the labels of the juicy worms.\n\n\n-----Output-----\n\nPrint m lines to the standard output. The i-th line should contain an integer, representing the number of the pile where the worm labeled with the number q_{i} is.\n\n\n-----Examples-----\nInput\n5\n2 7 3 4 9\n3\n1 25 11\n\nOutput\n1\n5\n3\n\n\n\n-----Note-----\n\nFor the sample input:\n\n  The worms with labels from [1, 2] are in the first pile.  The worms with labels from [3, 9] are in the second pile.  The worms with labels from [10, 12] are in the third pile.  The worms with labels from [13, 16] are in the fourth pile.  The worms with labels from [17, 25] are in the fifth pile."
+        }
+      ]
+    },
+    "verifier_metadata": {
+      "unit_tests": {
+        "inputs": [
+          "5\r\n2 7 3 4 9\r\n3\r\n1 25 11\r\n"
+        ],
+        "outputs": [
+          "1\r\n5\r\n3\r\n"
+        ]
+      }
+    },
+    "hash_id": "fd52e18df463da29e06dab4545f6477b",
+    "dataset": "open-r1/codeforces",
+    "source": "codeforces"
+  }
+}

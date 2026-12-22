@@ -1,0 +1,74 @@
+{
+  "inspection_schema": "source_format_preview_v1",
+  "source": "nvidia/Nemotron-Post-Training-v3/Nemotron-SFT-Math-v3",
+  "format": "JSONL/Parquet · 后训练/工具/偏好任务（按原字段）",
+  "status": "sampled",
+  "training_export_allowed": false,
+  "source_identity": {
+    "path": "nvidia/Nemotron-Post-Training-v3/Nemotron-SFT-Math-v3/data/train.jsonl",
+    "locator": "line=1",
+    "bytes": 5792036886,
+    "mtime_ns": 1775197783797348817
+  },
+  "extraction_error": null,
+  "notes": [],
+  "preview_policy": "One real row/first time step. Long strings, lists and arrays explicitly truncated. Media max six views, binary payloads replaced by content hashes. Not a wm_sample_v1 training conversion.",
+  "media": [],
+  "row_preview": {
+    "uuid": "a55755d8-bbc5-44d5-bc9b-19bd9e004119",
+    "expected_answer": "-0.5",
+    "problem": "Evaluate the double integral \\( I_{2} = \\int_{0}^{1} \\int_{0}^{1} \\frac{(x-y)}{(x+y)^{3}} \\, dx \\, dy \\).",
+    "changed_answer_to_majority": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Please integrate natural language reasoning with programs to solve the problem above, and put your final answer within \\boxed{{}}."
+      },
+      {
+        "role": "user",
+        "content": "Evaluate the double integral \\( I_{2} = \\int_{0}^{1} \\int_{0}^{1} \\frac{(x-y)}{(x+y)^{3}} \\, dx \\, dy \\)."
+      },
+      {
+        "role": "tool",
+        "content": "Iterated integral dx dy: -0.5000000000000003 error: 5.551115123125787e-15\nIterated integral dy dx: 0.5000000000000003 error: 5.551115123125787e-15\ndblquad (order dy dx): 0.5000000000000003 error: 9.68625657376339e-09\ndblquad (order dx dy): -0.5000000000000003 error: 9.68625657376339e-09"
+      },
+      {
+        "role": "tool",
+        "content": "Execution timed out after 10.0 seconds"
+      },
+      {
+        "role": "assistant",
+        "content": "The double integral\n\n\\[\nI_2 = \\int_{0}^{1} \\int_{0}^{1} \\frac{x-y}{(x+y)^3} \\, dx \\, dy\n\\]\n\nis evaluated as an iterated integral, integrating with respect to \\(x\\) first and then \\(y\\).\n\nFor fixed \\(y \\in [0,1]\\), compute the inner integral:\n\n\\[\n\\begin{aligned}\n\\int_{0}^{1} \\frac{x-y}{(x+y)^3} \\, dx\n&= \\int_{y}^{1+y} \\frac{(u-y)-y}{u^3} \\, du \\quad (\\text{with } u = x+y) \\\\[4pt]\n&= \\int_{y}^{1+y} \\frac{u-2y}{u^3} \\, du \\\\[4pt]\n&= \\int_{y}^{1+y} \\left( \\frac{1}{u^2} - \\frac{2y}{u^3} \\right) du \\\\[4pt]\n&= \\left[ -\\frac{1}{u} + \\frac{y}{u^2} \\right]_{u=y}^{u=1+y} \\\\[4pt]\n&= \\left( -\\frac{1}{1+y} + \\frac{y}{(1+y)^2} \\right) - \\left( -\\frac{1}{y} + \\frac{y}{y^2} \\right) \\\\[4pt]\n&= -\\frac{1}{1+y} + \\frac{y}{(1+y)^2} \\\\[4pt]\n&= \\frac{-(1+y) + y}{(1+y)^2} = -\\frac{1}{(1+y)^2}.\n\\end{aligned}\n\\]\n\nNow integrate with respect to \\(y\\):\n\n\\[\n\\begin{aligned}\n\\int_{0}^{1} -\\frac{1}{(1+y)^2} \\, dy\n&= \\left[ \\frac{1}{1+y} \\right]_{0}^{1} \\\\[4pt]\n&= \\frac{1}{1+1} - \\frac{1}{1+0} \\\\[4pt]\n&= \\frac{1}{2} - 1 = -\\frac{1}{2}.\n\\end{aligned}\n\\]\n\nThus,\n\n\\[\nI_2 = \\int_{0}^{1} \\int_{0}^{1} \\frac{x-y}{(x+y)^3} \\, dx \\, dy = -\\frac{1}{2}.\n\\]\n\nNote that the integrand is antisymmetric in \\(x\\) and \\(y\\), and the integral is conditionally convergent (the absolute integral diverges). Reversing the order of integration yields \\(\\frac{1}{2}\\), but the given order (first \\(x\\), then \\(y\\)) produces \\(-\\frac{1}{2}\\).\n\n\\[\n\\boxed{-\\dfrac{1}{2}}\n\\]"
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "stateful_python_code_exec",
+          "description": "Call this function to execute Python code in a stateful Jupyter notebook environment. Python will respond with the output of the execution or time out after 120.0 seconds.",
+          "parameters": {
+            "properties": {
+              "code": {
+                "description": "Code to execute",
+                "type": "string"
+              }
+            },
+            "required": [
+              "code"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    ],
+    "user_name": "paulplusx",
+    "original_expected_answer": "-0.5",
+    "data_source": "StackExchange-Math",
+    "used_in": [],
+    "license": "cc-by-sa-4.0",
+    "url": "https://math.stackexchange.com/questions/2881463/different-results-after-changing-the-order-of-integration-with-constant-limits-f",
+    "user_url": "https://math.stackexchange.com/users/578155/paulplusx",
+    "tool_usage": "without Python TIR"
+  }
+}

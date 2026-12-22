@@ -1,0 +1,193 @@
+{
+  "inspection_schema": "source_format_preview_v1",
+  "source": "world_model/libero_no_noops/libero_10_no_noops_1.0.0_lerobot",
+  "format": "LeRobot v2 · 每集 Parquet + 每集 MP4",
+  "status": "sampled",
+  "training_export_allowed": false,
+  "source_identity": {
+    "path": "world_model/libero_no_noops/libero_10_no_noops_1.0.0_lerobot/data/chunk-000/episode_000000.parquet",
+    "locator": "row=min(30, num_rows-1); frame_index=30",
+    "bytes": 20341,
+    "mtime_ns": 1786950595842795573
+  },
+  "extraction_error": null,
+  "notes": [],
+  "preview_policy": "One real row/first time step. Long strings, lists and arrays explicitly truncated. Media max six views, binary payloads replaced by content hashes. Not a wm_sample_v1 training conversion.",
+  "media": [
+    {
+      "asset_ref": "assets/6ae0d1616000980a67b7d3d17f685ca9565cc80b4e11ffba02649f5a9954c7b9.png",
+      "sha256": "6ae0d1616000980a67b7d3d17f685ca9565cc80b4e11ffba02649f5a9954c7b9",
+      "size_wh": [
+        256,
+        256
+      ],
+      "label": "observation.images.wrist_image",
+      "video_source": "world_model/libero_no_noops/libero_10_no_noops_1.0.0_lerobot/videos/chunk-000/observation.images.wrist_image/episode_000000.mp4",
+      "requested_time_s": 1.5,
+      "actual_pts_s": 1.5,
+      "residual_s": 0.0
+    },
+    {
+      "asset_ref": "assets/092373e37e420ac65f9b32f965b7178e62f645f35e6917b0d5aaac123ef5b870.png",
+      "sha256": "092373e37e420ac65f9b32f965b7178e62f645f35e6917b0d5aaac123ef5b870",
+      "size_wh": [
+        256,
+        256
+      ],
+      "label": "observation.images.image",
+      "video_source": "world_model/libero_no_noops/libero_10_no_noops_1.0.0_lerobot/videos/chunk-000/observation.images.image/episode_000000.mp4",
+      "requested_time_s": 1.5,
+      "actual_pts_s": 1.5,
+      "residual_s": 0.0
+    }
+  ],
+  "row_preview": {
+    "data_row": {
+      "observation.state": [
+        -0.05732474476099014,
+        -0.11946815252304077,
+        0.6121907234191895,
+        3.199367046356201,
+        0.09876146912574768,
+        -0.10979878157377243,
+        0.03968515992164612,
+        -0.0396907664835453
+      ],
+      "action": [
+        -0.13124999403953552,
+        -0.03750000149011612,
+        -0.4982142746448517,
+        0.0,
+        -0.006428571417927742,
+        0.046071428805589676,
+        1.0
+      ],
+      "timestamp": 1.5,
+      "frame_index": 30,
+      "episode_index": 0,
+      "index": 30,
+      "task_index": 0
+    },
+    "task_metadata": null,
+    "fps": 20,
+    "robot_type": "franka",
+    "features": {
+      "observation.images.wrist_image": {
+        "dtype": "video",
+        "shape": [
+          256,
+          256,
+          3
+        ],
+        "names": [
+          "height",
+          "width",
+          "rgb"
+        ],
+        "info": {
+          "video.height": 256,
+          "video.width": 256,
+          "video.codec": "av1",
+          "video.pix_fmt": "yuv420p",
+          "video.is_depth_map": false,
+          "video.fps": 20,
+          "video.channels": 3,
+          "has_audio": false
+        }
+      },
+      "observation.images.image": {
+        "dtype": "video",
+        "shape": [
+          256,
+          256,
+          3
+        ],
+        "names": [
+          "height",
+          "width",
+          "rgb"
+        ],
+        "info": {
+          "video.height": 256,
+          "video.width": 256,
+          "video.codec": "av1",
+          "video.pix_fmt": "yuv420p",
+          "video.is_depth_map": false,
+          "video.fps": 20,
+          "video.channels": 3,
+          "has_audio": false
+        }
+      },
+      "observation.state": {
+        "dtype": "float32",
+        "shape": [
+          8
+        ],
+        "names": {
+          "motors": [
+            "x",
+            "y",
+            "z",
+            "axis_angle1",
+            "axis_angle2",
+            "axis_angle3",
+            "gripper",
+            "gripper"
+          ]
+        }
+      },
+      "action": {
+        "dtype": "float32",
+        "shape": [
+          7
+        ],
+        "names": {
+          "motors": [
+            "x",
+            "y",
+            "z",
+            "axis_angle1",
+            "axis_angle2",
+            "axis_angle3",
+            "gripper"
+          ]
+        }
+      },
+      "timestamp": {
+        "dtype": "float32",
+        "shape": [
+          1
+        ],
+        "names": null
+      },
+      "frame_index": {
+        "dtype": "int64",
+        "shape": [
+          1
+        ],
+        "names": null
+      },
+      "episode_index": {
+        "dtype": "int64",
+        "shape": [
+          1
+        ],
+        "names": null
+      },
+      "index": {
+        "dtype": "int64",
+        "shape": [
+          1
+        ],
+        "names": null
+      },
+      "task_index": {
+        "dtype": "int64",
+        "shape": [
+          1
+        ],
+        "names": null
+      }
+    }
+  }
+}

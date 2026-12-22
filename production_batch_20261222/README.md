@@ -1,5 +1,7 @@
 # 2026-12-22 统一 Schema 实际生产批次
 
+全部数据来源和格式的样本检查请看 [全格式 Markdown 目录](../all_formats_samples_20261222/README.md)。本页仅为首批生产数据。
+
 本批为真实读取和实际仿真执行产生的 **147 条待审记录**，不是合成占位数据。37/37 个生产作业成功，断点恢复未重算已完成作业。新增目录独立于历史 `review_batch_v1`，两套格式不可直接混合训练。
 
 [直接看图文样例](SAMPLES.md) · [验收报告](REPORT.md) · [统一记录](release/records.jsonl) · [Schema](schema/wm_sample_v1.schema.json) · [审计统计](evidence/audit_result.json) · [来源版本](provenance.json)

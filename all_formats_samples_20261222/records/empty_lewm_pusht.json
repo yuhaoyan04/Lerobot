@@ -1,0 +1,20 @@
+{
+  "inspection_schema": "source_format_preview_v1",
+  "source": "datasets/lewm-pusht",
+  "format": "空数据目录/占位目录",
+  "status": "empty_directory",
+  "training_export_allowed": false,
+  "source_identity": {
+    "path": "datasets/lewm-pusht",
+    "locator": "row=0"
+  },
+  "extraction_error": null,
+  "notes": [],
+  "preview_policy": "One real row/first time step. Long strings, lists and arrays explicitly truncated. Media max six views, binary payloads replaced by content hashes. Not a wm_sample_v1 training conversion.",
+  "media": [],
+  "row_preview": {
+    "directory": "datasets/lewm-pusht",
+    "children": [],
+    "status": "no_payload_found"
+  }
+}

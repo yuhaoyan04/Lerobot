@@ -1,0 +1,110 @@
+{
+  "inspection_schema": "source_format_preview_v1",
+  "source": "world_model/ContextWorld-action-strength-32k-v1",
+  "format": "ContextWorld manifest → Lance · 隐变量/动作块/配对证据",
+  "status": "sampled",
+  "training_export_allowed": false,
+  "source_identity": {
+    "path": "world_model/ContextWorld-action-strength-32k-v1/components/pusht-action-strength/v1/training/data.lance",
+    "locator": "row=0"
+  },
+  "extraction_error": null,
+  "notes": [],
+  "preview_policy": "One real row/first time step. Long strings, lists and arrays explicitly truncated. Media max six views, binary payloads replaced by content hashes. Not a wm_sample_v1 training conversion.",
+  "media": [
+    {
+      "asset_ref": "assets/623f409eaef1feac5ca1c7c8e88c3b923193f8c14d6998fd9a5c7997c54ca829.jpg",
+      "sha256": "623f409eaef1feac5ca1c7c8e88c3b923193f8c14d6998fd9a5c7997c54ca829",
+      "size_wh": [
+        224,
+        224
+      ],
+      "label": "row.data_row.pixels"
+    }
+  ],
+  "row_preview": {
+    "manifest_payload": {
+      "bytes": 15920633,
+      "component": "action_strength",
+      "path": "components/pusht-action-strength/v1/training/data.lance/data/111111110101000111001011c8dc10473eb7fbb5bfd06712ec.lance",
+      "role": "dataset_payload",
+      "sha256": "c38c444f218a4e7696ab2e1b8c31f7b086a917bedd58a34003087c882789c59c",
+      "source_logical_path": "action_strength_training_expansion_v1/train.lance/data/111111110101000111001011c8dc10473eb7fbb5bfd06712ec.lance",
+      "split": "training"
+    },
+    "data_row": {
+      "episode_idx": 0,
+      "step_idx": 0,
+      "pixels": {
+        "asset_ref": "assets/623f409eaef1feac5ca1c7c8e88c3b923193f8c14d6998fd9a5c7997c54ca829.jpg",
+        "sha256": "623f409eaef1feac5ca1c7c8e88c3b923193f8c14d6998fd9a5c7997c54ca829",
+        "size_wh": [
+          224,
+          224
+        ],
+        "label": "row.data_row.pixels"
+      },
+      "action": [
+        0.04042522609233856,
+        -0.04700159281492233
+      ],
+      "proprio": [
+        435.9000244140625,
+        404.0139465332031,
+        0.0,
+        0.0
+      ],
+      "state": [
+        435.9000244140625,
+        404.0139465332031,
+        300.0052185058594,
+        414.580078125,
+        4.699499130249023,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        202.1175994873047,
+        262.01654052734375,
+        233.72178649902344,
+        198.155029296875,
+        0.02693948522210121,
+        0.0,
+        0.0
+      ],
+      "physics_state": [
+        435.9000244140625,
+        404.0139465332031,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        300.0052185058594,
+        414.580078125,
+        0.0,
+        0.0,
+        4.699499130249023,
+        0.0
+      ],
+      "n_contacts": [
+        0.0
+      ],
+      "hidden_action_scale": [
+        60.0
+      ],
+      "pair_id": "phrm-train-00000",
+      "hidden_mode": "low_gain",
+      "source_row_index": [
+        911258.0
+      ],
+      "source_episode_index": [
+        7354.0
+      ],
+      "source_step_index": [
+        38.0
+      ],
+      "split": "train",
+      "synthesis_version": "replay_matched_strict_v3"
+    }
+  }
+}

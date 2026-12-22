@@ -1,0 +1,816 @@
+[
+  {
+    "id": "fineart",
+    "source": "lerobot/FineART",
+    "path": "lerobot/FineART",
+    "reader": "lerobot",
+    "format": "LeRobot v3 · Parquet 状态/动作 + MP4"
+  },
+  {
+    "id": "droid_failure",
+    "source": "nvidia/Cosmos3-DROID/failure",
+    "path": "nvidia/Cosmos3-DROID/failure",
+    "reader": "lerobot",
+    "format": "LeRobot v3 · Franka 分量状态 + MP4"
+  },
+  {
+    "id": "droid_success",
+    "source": "nvidia/Cosmos3-DROID/success",
+    "path": "nvidia/Cosmos3-DROID/success",
+    "reader": "lerobot",
+    "format": "LeRobot v3 · Franka 分量状态 + MP4"
+  },
+  {
+    "id": "bridge",
+    "source": "nvidia/BridgeData2_LeRobot_v3",
+    "path": "nvidia/BridgeData2_LeRobot_v3",
+    "reader": "lerobot",
+    "format": "LeRobot v3 · WidowX XYZ/RPY + MP4"
+  },
+  {
+    "id": "hy_lance",
+    "source": "tencent/Hy-Embodied-0.5-VLA-Data",
+    "path": "tencent/Hy-Embodied-0.5-VLA-Data/table_000/table_000.lance",
+    "reader": "lance",
+    "format": "Lance · 双臂状态 + 内嵌三视角图像"
+  },
+  {
+    "id": "spar_cpt",
+    "source": "SPAR-CPT-RoboDesk",
+    "path": "SPAR-CPT-RoboDesk/shards/chunk_0000_agibotworld-beta__dualarm3cam_agibot/part-0000_metas.data",
+    "reader": "spar_bin",
+    "format": "SPAR BIN + DATA + NPY · 帧偏移/打包 token"
+  },
+  {
+    "id": "spar_sft",
+    "source": "SPAR-SFT-RoboDesk",
+    "path": "SPAR-SFT-RoboDesk/dialogues/chunk_0000_agibotworld-beta__dualarm3cam_agibot/dialogues.jsonl",
+    "reader": "jsonl",
+    "format": "JSONL 多轮控制 · supervise 字段 + BIN 图像",
+    "spar_refs": true
+  },
+  {
+    "id": "cosft_calvin",
+    "source": "SPAR-CoSFT-Sim/calvin",
+    "path": "SPAR-CoSFT-Sim/data/calvin/train-00001-of-00002.parquet",
+    "reader": "parquet",
+    "format": "Parquet · JSON 字符串多轮对话 + 内嵌图像",
+    "json_messages": true
+  },
+  {
+    "id": "cosft_libero",
+    "source": "SPAR-CoSFT-Sim/libero",
+    "path": "SPAR-CoSFT-Sim/data/libero/train-00017-of-00030.parquet",
+    "reader": "parquet",
+    "format": "Parquet · JSON 字符串多轮对话 + 内嵌图像",
+    "json_messages": true
+  },
+  {
+    "id": "cosft_robocasa",
+    "source": "SPAR-CoSFT-Sim/robocasa",
+    "path": "SPAR-CoSFT-Sim/data/robocasa/train-00015-of-00027.parquet",
+    "reader": "parquet",
+    "format": "Parquet · JSON 字符串多轮对话 + 内嵌图像",
+    "json_messages": true
+  },
+  {
+    "id": "cosft_robodojo",
+    "source": "SPAR-CoSFT-Sim/robodojo",
+    "path": "SPAR-CoSFT-Sim/data/robodojo/train-00039-of-00157.parquet",
+    "reader": "parquet",
+    "format": "Parquet · JSON 字符串多轮对话 + 内嵌图像",
+    "json_messages": true
+  },
+  {
+    "id": "cosft_robotwin2_clean",
+    "source": "SPAR-CoSFT-Sim/robotwin2_clean",
+    "path": "SPAR-CoSFT-Sim/data/robotwin2_clean/train-00003-of-00006.parquet",
+    "reader": "parquet",
+    "format": "Parquet · JSON 字符串多轮对话 + 内嵌图像",
+    "json_messages": true
+  },
+  {
+    "id": "cosft_robotwin2_rand",
+    "source": "SPAR-CoSFT-Sim/robotwin2_rand",
+    "path": "SPAR-CoSFT-Sim/data/robotwin2_rand/train-00017-of-00030.parquet",
+    "reader": "parquet",
+    "format": "Parquet · JSON 字符串多轮对话 + 内嵌图像",
+    "json_messages": true
+  },
+  {
+    "id": "fast_rua",
+    "source": "Fast-RUA-SFT-Action",
+    "path": "Fast-RUA-SFT-Action/train.jsonl",
+    "reader": "jsonl",
+    "format": "JSONL 工具调用 + TAR 图像包",
+    "root": "Fast-RUA-SFT-Action"
+  },
+  {
+    "id": "fast_rua_reason",
+    "source": "Fast-RUA-SFT-Action-Reasoning",
+    "path": "Fast-RUA-SFT-Action-Reasoning/train.jsonl",
+    "reader": "jsonl",
+    "format": "JSONL 工具调用 + TAR 图像包",
+    "root": "Fast-RUA-SFT-Action-Reasoning"
+  },
+  {
+    "id": "robot_use",
+    "source": "Robot-Use-Agent-SFTData",
+    "path": "Robot-Use-Agent-SFTData/sft.jsonl",
+    "reader": "jsonl",
+    "format": "JSONL robot_controller 多轮工具记录 + TAR 引用",
+    "root": "Robot-Use-Agent-SFTData",
+    "quality_block": true
+  },
+  {
+    "id": "captain",
+    "source": "CaPtain-SFT-Data",
+    "path": "CaPtain-SFT-Data/data/sft.jsonl",
+    "reader": "jsonl",
+    "format": "JSONL 多模态问答/控制 + PNG 路径",
+    "root": "CaPtain-SFT-Data",
+    "row": 6
+  },
+  {
+    "id": "agent_policy",
+    "source": "Agent-as-Policy/agent-as-policy",
+    "path": "Agent-as-Policy/agent-as-policy/trials/trials_evaluated-b01-0000.parquet",
+    "reader": "parquet",
+    "format": "Parquet · 实际前后证据 + 工具执行轨迹"
+  },
+  {
+    "id": "robocasa",
+    "source": "OpenMOSS-Team/robocasa365-lerobot-v3.0",
+    "path": "OpenMOSS-Team/robocasa365-lerobot-v3.0/pretrain-atomic",
+    "reader": "lerobot",
+    "format": "LeRobot v3 · 仿真机器人轨迹 + MP4"
+  },
+  {
+    "id": "metaworld",
+    "source": "world_model/lerobot/metaworld_mt50",
+    "path": "world_model/lerobot/metaworld_mt50",
+    "reader": "lerobot",
+    "format": "LeRobot · Parquet 内嵌 PNG + 数值状态/动作"
+  },
+  {
+    "id": "libero_10",
+    "source": "world_model/libero_no_noops/libero_10_no_noops_1.0.0_lerobot",
+    "path": "world_model/libero_no_noops/libero_10_no_noops_1.0.0_lerobot",
+    "reader": "lerobot",
+    "format": "LeRobot v2 · 每集 Parquet + 每集 MP4"
+  },
+  {
+    "id": "libero_90",
+    "source": "world_model/libero_no_noops/libero_90_no_noops_lerobot",
+    "path": "world_model/libero_no_noops/libero_90_no_noops_lerobot",
+    "reader": "lerobot",
+    "format": "LeRobot v2 · 每集 Parquet + 每集 MP4"
+  },
+  {
+    "id": "libero_goal",
+    "source": "world_model/libero_no_noops/libero_goal_no_noops_1.0.0_lerobot",
+    "path": "world_model/libero_no_noops/libero_goal_no_noops_1.0.0_lerobot",
+    "reader": "lerobot",
+    "format": "LeRobot v2 · 每集 Parquet + 每集 MP4"
+  },
+  {
+    "id": "libero_object",
+    "source": "world_model/libero_no_noops/libero_object_no_noops_1.0.0_lerobot",
+    "path": "world_model/libero_no_noops/libero_object_no_noops_1.0.0_lerobot",
+    "reader": "lerobot",
+    "format": "LeRobot v2 · 每集 Parquet + 每集 MP4"
+  },
+  {
+    "id": "libero_spatial",
+    "source": "world_model/libero_no_noops/libero_spatial_no_noops_1.0.0_lerobot",
+    "path": "world_model/libero_no_noops/libero_spatial_no_noops_1.0.0_lerobot",
+    "reader": "lerobot",
+    "format": "LeRobot v2 · 每集 Parquet + 每集 MP4"
+  },
+  {
+    "id": "lewm_lance_cube",
+    "source": "world_model/lance-format/LeWorldModel/lewm_cube",
+    "path": "world_model/lance-format/LeWorldModel/data/lewm_cube.lance",
+    "reader": "lance",
+    "format": "Lance · 单帧 pixels/action/observation"
+  },
+  {
+    "id": "lewm_lance_pusht",
+    "source": "world_model/lance-format/LeWorldModel/lewm_pusht",
+    "path": "world_model/lance-format/LeWorldModel/data/lewm_pusht.lance",
+    "reader": "lance",
+    "format": "Lance · 单帧 pixels/action/observation"
+  },
+  {
+    "id": "lewm_lance_reacher",
+    "source": "world_model/lance-format/LeWorldModel/lewm_reacher",
+    "path": "world_model/lance-format/LeWorldModel/data/lewm_reacher.lance",
+    "reader": "lance",
+    "format": "Lance · 单帧 pixels/action/observation"
+  },
+  {
+    "id": "lewm_lance_tworoom",
+    "source": "world_model/lance-format/LeWorldModel/lewm_tworoom",
+    "path": "world_model/lance-format/LeWorldModel/data/lewm_tworoom.lance",
+    "reader": "lance",
+    "format": "Lance · 单帧 pixels/action/observation"
+  },
+  {
+    "id": "hdf5_pusht",
+    "source": "world_model/quentinll/pusht",
+    "path": "world_model/quentinll/pusht_expert_train.h5",
+    "reader": "hdf5",
+    "format": "HDF5 · 连续轨迹数组 + episode offsets + RGB"
+  },
+  {
+    "id": "hdf5_reacher",
+    "source": "world_model/quentinll/reacher",
+    "path": "world_model/quentinll/reacher.h5",
+    "reader": "hdf5",
+    "format": "HDF5 · 连续轨迹数组 + episode offsets + RGB"
+  },
+  {
+    "id": "hdf5_tworoom",
+    "source": "world_model/quentinll/tworoom",
+    "path": "world_model/quentinll/tworoom.h5",
+    "reader": "hdf5",
+    "format": "HDF5 · 连续轨迹数组 + episode offsets + RGB"
+  },
+  {
+    "id": "hdf5_cube",
+    "source": "world_model/quentinll/cube",
+    "path": "world_model/quentinll/ogbench/cube_single_expert.h5",
+    "reader": "hdf5",
+    "format": "HDF5 · 连续轨迹数组 + episode offsets + RGB"
+  },
+  {
+    "id": "empty_world_datasets",
+    "source": "world_model/datasets",
+    "path": "world_model/datasets",
+    "reader": "empty",
+    "format": "空数据目录/占位目录"
+  },
+  {
+    "id": "empty_lewm_pusht",
+    "source": "datasets/lewm-pusht",
+    "path": "datasets/lewm-pusht",
+    "reader": "empty",
+    "format": "空数据目录/占位目录"
+  },
+  {
+    "id": "empty_lewm_datasets",
+    "source": "lewm/datasets",
+    "path": "lewm/datasets",
+    "reader": "empty",
+    "format": "空数据目录/占位目录"
+  },
+  {
+    "id": "honey",
+    "source": "HoneyDataV2",
+    "path": "HoneyDataV2/Honey-Data-V2/Caption/ST-VQA/train-00000-of-00011.parquet",
+    "reader": "parquet",
+    "format": "Parquet · 分组 VQA/多份推理 + 内嵌 WebP"
+  },
+  {
+    "id": "vqa_cv_bench",
+    "source": "vqa_benchmarks/cv_bench",
+    "path": "vqa_benchmarks/cv_bench/test-00000-of-00002.parquet",
+    "reader": "parquet",
+    "format": "Parquet · 视觉选择题 + 内嵌图像"
+  },
+  {
+    "id": "vqa_erqa",
+    "source": "vqa_benchmarks/erqa",
+    "path": "vqa_benchmarks/erqa/test.parquet",
+    "reader": "parquet",
+    "format": "Parquet · 视觉选择题 + 内嵌图像"
+  },
+  {
+    "id": "vqa_mmmu",
+    "source": "vqa_benchmarks/mmmu",
+    "path": "vqa_benchmarks/mmmu/validation.parquet",
+    "reader": "parquet",
+    "format": "Parquet · 视觉选择题 + 内嵌图像"
+  },
+  {
+    "id": "taco",
+    "source": "BAAI/TACO",
+    "path": "BAAI/TACO/ALL/test-00000-of-00001.parquet",
+    "reader": "parquet",
+    "format": "Parquet · 编程题/多解/测试"
+  },
+  {
+    "id": "apps",
+    "source": "codeparrot/apps",
+    "path": "codeparrot/apps/test.jsonl",
+    "reader": "jsonl",
+    "format": "JSONL · 编程问题/输入输出测试"
+  },
+  {
+    "id": "gsm8k",
+    "source": "gsm8k",
+    "path": "gsm8k/main/test-00000-of-00001.parquet",
+    "reader": "parquet",
+    "format": "Parquet · 数学题与答案"
+  },
+  {
+    "id": "prm800k",
+    "source": "openai/prm800k-main",
+    "path": "openai/prm800k-main/prm800k/data/phase1_test.jsonl",
+    "reader": "jsonl",
+    "format": "JSONL · 过程步骤/候选/rating"
+  },
+  {
+    "id": "math500",
+    "source": "HuggingFaceH4/MATH-500",
+    "path": "HuggingFaceH4/MATH-500/test.jsonl",
+    "reader": "jsonl",
+    "format": "JSONL · 数学题/解答"
+  },
+  {
+    "id": "livecodebench",
+    "source": "livecodebench",
+    "path": "livecodebench/code_generation_lite/test.jsonl",
+    "reader": "jsonl",
+    "format": "JSONL · 编程题/公开与压缩私有测试"
+  },
+  {
+    "id": "image_edit_arrow",
+    "source": "image_editing/omnicontext",
+    "path": "image_editing/omnicontext/data-00000-of-00002.arrow",
+    "reader": "arrow",
+    "format": "Arrow IPC stream · 编辑指令 + 内嵌输入图"
+  },
+  {
+    "id": "image_edit_json",
+    "source": "image_editing/multiref",
+    "path": "image_editing/multiref/combined1990.json",
+    "reader": "json",
+    "format": "JSON 列表 · 多参考图路径与编辑指令",
+    "root": "image_editing/multiref"
+  },
+  {
+    "id": "ace_arrow",
+    "source": "nvidia/AceReason-1.1-SFT",
+    "path": "nvidia/AceReason-1.1-SFT/sft_data.parquet/data-00000-of-00187.arrow",
+    "reader": "arrow",
+    "format": "Arrow IPC · Hugging Face save_to_disk 推理数据"
+  },
+  {
+    "id": "coding_parquet",
+    "source": "nvidia/Nemotron-RL-coding-competitive_coding",
+    "path": "nvidia/Nemotron-RL-coding-competitive_coding/data/train-00000-of-00011.parquet",
+    "reader": "parquet",
+    "format": "Parquet · RL 编程监督与测试"
+  },
+  {
+    "id": "context_action-strength-32k-v1",
+    "source": "world_model/ContextWorld-action-strength-32k-v1",
+    "path": "world_model/ContextWorld-action-strength-32k-v1",
+    "reader": "context",
+    "format": "ContextWorld manifest → Lance · 隐变量/动作块/配对证据",
+    "match": "action_strength"
+  },
+  {
+    "id": "context_action-strength-8k-v1",
+    "source": "world_model/ContextWorld-action-strength-8k-v1",
+    "path": "world_model/ContextWorld-action-strength-8k-v1",
+    "reader": "context",
+    "format": "ContextWorld manifest → Lance · 隐变量/动作块/配对证据",
+    "match": "action_strength"
+  },
+  {
+    "id": "context_benchmark-v1-hf",
+    "source": "world_model/ContextWorld-benchmark-v1-hf",
+    "path": "world_model/ContextWorld-benchmark-v1-hf",
+    "reader": "context",
+    "format": "ContextWorld manifest → Lance · 隐变量/动作块/配对证据",
+    "match": ""
+  },
+  {
+    "id": "context_contact-friction-32k-v1",
+    "source": "world_model/ContextWorld-contact-friction-32k-v1",
+    "path": "world_model/ContextWorld-contact-friction-32k-v1",
+    "reader": "context",
+    "format": "ContextWorld manifest → Lance · 隐变量/动作块/配对证据",
+    "match": "contact_friction"
+  },
+  {
+    "id": "context_cube-gripper-carry-10k-independent-v2",
+    "source": "world_model/ContextWorld-cube-gripper-carry-10k-independent-v2",
+    "path": "world_model/ContextWorld-cube-gripper-carry-10k-independent-v2",
+    "reader": "context",
+    "format": "ContextWorld manifest → Lance · 隐变量/动作块/配对证据",
+    "match": "cube_gripper_carry"
+  },
+  {
+    "id": "context_cube-gripper-carry-32k-v1",
+    "source": "world_model/ContextWorld-cube-gripper-carry-32k-v1",
+    "path": "world_model/ContextWorld-cube-gripper-carry-32k-v1",
+    "reader": "context",
+    "format": "ContextWorld manifest → Lance · 隐变量/动作块/配对证据",
+    "match": "cube_gripper_carry"
+  },
+  {
+    "id": "context_expanded-training-v1-hf",
+    "source": "world_model/ContextWorld-expanded-training-v1-hf",
+    "path": "world_model/ContextWorld-expanded-training-v1-hf",
+    "reader": "context",
+    "format": "ContextWorld manifest → Lance · 隐变量/动作块/配对证据",
+    "match": ""
+  },
+  {
+    "id": "context_expanded-training-v1-hf-rc2",
+    "source": "world_model/ContextWorld-expanded-training-v1-hf-rc2",
+    "path": "world_model/ContextWorld-expanded-training-v1-hf-rc2",
+    "reader": "context",
+    "format": "ContextWorld manifest → Lance · 隐变量/动作块/配对证据",
+    "match": ""
+  },
+  {
+    "id": "context_motion-damping-32k-v1",
+    "source": "world_model/ContextWorld-motion-damping-32k-v1",
+    "path": "world_model/ContextWorld-motion-damping-32k-v1",
+    "reader": "context",
+    "format": "ContextWorld manifest → Lance · 隐变量/动作块/配对证据",
+    "match": "motion_damping"
+  },
+  {
+    "id": "context_portal-exit-32k-coverage-v2",
+    "source": "world_model/ContextWorld-portal-exit-32k-coverage-v2",
+    "path": "world_model/ContextWorld-portal-exit-32k-coverage-v2",
+    "reader": "context",
+    "format": "ContextWorld manifest → Lance · 隐变量/动作块/配对证据",
+    "match": "portal_exit"
+  },
+  {
+    "id": "context_portal-exit-32k-v1",
+    "source": "world_model/ContextWorld-portal-exit-32k-v1",
+    "path": "world_model/ContextWorld-portal-exit-32k-v1",
+    "reader": "context",
+    "format": "ContextWorld manifest → Lance · 隐变量/动作块/配对证据",
+    "match": "portal_exit"
+  },
+  {
+    "id": "context_robot-arm-mass-32k-v1",
+    "source": "world_model/ContextWorld-robot-arm-mass-32k-v1",
+    "path": "world_model/ContextWorld-robot-arm-mass-32k-v1",
+    "reader": "context",
+    "format": "ContextWorld manifest → Lance · 隐变量/动作块/配对证据",
+    "match": "robot_arm_mass"
+  },
+  {
+    "id": "context_v1",
+    "source": "world_model/ContextWorld-v1",
+    "path": "world_model/ContextWorld-v1",
+    "reader": "context",
+    "format": "ContextWorld manifest → Lance · 隐变量/动作块/配对证据",
+    "match": ""
+  },
+  {
+    "id": "context_v1-full",
+    "source": "world_model/ContextWorld-v1-full",
+    "path": "world_model/ContextWorld-v1-full",
+    "reader": "context",
+    "format": "ContextWorld manifest → Lance · 隐变量/动作块/配对证据",
+    "match": ""
+  },
+  {
+    "id": "context_v3-hf",
+    "source": "world_model/ContextWorld-v3-hf",
+    "path": "world_model/ContextWorld-v3-hf",
+    "reader": "context",
+    "format": "ContextWorld manifest → Lance · 隐变量/动作块/配对证据",
+    "match": ""
+  },
+  {
+    "id": "nemotron_3-nano-rl-training-blend",
+    "source": "nvidia/Nemotron-Post-Training-v3/Nemotron-3-Nano-RL-Training-Blend",
+    "path": "nvidia/Nemotron-Post-Training-v3/Nemotron-3-Nano-RL-Training-Blend",
+    "reader": "auto",
+    "format": "JSONL/Parquet · 后训练/工具/偏好任务（按原字段）"
+  },
+  {
+    "id": "nemotron_agentic-v1",
+    "source": "nvidia/Nemotron-Post-Training-v3/Nemotron-Agentic-v1",
+    "path": "nvidia/Nemotron-Post-Training-v3/Nemotron-Agentic-v1",
+    "reader": "auto",
+    "format": "JSONL/Parquet · 后训练/工具/偏好任务（按原字段）"
+  },
+  {
+    "id": "nemotron_instruction-following-chat-v1",
+    "source": "nvidia/Nemotron-Post-Training-v3/Nemotron-Instruction-Following-Chat-v1",
+    "path": "nvidia/Nemotron-Post-Training-v3/Nemotron-Instruction-Following-Chat-v1",
+    "reader": "auto",
+    "format": "JSONL/Parquet · 后训练/工具/偏好任务（按原字段）"
+  },
+  {
+    "id": "nemotron_math-proofs-v1",
+    "source": "nvidia/Nemotron-Post-Training-v3/Nemotron-Math-Proofs-v1",
+    "path": "nvidia/Nemotron-Post-Training-v3/Nemotron-Math-Proofs-v1",
+    "reader": "auto",
+    "format": "JSONL/Parquet · 后训练/工具/偏好任务（按原字段）"
+  },
+  {
+    "id": "nemotron_math-v2",
+    "source": "nvidia/Nemotron-Post-Training-v3/Nemotron-Math-v2",
+    "path": "nvidia/Nemotron-Post-Training-v3/Nemotron-Math-v2",
+    "reader": "auto",
+    "format": "JSONL/Parquet · 后训练/工具/偏好任务（按原字段）"
+  },
+  {
+    "id": "nemotron_rl-agentic-conversational-tool-use-pivot-v1",
+    "source": "nvidia/Nemotron-Post-Training-v3/Nemotron-RL-Agentic-Conversational-Tool-Use-Pivot-v1",
+    "path": "nvidia/Nemotron-Post-Training-v3/Nemotron-RL-Agentic-Conversational-Tool-Use-Pivot-v1",
+    "reader": "auto",
+    "format": "JSONL/Parquet · 后训练/工具/偏好任务（按原字段）"
+  },
+  {
+    "id": "nemotron_rl-agentic-function-calling-pivot-v1",
+    "source": "nvidia/Nemotron-Post-Training-v3/Nemotron-RL-Agentic-Function-Calling-Pivot-v1",
+    "path": "nvidia/Nemotron-Post-Training-v3/Nemotron-RL-Agentic-Function-Calling-Pivot-v1",
+    "reader": "auto",
+    "format": "JSONL/Parquet · 后训练/工具/偏好任务（按原字段）"
+  },
+  {
+    "id": "nemotron_rl-agentic-swe-pivot-v1",
+    "source": "nvidia/Nemotron-Post-Training-v3/Nemotron-RL-Agentic-SWE-Pivot-v1",
+    "path": "nvidia/Nemotron-Post-Training-v3/Nemotron-RL-Agentic-SWE-Pivot-v1",
+    "reader": "auto",
+    "format": "JSONL/Parquet · 后训练/工具/偏好任务（按原字段）"
+  },
+  {
+    "id": "nemotron_rl-identity-following-v1",
+    "source": "nvidia/Nemotron-Post-Training-v3/Nemotron-RL-Identity-Following-v1",
+    "path": "nvidia/Nemotron-Post-Training-v3/Nemotron-RL-Identity-Following-v1",
+    "reader": "auto",
+    "format": "JSONL/Parquet · 后训练/工具/偏好任务（按原字段）"
+  },
+  {
+    "id": "nemotron_rl-instruction-following-adversarial-v1",
+    "source": "nvidia/Nemotron-Post-Training-v3/Nemotron-RL-Instruction-Following-Adversarial-v1",
+    "path": "nvidia/Nemotron-Post-Training-v3/Nemotron-RL-Instruction-Following-Adversarial-v1",
+    "reader": "auto",
+    "format": "JSONL/Parquet · 后训练/工具/偏好任务（按原字段）"
+  },
+  {
+    "id": "nemotron_rl-instruction-following-calendar-v2",
+    "source": "nvidia/Nemotron-Post-Training-v3/Nemotron-RL-Instruction-Following-Calendar-v2",
+    "path": "nvidia/Nemotron-Post-Training-v3/Nemotron-RL-Instruction-Following-Calendar-v2",
+    "reader": "auto",
+    "format": "JSONL/Parquet · 后训练/工具/偏好任务（按原字段）"
+  },
+  {
+    "id": "nemotron_rl-instruction-following-multiturnchat-v1",
+    "source": "nvidia/Nemotron-Post-Training-v3/Nemotron-RL-Instruction-Following-MultiTurnChat-v1",
+    "path": "nvidia/Nemotron-Post-Training-v3/Nemotron-RL-Instruction-Following-MultiTurnChat-v1",
+    "reader": "auto",
+    "format": "JSONL/Parquet · 后训练/工具/偏好任务（按原字段）"
+  },
+  {
+    "id": "nemotron_rl-reasoninggym-v1",
+    "source": "nvidia/Nemotron-Post-Training-v3/Nemotron-RL-ReasoningGym-v1",
+    "path": "nvidia/Nemotron-Post-Training-v3/Nemotron-RL-ReasoningGym-v1",
+    "reader": "auto",
+    "format": "JSONL/Parquet · 后训练/工具/偏好任务（按原字段）"
+  },
+  {
+    "id": "nemotron_rl-safety-v1",
+    "source": "nvidia/Nemotron-Post-Training-v3/Nemotron-RL-Safety-v1",
+    "path": "nvidia/Nemotron-Post-Training-v3/Nemotron-RL-Safety-v1",
+    "reader": "auto",
+    "format": "JSONL/Parquet · 后训练/工具/偏好任务（按原字段）"
+  },
+  {
+    "id": "nemotron_rl-super-training-blends",
+    "source": "nvidia/Nemotron-Post-Training-v3/Nemotron-RL-Super-Training-Blends",
+    "path": "nvidia/Nemotron-Post-Training-v3/Nemotron-RL-Super-Training-Blends",
+    "reader": "auto",
+    "format": "JSONL/Parquet · 后训练/工具/偏好任务（按原字段）"
+  },
+  {
+    "id": "nemotron_rlhf-genrm-v1",
+    "source": "nvidia/Nemotron-Post-Training-v3/Nemotron-RLHF-GenRM-v1",
+    "path": "nvidia/Nemotron-Post-Training-v3/Nemotron-RLHF-GenRM-v1",
+    "reader": "auto",
+    "format": "JSONL/Parquet · 后训练/工具/偏好任务（按原字段）"
+  },
+  {
+    "id": "nemotron_sft-agentic-v2",
+    "source": "nvidia/Nemotron-Post-Training-v3/Nemotron-SFT-Agentic-v2",
+    "path": "nvidia/Nemotron-Post-Training-v3/Nemotron-SFT-Agentic-v2",
+    "reader": "auto",
+    "format": "JSONL/Parquet · 后训练/工具/偏好任务（按原字段）"
+  },
+  {
+    "id": "nemotron_sft-competitive-programming-v2",
+    "source": "nvidia/Nemotron-Post-Training-v3/Nemotron-SFT-Competitive-Programming-v2",
+    "path": "nvidia/Nemotron-Post-Training-v3/Nemotron-SFT-Competitive-Programming-v2",
+    "reader": "auto",
+    "format": "JSONL/Parquet · 后训练/工具/偏好任务（按原字段）"
+  },
+  {
+    "id": "nemotron_sft-instruction-following-chat-v2",
+    "source": "nvidia/Nemotron-Post-Training-v3/Nemotron-SFT-Instruction-Following-Chat-v2",
+    "path": "nvidia/Nemotron-Post-Training-v3/Nemotron-SFT-Instruction-Following-Chat-v2",
+    "reader": "auto",
+    "format": "JSONL/Parquet · 后训练/工具/偏好任务（按原字段）"
+  },
+  {
+    "id": "nemotron_sft-math-v3",
+    "source": "nvidia/Nemotron-Post-Training-v3/Nemotron-SFT-Math-v3",
+    "path": "nvidia/Nemotron-Post-Training-v3/Nemotron-SFT-Math-v3",
+    "reader": "auto",
+    "format": "JSONL/Parquet · 后训练/工具/偏好任务（按原字段）"
+  },
+  {
+    "id": "nemotron_sft-multilingual-v1",
+    "source": "nvidia/Nemotron-Post-Training-v3/Nemotron-SFT-Multilingual-v1",
+    "path": "nvidia/Nemotron-Post-Training-v3/Nemotron-SFT-Multilingual-v1",
+    "reader": "auto",
+    "format": "JSONL/Parquet · 后训练/工具/偏好任务（按原字段）"
+  },
+  {
+    "id": "nemotron_sft-opencode-v1",
+    "source": "nvidia/Nemotron-Post-Training-v3/Nemotron-SFT-OpenCode-v1",
+    "path": "nvidia/Nemotron-Post-Training-v3/Nemotron-SFT-OpenCode-v1",
+    "reader": "auto",
+    "format": "JSONL/Parquet · 后训练/工具/偏好任务（按原字段）"
+  },
+  {
+    "id": "nemotron_sft-swe-v2",
+    "source": "nvidia/Nemotron-Post-Training-v3/Nemotron-SFT-SWE-v2",
+    "path": "nvidia/Nemotron-Post-Training-v3/Nemotron-SFT-SWE-v2",
+    "reader": "auto",
+    "format": "JSONL/Parquet · 后训练/工具/偏好任务（按原字段）"
+  },
+  {
+    "id": "nemotron_sft-safety-v1",
+    "source": "nvidia/Nemotron-Post-Training-v3/Nemotron-SFT-Safety-v1",
+    "path": "nvidia/Nemotron-Post-Training-v3/Nemotron-SFT-Safety-v1",
+    "reader": "auto",
+    "format": "JSONL/Parquet · 后训练/工具/偏好任务（按原字段）"
+  },
+  {
+    "id": "nemotron_swe-v1",
+    "source": "nvidia/Nemotron-Post-Training-v3/Nemotron-SWE-v1",
+    "path": "nvidia/Nemotron-Post-Training-v3/Nemotron-SWE-v1",
+    "reader": "auto",
+    "format": "JSONL/Parquet · 后训练/工具/偏好任务（按原字段）"
+  },
+  {
+    "id": "nemotron_science-v1",
+    "source": "nvidia/Nemotron-Post-Training-v3/Nemotron-Science-v1",
+    "path": "nvidia/Nemotron-Post-Training-v3/Nemotron-Science-v1",
+    "reader": "auto",
+    "format": "JSONL/Parquet · 后训练/工具/偏好任务（按原字段）"
+  },
+  {
+    "id": "nemotron_specializeddomains-finance-v1",
+    "source": "nvidia/Nemotron-Post-Training-v3/Nemotron-SpecializedDomains-Finance-v1",
+    "path": "nvidia/Nemotron-Post-Training-v3/Nemotron-SpecializedDomains-Finance-v1",
+    "reader": "auto",
+    "format": "JSONL/Parquet · 后训练/工具/偏好任务（按原字段）"
+  },
+  {
+    "id": "processed_bimanual_causal_v1",
+    "source": "processed/llm_wm/bimanual_causal_v1",
+    "path": "processed/llm_wm/bimanual_causal_v1",
+    "reader": "auto",
+    "format": "本地派生格式 · 原生监督/事件/轨迹记录"
+  },
+  {
+    "id": "processed_bimanual_causal_v2",
+    "source": "processed/llm_wm/bimanual_causal_v2",
+    "path": "processed/llm_wm/bimanual_causal_v2",
+    "reader": "auto",
+    "format": "本地派生格式 · 原生监督/事件/轨迹记录"
+  },
+  {
+    "id": "processed_dual_bin_sort_v1",
+    "source": "processed/llm_wm/dual_bin_sort_v1",
+    "path": "processed/llm_wm/dual_bin_sort_v1",
+    "reader": "auto",
+    "format": "本地派生格式 · 原生监督/事件/轨迹记录"
+  },
+  {
+    "id": "processed_fineart_aligned",
+    "source": "processed/llm_wm/fineart_aligned",
+    "path": "processed/llm_wm/fineart_aligned",
+    "reader": "auto",
+    "format": "本地派生格式 · 原生监督/事件/轨迹记录"
+  },
+  {
+    "id": "processed_fineart_arm_frame",
+    "source": "processed/llm_wm/fineart_arm_frame",
+    "path": "processed/llm_wm/fineart_arm_frame",
+    "reader": "auto",
+    "format": "本地派生格式 · 原生监督/事件/轨迹记录"
+  },
+  {
+    "id": "processed_fineart_closed_loop",
+    "source": "processed/llm_wm/fineart_closed_loop",
+    "path": "processed/llm_wm/fineart_closed_loop",
+    "reader": "auto",
+    "format": "本地派生格式 · 原生监督/事件/轨迹记录"
+  },
+  {
+    "id": "processed_fineart_ep08691_twin",
+    "source": "processed/llm_wm/fineart_ep08691_twin",
+    "path": "processed/llm_wm/fineart_ep08691_twin/replay_twin_episode.json",
+    "reader": "json",
+    "format": "JSON TaskSpec · 本地重放场景描述"
+  },
+  {
+    "id": "processed_fineart_events",
+    "source": "processed/llm_wm/fineart_events",
+    "path": "processed/llm_wm/fineart_events",
+    "reader": "auto",
+    "format": "本地派生格式 · 原生监督/事件/轨迹记录"
+  },
+  {
+    "id": "processed_fineart_fast",
+    "source": "processed/llm_wm/fineart_fast",
+    "path": "processed/llm_wm/fineart_fast",
+    "reader": "auto",
+    "format": "本地派生格式 · 原生监督/事件/轨迹记录"
+  },
+  {
+    "id": "processed_fineart_file_groups_7",
+    "source": "processed/llm_wm/fineart_file_groups_7",
+    "path": "processed/llm_wm/fineart_file_groups_7/groups.json",
+    "reader": "metadata",
+    "format": "JSON/TXT · 数据分组索引（非训练样本）"
+  },
+  {
+    "id": "processed_fineart_recovery",
+    "source": "processed/llm_wm/fineart_recovery",
+    "path": "processed/llm_wm/fineart_recovery",
+    "reader": "auto",
+    "format": "本地派生格式 · 原生监督/事件/轨迹记录"
+  },
+  {
+    "id": "processed_fineart_semantic",
+    "source": "processed/llm_wm/fineart_semantic",
+    "path": "processed/llm_wm/fineart_semantic",
+    "reader": "auto",
+    "format": "本地派生格式 · 原生监督/事件/轨迹记录"
+  },
+  {
+    "id": "processed_fineart_transitions",
+    "source": "processed/llm_wm/fineart_transitions",
+    "path": "processed/llm_wm/fineart_transitions",
+    "reader": "auto",
+    "format": "本地派生格式 · 原生监督/事件/轨迹记录"
+  },
+  {
+    "id": "processed_hy_umi",
+    "source": "processed/llm_wm/hy_umi",
+    "path": "processed/llm_wm/hy_umi",
+    "reader": "auto",
+    "format": "本地派生格式 · 原生监督/事件/轨迹记录"
+  },
+  {
+    "id": "processed_hy_umi_aligned",
+    "source": "processed/llm_wm/hy_umi_aligned",
+    "path": "processed/llm_wm/hy_umi_aligned",
+    "reader": "auto",
+    "format": "本地派生格式 · 原生监督/事件/轨迹记录"
+  },
+  {
+    "id": "processed_hy_umi_events",
+    "source": "processed/llm_wm/hy_umi_events",
+    "path": "processed/llm_wm/hy_umi_events",
+    "reader": "auto",
+    "format": "本地派生格式 · 原生监督/事件/轨迹记录"
+  },
+  {
+    "id": "processed_hy_umi_transitions",
+    "source": "processed/llm_wm/hy_umi_transitions",
+    "path": "processed/llm_wm/hy_umi_transitions",
+    "reader": "auto",
+    "format": "本地派生格式 · 原生监督/事件/轨迹记录"
+  },
+  {
+    "id": "context_npz",
+    "source": "world_model/ContextWorld-v1-full/trajectory_payload",
+    "path": "world_model/ContextWorld-v1-full/artifacts/evaluation/history3/hidden_passage_validation_v2/payloads/s42-e000-h3-hidden-hp-d030-left_to_right-v02.npz",
+    "reader": "npz",
+    "format": "NPZ · 轨迹/动作/观测数组"
+  },
+  {
+    "id": "captain_broken_refs",
+    "source": "CaPtain-SFT-Data/first_row_missing_media",
+    "path": "CaPtain-SFT-Data/data/sft.jsonl",
+    "reader": "jsonl",
+    "format": "JSONL 视觉 QA · 原始失效图片引用示例",
+    "root": "CaPtain-SFT-Data"
+  },
+  {
+    "id": "agent_csv",
+    "source": "Agent-as-Policy/agent-as-policy/crops",
+    "path": "Agent-as-Policy/agent-as-policy/crops/crops-b01.csv",
+    "reader": "csv",
+    "format": "CSV · 图像裁剪与映射标注表"
+  }
+]

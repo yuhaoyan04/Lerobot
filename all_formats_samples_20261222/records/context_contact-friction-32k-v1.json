@@ -1,0 +1,104 @@
+{
+  "inspection_schema": "source_format_preview_v1",
+  "source": "world_model/ContextWorld-contact-friction-32k-v1",
+  "format": "ContextWorld manifest → Lance · 隐变量/动作块/配对证据",
+  "status": "sampled",
+  "training_export_allowed": false,
+  "source_identity": {
+    "path": "world_model/ContextWorld-contact-friction-32k-v1/components/pusht-contact-friction/v1/training/data.lance",
+    "locator": "row=0"
+  },
+  "extraction_error": null,
+  "notes": [],
+  "preview_policy": "One real row/first time step. Long strings, lists and arrays explicitly truncated. Media max six views, binary payloads replaced by content hashes. Not a wm_sample_v1 training conversion.",
+  "media": [
+    {
+      "asset_ref": "assets/3614593383cb90753e278d10020dfdb850590312ca3410cb346bc2ea0d8bf9b6.jpg",
+      "sha256": "3614593383cb90753e278d10020dfdb850590312ca3410cb346bc2ea0d8bf9b6",
+      "size_wh": [
+        224,
+        224
+      ],
+      "label": "row.data_row.pixels"
+    }
+  ],
+  "row_preview": {
+    "manifest_payload": {
+      "bytes": 56405937,
+      "component": "contact_friction",
+      "path": "components/pusht-contact-friction/v1/training/data.lance/data/111111010110100100000101316b6a4369908ebcc7a8149dba.lance",
+      "role": "dataset_payload",
+      "sha256": "b76c264cb5807d65f1d1fd183af80127640bad6625d765d3094cd4e7dd4a9178",
+      "source_logical_path": "contact_friction_training_expansion_v1/train.lance/data/111111010110100100000101316b6a4369908ebcc7a8149dba.lance",
+      "split": "training"
+    },
+    "data_row": {
+      "episode_idx": 0,
+      "step_idx": 0,
+      "pixels": {
+        "asset_ref": "assets/3614593383cb90753e278d10020dfdb850590312ca3410cb346bc2ea0d8bf9b6.jpg",
+        "sha256": "3614593383cb90753e278d10020dfdb850590312ca3410cb346bc2ea0d8bf9b6",
+        "size_wh": [
+          224,
+          224
+        ],
+        "label": "row.data_row.pixels"
+      },
+      "action": [
+        -0.543927788734436,
+        -0.3468477427959442
+      ],
+      "proprio": [
+        313.6081848144531,
+        207.91690063476562,
+        0.0,
+        0.0
+      ],
+      "state": [
+        313.6081848144531,
+        207.91690063476562,
+        282.4453430175781,
+        265.2668762207031,
+        2.3634982109069824,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        313.6081848144531,
+        207.91690063476562,
+        266.9981384277344,
+        183.33645629882812,
+        0.29435640573501587,
+        0.0,
+        0.0
+      ],
+      "physics_state": [
+        313.6081848144531,
+        207.91690063476562,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        282.4453430175781,
+        265.2668762207031,
+        0.0,
+        0.0,
+        2.3634982109069824,
+        0.0
+      ],
+      "n_contacts": [
+        10.0
+      ],
+      "hidden_contact_friction": [
+        0.05000000074505806
+      ],
+      "pair_id": "pcf-train-strat-p000000-a03",
+      "hidden_mode": "low_friction",
+      "split": "train",
+      "synthesis_version": "contact_friction_h3_strict_continuous_v2",
+      "catalog_index": [
+        3.0
+      ]
+    }
+  }
+}

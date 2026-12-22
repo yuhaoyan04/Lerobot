@@ -1,0 +1,117 @@
+{
+  "inspection_schema": "source_format_preview_v1",
+  "source": "world_model/quentinll/reacher",
+  "format": "HDF5 · 连续轨迹数组 + episode offsets + RGB",
+  "status": "sampled",
+  "training_export_allowed": false,
+  "source_identity": {
+    "path": "world_model/quentinll/reacher.h5",
+    "locator": "row=0",
+    "bytes": 98905882624,
+    "mtime_ns": 1773358764000000000
+  },
+  "extraction_error": null,
+  "notes": [],
+  "preview_policy": "One real row/first time step. Long strings, lists and arrays explicitly truncated. Media max six views, binary payloads replaced by content hashes. Not a wm_sample_v1 training conversion.",
+  "media": [
+    {
+      "asset_ref": "assets/e8fce998c5f5a3e6a9ba0c7be8bcff9bf2af10c939488161793adc9f792a8b34.png",
+      "sha256": "e8fce998c5f5a3e6a9ba0c7be8bcff9bf2af10c939488161793adc9f792a8b34",
+      "size_wh": [
+        224,
+        224
+      ],
+      "label": "row.pixels"
+    }
+  ],
+  "row_preview": {
+    "action": {
+      "shape": [
+        2
+      ],
+      "dtype": "float64",
+      "values": [
+        0.5205307061225211,
+        -0.7630248860549171
+      ]
+    },
+    "ep_idx": 0,
+    "ep_len": 201,
+    "ep_offset": 0,
+    "finger_pos": {
+      "shape": [
+        2
+      ],
+      "dtype": "float64",
+      "values": [
+        0.10810095566915223,
+        -0.05108587259512275
+      ]
+    },
+    "id": 4967223527871613259,
+    "observation": {
+      "shape": [
+        6
+      ],
+      "dtype": "float32",
+      "values": [
+        -1.4907617568969727,
+        2.0985865592956543,
+        -0.10005436092615128,
+        0.16131086647510529,
+        0.0,
+        0.0
+      ]
+    },
+    "pixels": {
+      "asset_ref": "assets/e8fce998c5f5a3e6a9ba0c7be8bcff9bf2af10c939488161793adc9f792a8b34.png",
+      "sha256": "e8fce998c5f5a3e6a9ba0c7be8bcff9bf2af10c939488161793adc9f792a8b34",
+      "size_wh": [
+        224,
+        224
+      ],
+      "label": "row.pixels"
+    },
+    "qpos": {
+      "shape": [
+        2
+      ],
+      "dtype": "float64",
+      "values": [
+        -1.4907617041592107,
+        2.098586657662563
+      ]
+    },
+    "qvel": {
+      "shape": [
+        2
+      ],
+      "dtype": "float64",
+      "values": [
+        0.0,
+        0.0
+      ]
+    },
+    "render_time": 0.08681893348693848,
+    "reward": {
+      "nonfinite_source_value": "nan"
+    },
+    "score": 0.0,
+    "step_idx": 0,
+    "success": {
+      "nonfinite_source_value": "nan"
+    },
+    "target_pos": {
+      "shape": [
+        2
+      ],
+      "dtype": "float64",
+      "values": [
+        0.008046597766300538,
+        0.11022499038929386
+      ]
+    },
+    "terminated": false,
+    "truncated": false
+  }
+}

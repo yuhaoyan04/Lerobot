@@ -1,0 +1,80 @@
+{
+  "inspection_schema": "source_format_preview_v1",
+  "source": "world_model/ContextWorld-robot-arm-mass-32k-v1",
+  "format": "ContextWorld manifest → Lance · 隐变量/动作块/配对证据",
+  "status": "sampled",
+  "training_export_allowed": false,
+  "source_identity": {
+    "path": "world_model/ContextWorld-robot-arm-mass-32k-v1/components/reacher-arm-mass/v1/training/data.lance",
+    "locator": "row=0"
+  },
+  "extraction_error": null,
+  "notes": [],
+  "preview_policy": "One real row/first time step. Long strings, lists and arrays explicitly truncated. Media max six views, binary payloads replaced by content hashes. Not a wm_sample_v1 training conversion.",
+  "media": [
+    {
+      "asset_ref": "assets/75c6967b961382b05288bdfc9d6c227abaecfc9262d7693cf15f5497f68b4b40.jpg",
+      "sha256": "75c6967b961382b05288bdfc9d6c227abaecfc9262d7693cf15f5497f68b4b40",
+      "size_wh": [
+        224,
+        224
+      ],
+      "label": "row.data_row.pixels"
+    }
+  ],
+  "row_preview": {
+    "manifest_payload": {
+      "bytes": 182621125,
+      "component": "robot_arm_mass",
+      "path": "components/reacher-arm-mass/v1/training/data.lance/data/1111111101011000101000101e1acd4f44acdecfd8da4b03fe.lance",
+      "role": "dataset_payload",
+      "sha256": "17fd5fb0342bcb0cf553b3cb2c68b66e580d09c31afae7a5cf6ae98bcf97b46f",
+      "source_logical_path": "robot_arm_mass_training_expansion_v1/train.lance/data/1111111101011000101000101e1acd4f44acdecfd8da4b03fe.lance",
+      "split": "training"
+    },
+    "data_row": {
+      "episode_idx": 0,
+      "step_idx": 0,
+      "pixels": {
+        "asset_ref": "assets/75c6967b961382b05288bdfc9d6c227abaecfc9262d7693cf15f5497f68b4b40.jpg",
+        "sha256": "75c6967b961382b05288bdfc9d6c227abaecfc9262d7693cf15f5497f68b4b40",
+        "size_wh": [
+          224,
+          224
+        ],
+        "label": "row.data_row.pixels"
+      },
+      "action": [
+        0.026584990322589874,
+        -0.6212825775146484
+      ],
+      "proprio": [
+        -1.4007413387298584,
+        -1.5081195831298828,
+        0.0,
+        0.0
+      ],
+      "observation": [
+        -1.4007413387298584,
+        -1.5081195831298828,
+        0.16055315732955933,
+        0.10416216403245926,
+        0.0,
+        0.0
+      ],
+      "finger_pos": [
+        -0.09645640850067139,
+        -0.14594542980194092
+      ],
+      "hidden_arm_density": [
+        500.0
+      ],
+      "pair_id": "reacher-arm-mass-train-000000",
+      "hidden_mode": "lighter",
+      "split": "train",
+      "catalog_index": [
+        0.0
+      ]
+    }
+  }
+}

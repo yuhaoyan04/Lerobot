@@ -1,0 +1,99 @@
+{
+  "inspection_schema": "source_format_preview_v1",
+  "source": "tencent/Hy-Embodied-0.5-VLA-Data",
+  "format": "Lance · 双臂状态 + 内嵌三视角图像",
+  "status": "sampled",
+  "training_export_allowed": false,
+  "source_identity": {
+    "path": "tencent/Hy-Embodied-0.5-VLA-Data/table_000/table_000.lance",
+    "locator": "row=0"
+  },
+  "extraction_error": null,
+  "notes": [],
+  "preview_policy": "One real row/first time step. Long strings, lists and arrays explicitly truncated. Media max six views, binary payloads replaced by content hashes. Not a wm_sample_v1 training conversion.",
+  "media": [
+    {
+      "asset_ref": "assets/ba5ece486136d227747d16af5f7a7577981e84357dc1a758407b031606a1ea40.jpg",
+      "sha256": "ba5ece486136d227747d16af5f7a7577981e84357dc1a758407b031606a1ea40",
+      "size_wh": [
+        424,
+        240
+      ],
+      "label": "row.observation_images_cam_high"
+    },
+    {
+      "asset_ref": "assets/89e503552a88e38019f680941de9b1813d3eedbf701182508bb1e1d13b4ffd6e.jpg",
+      "sha256": "89e503552a88e38019f680941de9b1813d3eedbf701182508bb1e1d13b4ffd6e",
+      "size_wh": [
+        424,
+        240
+      ],
+      "label": "row.observation_images_cam_left_wrist"
+    },
+    {
+      "asset_ref": "assets/9d73d0772d505caa190d83d9b299ed4f33d3843939ab57b3a5809c66b7deff13.jpg",
+      "sha256": "9d73d0772d505caa190d83d9b299ed4f33d3843939ab57b3a5809c66b7deff13",
+      "size_wh": [
+        424,
+        240
+      ],
+      "label": "row.observation_images_cam_right_wrist"
+    }
+  ],
+  "row_preview": {
+    "episode_index": 0,
+    "frame_index": 0,
+    "index": 0,
+    "timestamp": 0.0,
+    "task_index": 992,
+    "observation_images_cam_high": {
+      "asset_ref": "assets/ba5ece486136d227747d16af5f7a7577981e84357dc1a758407b031606a1ea40.jpg",
+      "sha256": "ba5ece486136d227747d16af5f7a7577981e84357dc1a758407b031606a1ea40",
+      "size_wh": [
+        424,
+        240
+      ],
+      "label": "row.observation_images_cam_high"
+    },
+    "observation_images_cam_left_wrist": {
+      "asset_ref": "assets/89e503552a88e38019f680941de9b1813d3eedbf701182508bb1e1d13b4ffd6e.jpg",
+      "sha256": "89e503552a88e38019f680941de9b1813d3eedbf701182508bb1e1d13b4ffd6e",
+      "size_wh": [
+        424,
+        240
+      ],
+      "label": "row.observation_images_cam_left_wrist"
+    },
+    "observation_images_cam_right_wrist": {
+      "asset_ref": "assets/9d73d0772d505caa190d83d9b299ed4f33d3843939ab57b3a5809c66b7deff13.jpg",
+      "sha256": "9d73d0772d505caa190d83d9b299ed4f33d3843939ab57b3a5809c66b7deff13",
+      "size_wh": [
+        424,
+        240
+      ],
+      "label": "row.observation_images_cam_right_wrist"
+    },
+    "observation_state": [
+      0.337212473154068,
+      0.19519858062267303,
+      -0.44496095180511475,
+      0.769240140914917,
+      0.36321914196014404,
+      0.23775602877140045,
+      0.4688427448272705,
+      11.529245376586914,
+      0.33349189162254333,
+      -0.26151609420776367,
+      -0.42492520809173584,
+      0.28801316022872925,
+      0.7811055183410645,
+      0.5189812183380127,
+      0.193858340382576,
+      16.454639434814453
+    ],
+    "action": [
+      11.529245376586914,
+      16.454639434814453
+    ]
+  }
+}

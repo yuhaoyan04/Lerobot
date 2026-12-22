@@ -1,0 +1,39 @@
+{
+  "inspection_schema": "source_format_preview_v1",
+  "source": "nvidia/Nemotron-Post-Training-v3/Nemotron-SFT-Instruction-Following-Chat-v2",
+  "format": "JSONL/Parquet · 后训练/工具/偏好任务（按原字段）",
+  "status": "sampled",
+  "training_export_allowed": false,
+  "source_identity": {
+    "path": "nvidia/Nemotron-Post-Training-v3/Nemotron-SFT-Instruction-Following-Chat-v2/data/reasoning_off.jsonl",
+    "locator": "line=1",
+    "bytes": 5955778329,
+    "mtime_ns": 1775133505662615730
+  },
+  "extraction_error": null,
+  "notes": [],
+  "preview_policy": "One real row/first time step. Long strings, lists and arrays explicitly truncated. Media max six views, binary payloads replaced by content hashes. Not a wm_sample_v1 training conversion.",
+  "media": [],
+  "row_preview": {
+    "messages": [
+      {
+        "role": "system",
+        "content": ""
+      },
+      {
+        "role": "user",
+        "content": "polish the sentences: It is good that if Vivey could bring more synergy between App 1 and App 2 by identifying the common areas in business opportunities, risks and GTM strategies, so that we could leverage more resources to make things to move faster.\nIt is also good that if Vivey could help the team to build up a more diverse bob pipeline that consists of both gaming and non gaming clients who have the most potential to bring more incremental revenue to the team."
+      },
+      {
+        "role": "assistant",
+        "content": "Certainly! Here's a more polished and professional version of your sentences:\n\n---\n\nIt would be valuable if Vivey could foster greater synergy between App 1 and App 2 by identifying common opportunities in business growth, risk mitigation, and go-to-market strategies. This alignment would enable us to leverage shared resources more effectively and accelerate execution.\n\nAdditionally, it would be beneficial if Vivey could help the team build a more diverse business opportunity pipeline—comprising both gaming and non-gaming clients—with a focus on those most likely to drive incremental revenue.\n\n---\n\nLet me know if you'd like a more concise or more formal version!"
+      }
+    ],
+    "uuid": "8ebb5496-930b-4938-8063-23d41e54f735",
+    "license": "ODC-By",
+    "used_in": [
+      "super_v3"
+    ],
+    "reasoning": "off"
+  }
+}

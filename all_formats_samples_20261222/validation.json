@@ -1,0 +1,489 @@
+{
+  "source_roots_checked": 47,
+  "uncovered_roots": [],
+  "inspection_points": 112,
+  "status_counts": {
+    "sampled": 107,
+    "quality_blocked": 1,
+    "empty_directory": 3,
+    "metadata_only": 1
+  },
+  "format_variants": 37,
+  "samples_with_images": 69,
+  "samples_with_unresolved_source_media": 3,
+  "roots": [
+    {
+      "source_root": "lerobot/FineART",
+      "sample_ids": [
+        "fineart"
+      ],
+      "statuses": {
+        "sampled": 1
+      }
+    },
+    {
+      "source_root": "nvidia/Cosmos3-DROID",
+      "sample_ids": [
+        "droid_failure",
+        "droid_success"
+      ],
+      "statuses": {
+        "sampled": 2
+      }
+    },
+    {
+      "source_root": "nvidia/BridgeData2_LeRobot_v3",
+      "sample_ids": [
+        "bridge"
+      ],
+      "statuses": {
+        "sampled": 1
+      }
+    },
+    {
+      "source_root": "tencent/Hy-Embodied-0.5-VLA-Data",
+      "sample_ids": [
+        "hy_lance"
+      ],
+      "statuses": {
+        "sampled": 1
+      }
+    },
+    {
+      "source_root": "SPAR-CPT-RoboDesk",
+      "sample_ids": [
+        "spar_cpt"
+      ],
+      "statuses": {
+        "sampled": 1
+      }
+    },
+    {
+      "source_root": "SPAR-SFT-RoboDesk",
+      "sample_ids": [
+        "spar_sft"
+      ],
+      "statuses": {
+        "sampled": 1
+      }
+    },
+    {
+      "source_root": "SPAR-CoSFT-Sim",
+      "sample_ids": [
+        "cosft_calvin",
+        "cosft_libero",
+        "cosft_robocasa",
+        "cosft_robodojo",
+        "cosft_robotwin2_clean",
+        "cosft_robotwin2_rand"
+      ],
+      "statuses": {
+        "sampled": 6
+      }
+    },
+    {
+      "source_root": "Fast-RUA-SFT-Action",
+      "sample_ids": [
+        "fast_rua"
+      ],
+      "statuses": {
+        "sampled": 1
+      }
+    },
+    {
+      "source_root": "Fast-RUA-SFT-Action-Reasoning",
+      "sample_ids": [
+        "fast_rua_reason"
+      ],
+      "statuses": {
+        "sampled": 1
+      }
+    },
+    {
+      "source_root": "Robot-Use-Agent-SFTData",
+      "sample_ids": [
+        "robot_use"
+      ],
+      "statuses": {
+        "quality_blocked": 1
+      }
+    },
+    {
+      "source_root": "CaPtain-SFT-Data",
+      "sample_ids": [
+        "captain",
+        "captain_broken_refs"
+      ],
+      "statuses": {
+        "sampled": 2
+      }
+    },
+    {
+      "source_root": "Agent-as-Policy/agent-as-policy",
+      "sample_ids": [
+        "agent_policy",
+        "agent_csv"
+      ],
+      "statuses": {
+        "sampled": 2
+      }
+    },
+    {
+      "source_root": "OpenMOSS-Team/robocasa365-lerobot-v3.0",
+      "sample_ids": [
+        "robocasa"
+      ],
+      "statuses": {
+        "sampled": 1
+      }
+    },
+    {
+      "source_root": "world_model/lerobot/metaworld_mt50",
+      "sample_ids": [
+        "metaworld"
+      ],
+      "statuses": {
+        "sampled": 1
+      }
+    },
+    {
+      "source_root": "world_model/libero_no_noops",
+      "sample_ids": [
+        "libero_10",
+        "libero_90",
+        "libero_goal",
+        "libero_object",
+        "libero_spatial"
+      ],
+      "statuses": {
+        "sampled": 5
+      }
+    },
+    {
+      "source_root": "world_model/lance-format",
+      "sample_ids": [
+        "lewm_lance_cube",
+        "lewm_lance_pusht",
+        "lewm_lance_reacher",
+        "lewm_lance_tworoom"
+      ],
+      "statuses": {
+        "sampled": 4
+      }
+    },
+    {
+      "source_root": "world_model/datasets",
+      "sample_ids": [
+        "empty_world_datasets"
+      ],
+      "statuses": {
+        "empty_directory": 1
+      }
+    },
+    {
+      "source_root": "world_model/quentinll",
+      "sample_ids": [
+        "hdf5_pusht",
+        "hdf5_reacher",
+        "hdf5_tworoom",
+        "hdf5_cube"
+      ],
+      "statuses": {
+        "sampled": 4
+      }
+    },
+    {
+      "source_root": "datasets/lewm-pusht",
+      "sample_ids": [
+        "empty_lewm_pusht"
+      ],
+      "statuses": {
+        "empty_directory": 1
+      }
+    },
+    {
+      "source_root": "lewm/datasets",
+      "sample_ids": [
+        "empty_lewm_datasets"
+      ],
+      "statuses": {
+        "empty_directory": 1
+      }
+    },
+    {
+      "source_root": "HoneyDataV2",
+      "sample_ids": [
+        "honey"
+      ],
+      "statuses": {
+        "sampled": 1
+      }
+    },
+    {
+      "source_root": "vqa_benchmarks",
+      "sample_ids": [
+        "vqa_cv_bench",
+        "vqa_erqa",
+        "vqa_mmmu"
+      ],
+      "statuses": {
+        "sampled": 3
+      }
+    },
+    {
+      "source_root": "BAAI/TACO",
+      "sample_ids": [
+        "taco"
+      ],
+      "statuses": {
+        "sampled": 1
+      }
+    },
+    {
+      "source_root": "codeparrot/apps",
+      "sample_ids": [
+        "apps"
+      ],
+      "statuses": {
+        "sampled": 1
+      }
+    },
+    {
+      "source_root": "gsm8k",
+      "sample_ids": [
+        "gsm8k"
+      ],
+      "statuses": {
+        "sampled": 1
+      }
+    },
+    {
+      "source_root": "openai/prm800k-main",
+      "sample_ids": [
+        "prm800k"
+      ],
+      "statuses": {
+        "sampled": 1
+      }
+    },
+    {
+      "source_root": "HuggingFaceH4/MATH-500",
+      "sample_ids": [
+        "math500"
+      ],
+      "statuses": {
+        "sampled": 1
+      }
+    },
+    {
+      "source_root": "livecodebench",
+      "sample_ids": [
+        "livecodebench"
+      ],
+      "statuses": {
+        "sampled": 1
+      }
+    },
+    {
+      "source_root": "image_editing",
+      "sample_ids": [
+        "image_edit_arrow",
+        "image_edit_json"
+      ],
+      "statuses": {
+        "sampled": 2
+      }
+    },
+    {
+      "source_root": "world_model/ContextWorld-action-strength-32k-v1",
+      "sample_ids": [
+        "context_action-strength-32k-v1"
+      ],
+      "statuses": {
+        "sampled": 1
+      }
+    },
+    {
+      "source_root": "world_model/ContextWorld-action-strength-8k-v1",
+      "sample_ids": [
+        "context_action-strength-8k-v1"
+      ],
+      "statuses": {
+        "sampled": 1
+      }
+    },
+    {
+      "source_root": "world_model/ContextWorld-benchmark-v1-hf",
+      "sample_ids": [
+        "context_benchmark-v1-hf"
+      ],
+      "statuses": {
+        "sampled": 1
+      }
+    },
+    {
+      "source_root": "world_model/ContextWorld-contact-friction-32k-v1",
+      "sample_ids": [
+        "context_contact-friction-32k-v1"
+      ],
+      "statuses": {
+        "sampled": 1
+      }
+    },
+    {
+      "source_root": "world_model/ContextWorld-cube-gripper-carry-10k-independent-v2",
+      "sample_ids": [
+        "context_cube-gripper-carry-10k-independent-v2"
+      ],
+      "statuses": {
+        "sampled": 1
+      }
+    },
+    {
+      "source_root": "world_model/ContextWorld-cube-gripper-carry-32k-v1",
+      "sample_ids": [
+        "context_cube-gripper-carry-32k-v1"
+      ],
+      "statuses": {
+        "sampled": 1
+      }
+    },
+    {
+      "source_root": "world_model/ContextWorld-expanded-training-v1-hf",
+      "sample_ids": [
+        "context_expanded-training-v1-hf"
+      ],
+      "statuses": {
+        "sampled": 1
+      }
+    },
+    {
+      "source_root": "world_model/ContextWorld-expanded-training-v1-hf-rc2",
+      "sample_ids": [
+        "context_expanded-training-v1-hf-rc2"
+      ],
+      "statuses": {
+        "sampled": 1
+      }
+    },
+    {
+      "source_root": "world_model/ContextWorld-motion-damping-32k-v1",
+      "sample_ids": [
+        "context_motion-damping-32k-v1"
+      ],
+      "statuses": {
+        "sampled": 1
+      }
+    },
+    {
+      "source_root": "world_model/ContextWorld-portal-exit-32k-coverage-v2",
+      "sample_ids": [
+        "context_portal-exit-32k-coverage-v2"
+      ],
+      "statuses": {
+        "sampled": 1
+      }
+    },
+    {
+      "source_root": "world_model/ContextWorld-portal-exit-32k-v1",
+      "sample_ids": [
+        "context_portal-exit-32k-v1"
+      ],
+      "statuses": {
+        "sampled": 1
+      }
+    },
+    {
+      "source_root": "world_model/ContextWorld-robot-arm-mass-32k-v1",
+      "sample_ids": [
+        "context_robot-arm-mass-32k-v1"
+      ],
+      "statuses": {
+        "sampled": 1
+      }
+    },
+    {
+      "source_root": "world_model/ContextWorld-v1",
+      "sample_ids": [
+        "context_v1"
+      ],
+      "statuses": {
+        "sampled": 1
+      }
+    },
+    {
+      "source_root": "world_model/ContextWorld-v1-full",
+      "sample_ids": [
+        "context_v1-full",
+        "context_npz"
+      ],
+      "statuses": {
+        "sampled": 2
+      }
+    },
+    {
+      "source_root": "world_model/ContextWorld-v3-hf",
+      "sample_ids": [
+        "context_v3-hf"
+      ],
+      "statuses": {
+        "sampled": 1
+      }
+    },
+    {
+      "source_root": "nvidia/AceReason-1.1-SFT",
+      "sample_ids": [
+        "ace_arrow"
+      ],
+      "statuses": {
+        "sampled": 1
+      }
+    },
+    {
+      "source_root": "nvidia/Nemotron-Post-Training-v3",
+      "sample_ids": [
+        "nemotron_3-nano-rl-training-blend",
+        "nemotron_agentic-v1",
+        "nemotron_instruction-following-chat-v1",
+        "nemotron_math-proofs-v1",
+        "nemotron_math-v2",
+        "nemotron_rl-agentic-conversational-tool-use-pivot-v1",
+        "nemotron_rl-agentic-function-calling-pivot-v1",
+        "nemotron_rl-agentic-swe-pivot-v1",
+        "nemotron_rl-identity-following-v1",
+        "nemotron_rl-instruction-following-adversarial-v1",
+        "nemotron_rl-instruction-following-calendar-v2",
+        "nemotron_rl-instruction-following-multiturnchat-v1",
+        "nemotron_rl-reasoninggym-v1",
+        "nemotron_rl-safety-v1",
+        "nemotron_rl-super-training-blends",
+        "nemotron_rlhf-genrm-v1",
+        "nemotron_sft-agentic-v2",
+        "nemotron_sft-competitive-programming-v2",
+        "nemotron_sft-instruction-following-chat-v2",
+        "nemotron_sft-math-v3",
+        "nemotron_sft-multilingual-v1",
+        "nemotron_sft-opencode-v1",
+        "nemotron_sft-swe-v2",
+        "nemotron_sft-safety-v1",
+        "nemotron_swe-v1",
+        "nemotron_science-v1",
+        "nemotron_specializeddomains-finance-v1"
+      ],
+      "statuses": {
+        "sampled": 27
+      }
+    },
+    {
+      "source_root": "nvidia/Nemotron-RL-coding-competitive_coding",
+      "sample_ids": [
+        "coding_parquet"
+      ],
+      "statuses": {
+        "sampled": 1
+      }
+    }
+  ],
+  "not_a_full_row_audit": true,
+  "training_released": 0
+}

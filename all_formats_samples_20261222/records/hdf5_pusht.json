@@ -1,0 +1,79 @@
+{
+  "inspection_schema": "source_format_preview_v1",
+  "source": "world_model/quentinll/pusht",
+  "format": "HDF5 · 连续轨迹数组 + episode offsets + RGB",
+  "status": "sampled",
+  "training_export_allowed": false,
+  "source_identity": {
+    "path": "world_model/quentinll/pusht_expert_train.h5",
+    "locator": "row=0",
+    "bytes": 46300921856,
+    "mtime_ns": 1775542943356880348
+  },
+  "extraction_error": null,
+  "notes": [],
+  "preview_policy": "One real row/first time step. Long strings, lists and arrays explicitly truncated. Media max six views, binary payloads replaced by content hashes. Not a wm_sample_v1 training conversion.",
+  "media": [
+    {
+      "asset_ref": "assets/3d1ac4f36790ba83cf94741820c5ce50e9ede36391ed4be1951eabba5b344cb5.png",
+      "sha256": "3d1ac4f36790ba83cf94741820c5ce50e9ede36391ed4be1951eabba5b344cb5",
+      "size_wh": [
+        224,
+        224
+      ],
+      "label": "row.pixels"
+    }
+  ],
+  "row_preview": {
+    "action": {
+      "shape": [
+        2
+      ],
+      "dtype": "float32",
+      "values": [
+        0.14000000059604645,
+        -0.25
+      ]
+    },
+    "ep_len": 109,
+    "ep_offset": 0,
+    "episode_idx": 0,
+    "pixels": {
+      "asset_ref": "assets/3d1ac4f36790ba83cf94741820c5ce50e9ede36391ed4be1951eabba5b344cb5.png",
+      "sha256": "3d1ac4f36790ba83cf94741820c5ce50e9ede36391ed4be1951eabba5b344cb5",
+      "size_wh": [
+        224,
+        224
+      ],
+      "label": "row.pixels"
+    },
+    "proprio": {
+      "shape": [
+        4
+      ],
+      "dtype": "float32",
+      "values": [
+        423.0,
+        182.0,
+        0.0,
+        0.0
+      ]
+    },
+    "state": {
+      "shape": [
+        7
+      ],
+      "dtype": "float32",
+      "values": [
+        423.0,
+        182.0,
+        192.6706085205078,
+        335.1567687988281,
+        2.947699785232544,
+        0.0,
+        0.0
+      ]
+    },
+    "step_idx": 0
+  }
+}

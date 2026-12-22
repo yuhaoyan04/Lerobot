@@ -1,0 +1,246 @@
+{
+  "inspection_schema": "source_format_preview_v1",
+  "source": "OpenMOSS-Team/robocasa365-lerobot-v3.0",
+  "format": "LeRobot v3 · 仿真机器人轨迹 + MP4",
+  "status": "sampled",
+  "training_export_allowed": false,
+  "source_identity": {
+    "path": "OpenMOSS-Team/robocasa365-lerobot-v3.0/pretrain-atomic/data/chunk-000/file-000.parquet",
+    "locator": "row=min(30, num_rows-1); frame_index=30",
+    "bytes": 39941691,
+    "mtime_ns": 1796091405157912966
+  },
+  "extraction_error": null,
+  "notes": [],
+  "preview_policy": "One real row/first time step. Long strings, lists and arrays explicitly truncated. Media max six views, binary payloads replaced by content hashes. Not a wm_sample_v1 training conversion.",
+  "media": [
+    {
+      "asset_ref": "assets/ce97f9037cbe567b412c8e5beeca836fadaefc699d3e18f6e93865958bf16476.png",
+      "sha256": "ce97f9037cbe567b412c8e5beeca836fadaefc699d3e18f6e93865958bf16476",
+      "size_wh": [
+        256,
+        256
+      ],
+      "label": "observation.images.robot0_eye_in_hand",
+      "video_source": "OpenMOSS-Team/robocasa365-lerobot-v3.0/pretrain-atomic/videos/observation.images.robot0_eye_in_hand/chunk-000/file-000.mp4",
+      "requested_time_s": 1.5,
+      "actual_pts_s": 1.5,
+      "residual_s": 0.0
+    },
+    {
+      "asset_ref": "assets/d7509fffddc8e0920c4d166be0a4b7e30f690a3b54dc44cca8264c4f518814bc.png",
+      "sha256": "d7509fffddc8e0920c4d166be0a4b7e30f690a3b54dc44cca8264c4f518814bc",
+      "size_wh": [
+        256,
+        256
+      ],
+      "label": "observation.images.robot0_agentview_left",
+      "video_source": "OpenMOSS-Team/robocasa365-lerobot-v3.0/pretrain-atomic/videos/observation.images.robot0_agentview_left/chunk-000/file-000.mp4",
+      "requested_time_s": 1.5,
+      "actual_pts_s": 1.5,
+      "residual_s": 0.0
+    },
+    {
+      "asset_ref": "assets/ba5eb670e74767308b7dbd3cf344915a54dac5f058e59f72f3c26900a4eb7f12.png",
+      "sha256": "ba5eb670e74767308b7dbd3cf344915a54dac5f058e59f72f3c26900a4eb7f12",
+      "size_wh": [
+        256,
+        256
+      ],
+      "label": "observation.images.robot0_agentview_right",
+      "video_source": "OpenMOSS-Team/robocasa365-lerobot-v3.0/pretrain-atomic/videos/observation.images.robot0_agentview_right/chunk-000/file-000.mp4",
+      "requested_time_s": 1.5,
+      "actual_pts_s": 1.5,
+      "residual_s": 0.0
+    }
+  ],
+  "row_preview": {
+    "data_row": {
+      "annotation.human.task_description": 0,
+      "annotation.human.task_name": 2,
+      "observation.state": {
+        "source_count": 16,
+        "preview": [
+          0.8227036893265957,
+          -2.4985687107902104,
+          0.7000031776006114,
+          0.0,
+          0.0,
+          -1.0,
+          4.976952368451748e-06,
+          0.1836326551061117,
+          -0.023497262553305198,
+          0.6764717042900108,
+          0.9552481174468994,
+          0.049387574195861816
+        ],
+        "truncated": true
+      },
+      "action": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -1.0,
+        -0.0,
+        -0.021428571428571432,
+        -0.08571428571428573,
+        -0.0,
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "next.reward": 0.0,
+      "next.done": false,
+      "timestamp": 1.5,
+      "frame_index": 30,
+      "episode_index": 0,
+      "index": 30,
+      "task_index": 0
+    },
+    "task_metadata": {
+      "task_index": 0,
+      "task": "Increase the toaster oven temperature."
+    },
+    "fps": 20,
+    "robot_type": "PandaOmron",
+    "features": {
+      "observation.images.robot0_eye_in_hand": {
+        "dtype": "video",
+        "shape": [
+          256,
+          256,
+          3
+        ],
+        "names": [
+          "height",
+          "width",
+          "channel"
+        ],
+        "video_info": {
+          "video.fps": 20.0,
+          "video.codec": "h264",
+          "video.pix_fmt": "yuv420p",
+          "video.is_depth_map": false,
+          "has_audio": false
+        }
+      },
+      "observation.images.robot0_agentview_left": {
+        "dtype": "video",
+        "shape": [
+          256,
+          256,
+          3
+        ],
+        "names": [
+          "height",
+          "width",
+          "channel"
+        ],
+        "video_info": {
+          "video.fps": 20.0,
+          "video.codec": "h264",
+          "video.pix_fmt": "yuv420p",
+          "video.is_depth_map": false,
+          "has_audio": false
+        }
+      },
+      "observation.images.robot0_agentview_right": {
+        "dtype": "video",
+        "shape": [
+          256,
+          256,
+          3
+        ],
+        "names": [
+          "height",
+          "width",
+          "channel"
+        ],
+        "video_info": {
+          "video.fps": 20.0,
+          "video.codec": "h264",
+          "video.pix_fmt": "yuv420p",
+          "video.is_depth_map": false,
+          "has_audio": false
+        }
+      },
+      "annotation.human.task_description": {
+        "dtype": "int64",
+        "shape": [
+          1
+        ],
+        "fps": 20
+      },
+      "annotation.human.task_name": {
+        "dtype": "int64",
+        "shape": [
+          1
+        ],
+        "fps": 20
+      },
+      "observation.state": {
+        "dtype": "float64",
+        "shape": [
+          16
+        ],
+        "fps": 20
+      },
+      "action": {
+        "dtype": "float64",
+        "shape": [
+          12
+        ],
+        "fps": 20
+      },
+      "next.reward": {
+        "dtype": "float32",
+        "shape": [
+          1
+        ],
+        "fps": 20
+      },
+      "next.done": {
+        "dtype": "bool",
+        "shape": [
+          1
+        ],
+        "fps": 20
+      },
+      "timestamp": {
+        "dtype": "float32",
+        "shape": [
+          1
+        ],
+        "fps": 20
+      },
+      "frame_index": {
+        "dtype": "int64",
+        "shape": [
+          1
+        ]
+      },
+      "episode_index": {
+        "dtype": "int64",
+        "shape": [
+          1
+        ],
+        "fps": 20
+      },
+      "index": {
+        "dtype": "int64",
+        "shape": [
+          1
+        ],
+        "fps": 20
+      },
+      "task_index": {
+        "dtype": "int64",
+        "shape": [
+          1
+        ],
+        "fps": 20
+      }
+    }
+  }
+}

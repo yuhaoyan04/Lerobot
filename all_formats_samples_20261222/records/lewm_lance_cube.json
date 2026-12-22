@@ -1,0 +1,69 @@
+{
+  "inspection_schema": "source_format_preview_v1",
+  "source": "world_model/lance-format/LeWorldModel/lewm_cube",
+  "format": "Lance · 单帧 pixels/action/observation",
+  "status": "sampled",
+  "training_export_allowed": false,
+  "source_identity": {
+    "path": "world_model/lance-format/LeWorldModel/data/lewm_cube.lance",
+    "locator": "row=0"
+  },
+  "extraction_error": null,
+  "notes": [],
+  "preview_policy": "One real row/first time step. Long strings, lists and arrays explicitly truncated. Media max six views, binary payloads replaced by content hashes. Not a wm_sample_v1 training conversion.",
+  "media": [
+    {
+      "asset_ref": "assets/f3f98de711a8250622f8057a9e1276d67e125f7d7a379f9c45251026a1911980.jpg",
+      "sha256": "f3f98de711a8250622f8057a9e1276d67e125f7d7a379f9c45251026a1911980",
+      "size_wh": [
+        224,
+        224
+      ],
+      "label": "row.pixels"
+    }
+  ],
+  "row_preview": {
+    "episode_idx": 0,
+    "step_idx": 0,
+    "pixels": {
+      "asset_ref": "assets/f3f98de711a8250622f8057a9e1276d67e125f7d7a379f9c45251026a1911980.jpg",
+      "sha256": "f3f98de711a8250622f8057a9e1276d67e125f7d7a379f9c45251026a1911980",
+      "size_wh": [
+        224,
+        224
+      ],
+      "label": "row.pixels"
+    },
+    "pixels_h": 224,
+    "pixels_w": 224,
+    "action": [
+      0.05934808403253555,
+      -0.061226896941661835,
+      -0.14093516767024994,
+      -0.07329747825860977,
+      -0.01652567647397518
+    ],
+    "observation": {
+      "source_count": 28,
+      "preview": [
+        -1.8915936946868896,
+        -1.7737725973129272,
+        1.897772192955017,
+        -1.6947959661483765,
+        -1.5707963705062866,
+        2.3002054691314697,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -5.730307020712644e-05,
+        -0.00011212011304451153,
+        2.749917507171631,
+        -0.8675259351730347
+      ],
+      "truncated": true
+    }
+  }
+}

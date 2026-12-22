@@ -1,0 +1,66 @@
+{
+  "inspection_schema": "source_format_preview_v1",
+  "source": "processed/llm_wm/fineart_file_groups_7",
+  "format": "JSON/TXT · 数据分组索引（非训练样本）",
+  "status": "metadata_only",
+  "training_export_allowed": false,
+  "source_identity": {
+    "path": "processed/llm_wm/fineart_file_groups_7/groups.json",
+    "locator": "row=0",
+    "bytes": 749,
+    "mtime_ns": 1796802077577085331
+  },
+  "extraction_error": null,
+  "notes": [],
+  "preview_policy": "One real row/first time step. Long strings, lists and arrays explicitly truncated. Media max six views, binary payloads replaced by content hashes. Not a wm_sample_v1 training conversion.",
+  "media": [],
+  "row_preview": {
+    "metadata": {
+      "groups": [
+        {
+          "group": 0,
+          "list": "group-0.txt",
+          "files": 31,
+          "frames": 26951083
+        },
+        {
+          "group": 1,
+          "list": "group-1.txt",
+          "files": 30,
+          "frames": 26455433
+        },
+        {
+          "group": 2,
+          "list": "group-2.txt",
+          "files": 30,
+          "frames": 26420879
+        },
+        {
+          "group": 3,
+          "list": "group-3.txt",
+          "files": 30,
+          "frames": 26397781
+        },
+        {
+          "group": 4,
+          "list": "group-4.txt",
+          "files": 30,
+          "frames": 26401298
+        },
+        {
+          "group": 5,
+          "list": "group-5.txt",
+          "files": 30,
+          "frames": 26454911
+        },
+        {
+          "group": 6,
+          "list": "group-6.txt",
+          "files": 30,
+          "frames": 26453115
+        }
+      ]
+    },
+    "not_a_training_sample": true
+  }
+}

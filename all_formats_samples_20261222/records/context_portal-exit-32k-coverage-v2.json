@@ -1,0 +1,82 @@
+{
+  "inspection_schema": "source_format_preview_v1",
+  "source": "world_model/ContextWorld-portal-exit-32k-coverage-v2",
+  "format": "ContextWorld manifest → Lance · 隐变量/动作块/配对证据",
+  "status": "sampled",
+  "training_export_allowed": false,
+  "source_identity": {
+    "path": "world_model/ContextWorld-portal-exit-32k-coverage-v2/components/tworoom-portal-exit/v1/training/data.lance",
+    "locator": "row=0"
+  },
+  "extraction_error": null,
+  "notes": [],
+  "preview_policy": "One real row/first time step. Long strings, lists and arrays explicitly truncated. Media max six views, binary payloads replaced by content hashes. Not a wm_sample_v1 training conversion.",
+  "media": [
+    {
+      "asset_ref": "assets/930b8329f5b6c3b090b9ea5dd6dbdf4509b34e8d72293efb075ea5d389b6eea3.jpg",
+      "sha256": "930b8329f5b6c3b090b9ea5dd6dbdf4509b34e8d72293efb075ea5d389b6eea3",
+      "size_wh": [
+        224,
+        224
+      ],
+      "label": "row.data_row.pixels"
+    }
+  ],
+  "row_preview": {
+    "manifest_payload": {
+      "bytes": 99104566,
+      "component": "portal_exit",
+      "path": "components/tworoom-portal-exit/v1/training/data.lance/data/1111110101011100111111015262624086a7997b24f85962fd.lance",
+      "role": "dataset_payload",
+      "sha256": "7057ec05a98882069d137b45d46a0c0a3adbd79f5b07851560acb3b021df6bf2",
+      "source_logical_path": "portal_exit_training_expansion_v1/train.lance/data/1111110101011100111111015262624086a7997b24f85962fd.lance",
+      "split": "training"
+    },
+    "data_row": {
+      "episode_idx": 0,
+      "step_idx": 0,
+      "pixels": {
+        "asset_ref": "assets/930b8329f5b6c3b090b9ea5dd6dbdf4509b34e8d72293efb075ea5d389b6eea3.jpg",
+        "sha256": "930b8329f5b6c3b090b9ea5dd6dbdf4509b34e8d72293efb075ea5d389b6eea3",
+        "size_wh": [
+          224,
+          224
+        ],
+        "label": "row.data_row.pixels"
+      },
+      "action": [
+        1.0,
+        0.0
+      ],
+      "proprio": [
+        95.0,
+        21.0
+      ],
+      "state": [
+        95.0,
+        21.0,
+        190.0,
+        112.0,
+        112.0,
+        26.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        190.0,
+        112.0
+      ],
+      "hidden_portal_exit": [
+        0.0
+      ],
+      "pair_id": "portal-train-00000",
+      "hidden_mode": "near_border",
+      "split": "train",
+      "catalog_index": [
+        0.0
+      ]
+    }
+  }
+}

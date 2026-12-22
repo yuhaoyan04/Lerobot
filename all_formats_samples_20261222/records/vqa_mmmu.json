@@ -1,0 +1,56 @@
+{
+  "inspection_schema": "source_format_preview_v1",
+  "source": "vqa_benchmarks/mmmu",
+  "format": "Parquet · 视觉选择题 + 内嵌图像",
+  "status": "sampled",
+  "training_export_allowed": false,
+  "source_identity": {
+    "path": "vqa_benchmarks/mmmu/validation.parquet",
+    "locator": "row=0",
+    "bytes": 340853195,
+    "mtime_ns": 1796894426022478020
+  },
+  "extraction_error": null,
+  "notes": [],
+  "preview_policy": "One real row/first time step. Long strings, lists and arrays explicitly truncated. Media max six views, binary payloads replaced by content hashes. Not a wm_sample_v1 training conversion.",
+  "media": [
+    {
+      "asset_ref": "assets/ed5d4d1416700c55309d59fa3a0de04a858ebfd636a40f9d0e342acf034c574e.png",
+      "sha256": "ed5d4d1416700c55309d59fa3a0de04a858ebfd636a40f9d0e342acf034c574e",
+      "size_wh": [
+        733,
+        237
+      ],
+      "label": "row.image_1.bytes"
+    }
+  ],
+  "row_preview": {
+    "id": "validation_Accounting_1",
+    "question": "<image 1> Baxter Company has a relevant range of production between 15,000 and 30,000 units. The following cost data represents average variable costs per unit for 25,000 units of production. If 30,000 units are produced, what are the per unit manufacturing overhead costs incurred?",
+    "options": "['$6', '$7', '$8', '$9']",
+    "explanation": "",
+    "image_1": {
+      "bytes": {
+        "asset_ref": "assets/ed5d4d1416700c55309d59fa3a0de04a858ebfd636a40f9d0e342acf034c574e.png",
+        "sha256": "ed5d4d1416700c55309d59fa3a0de04a858ebfd636a40f9d0e342acf034c574e",
+        "size_wh": [
+          733,
+          237
+        ],
+        "label": "row.image_1.bytes"
+      },
+      "path": "validation_Accounting_1_1.png"
+    },
+    "image_2": null,
+    "image_3": null,
+    "image_4": null,
+    "image_5": null,
+    "image_6": null,
+    "image_7": null,
+    "img_type": "['Tables']",
+    "answer": "B",
+    "topic_difficulty": "Medium",
+    "question_type": "multiple-choice",
+    "subfield": "Managerial Accounting"
+  }
+}

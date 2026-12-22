@@ -1,0 +1,50 @@
+{
+  "inspection_schema": "source_format_preview_v1",
+  "source": "vqa_benchmarks/erqa",
+  "format": "Parquet · 视觉选择题 + 内嵌图像",
+  "status": "sampled",
+  "training_export_allowed": false,
+  "source_identity": {
+    "path": "vqa_benchmarks/erqa/test.parquet",
+    "locator": "row=0",
+    "bytes": 77790243,
+    "mtime_ns": 1796894380039998652
+  },
+  "extraction_error": null,
+  "notes": [],
+  "preview_policy": "One real row/first time step. Long strings, lists and arrays explicitly truncated. Media max six views, binary payloads replaced by content hashes. Not a wm_sample_v1 training conversion.",
+  "media": [
+    {
+      "asset_ref": "assets/12a971e9ea7745f953bac54e7ac0f84e08b59c69f23e28d44b378f2a376767f5.jpg",
+      "sha256": "12a971e9ea7745f953bac54e7ac0f84e08b59c69f23e28d44b378f2a376767f5",
+      "size_wh": [
+        320,
+        256
+      ],
+      "label": "row.images[0].bytes"
+    }
+  ],
+  "row_preview": {
+    "question_id": "ERQA_1",
+    "question": "If the yellow robot gripper follows the yellow trajectory, what will happen? Choices: A. Robot puts the soda on the wooden steps. B. Robot moves the soda in front of the wooden steps. C. Robot moves the soda to the very top of the wooden steps. D. Robot picks up the soda can and moves it up. Please answer directly with only the letter of the correct option and nothing else.",
+    "question_type": "Trajectory Reasoning",
+    "answer": "A",
+    "visual_indices": [
+      0
+    ],
+    "images": [
+      {
+        "bytes": {
+          "asset_ref": "assets/12a971e9ea7745f953bac54e7ac0f84e08b59c69f23e28d44b378f2a376767f5.jpg",
+          "sha256": "12a971e9ea7745f953bac54e7ac0f84e08b59c69f23e28d44b378f2a376767f5",
+          "size_wh": [
+            320,
+            256
+          ],
+          "label": "row.images[0].bytes"
+        },
+        "path": null
+      }
+    ]
+  }
+}
