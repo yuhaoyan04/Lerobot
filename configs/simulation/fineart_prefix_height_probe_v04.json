@@ -1,0 +1,185 @@
+{
+  "status": "diagnostic_only_height_hypotheses_require_collision_and_visual_rejection_checks",
+  "profiles": [
+    {
+      "id": "probe_z40_shift0_mass5",
+      "controller": "prescribed",
+      "mass_kg": 0.005,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0,
+      "table_offset_m": 0.04
+    },
+    {
+      "id": "probe_z40_shift0_mass20",
+      "controller": "prescribed",
+      "mass_kg": 0.02,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0,
+      "table_offset_m": 0.04
+    },
+    {
+      "id": "probe_z40_shift5_mass5",
+      "controller": "prescribed",
+      "mass_kg": 0.005,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.005,
+      "table_offset_m": 0.04
+    },
+    {
+      "id": "probe_z40_shift5_mass20",
+      "controller": "prescribed",
+      "mass_kg": 0.02,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.005,
+      "table_offset_m": 0.04
+    },
+    {
+      "id": "probe_z40_shift10_mass5",
+      "controller": "prescribed",
+      "mass_kg": 0.005,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.01,
+      "table_offset_m": 0.04
+    },
+    {
+      "id": "probe_z40_shift10_mass20",
+      "controller": "prescribed",
+      "mass_kg": 0.02,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.01,
+      "table_offset_m": 0.04
+    },
+    {
+      "id": "probe_z50_shift0_mass5",
+      "controller": "prescribed",
+      "mass_kg": 0.005,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0,
+      "table_offset_m": 0.05
+    },
+    {
+      "id": "probe_z50_shift0_mass20",
+      "controller": "prescribed",
+      "mass_kg": 0.02,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0,
+      "table_offset_m": 0.05
+    },
+    {
+      "id": "probe_z50_shift5_mass5",
+      "controller": "prescribed",
+      "mass_kg": 0.005,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.005,
+      "table_offset_m": 0.05
+    },
+    {
+      "id": "probe_z50_shift5_mass20",
+      "controller": "prescribed",
+      "mass_kg": 0.02,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.005,
+      "table_offset_m": 0.05
+    },
+    {
+      "id": "probe_z50_shift10_mass5",
+      "controller": "prescribed",
+      "mass_kg": 0.005,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.01,
+      "table_offset_m": 0.05
+    },
+    {
+      "id": "probe_z50_shift10_mass20",
+      "controller": "prescribed",
+      "mass_kg": 0.02,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.01,
+      "table_offset_m": 0.05
+    },
+    {
+      "id": "probe_z60_shift0_mass5",
+      "controller": "prescribed",
+      "mass_kg": 0.005,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0,
+      "table_offset_m": 0.06
+    },
+    {
+      "id": "probe_z60_shift0_mass20",
+      "controller": "prescribed",
+      "mass_kg": 0.02,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0,
+      "table_offset_m": 0.06
+    },
+    {
+      "id": "probe_z60_shift5_mass5",
+      "controller": "prescribed",
+      "mass_kg": 0.005,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.005,
+      "table_offset_m": 0.06
+    },
+    {
+      "id": "probe_z60_shift5_mass20",
+      "controller": "prescribed",
+      "mass_kg": 0.02,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.005,
+      "table_offset_m": 0.06
+    },
+    {
+      "id": "probe_z60_shift10_mass5",
+      "controller": "prescribed",
+      "mass_kg": 0.005,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.01,
+      "table_offset_m": 0.06
+    },
+    {
+      "id": "probe_z60_shift10_mass20",
+      "controller": "prescribed",
+      "mass_kg": 0.02,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.01,
+      "table_offset_m": 0.06
+    }
+  ]
+}

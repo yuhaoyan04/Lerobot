@@ -1,0 +1,96 @@
+{
+  "status": "estimated_visible_static_object_correspondences_not_ground_truth",
+  "episode": 36743,
+  "observations": [
+    {
+      "object": "cube",
+      "camera": "cam_high",
+      "frame": 200,
+      "seed": [
+        345,
+        269
+      ]
+    },
+    {
+      "object": "violet_upper",
+      "camera": "cam_high",
+      "frame": 200,
+      "seed": [
+        296,
+        221
+      ]
+    },
+    {
+      "object": "orange",
+      "camera": "cam_high",
+      "frame": 200,
+      "seed": [
+        328,
+        236
+      ]
+    },
+    {
+      "object": "red",
+      "camera": "cam_high",
+      "frame": 200,
+      "seed": [
+        297,
+        267
+      ]
+    },
+    {
+      "object": "cube",
+      "camera": "cam_right_wrist",
+      "frame": 300,
+      "seed": [
+        350,
+        250
+      ]
+    },
+    {
+      "object": "cube",
+      "camera": "cam_right_wrist",
+      "frame": 400,
+      "seed": [
+        350,
+        240
+      ]
+    },
+    {
+      "object": "violet_upper",
+      "camera": "cam_left_wrist",
+      "frame": 830,
+      "seed": [
+        350,
+        240
+      ]
+    },
+    {
+      "object": "orange",
+      "camera": "cam_right_wrist",
+      "frame": 1200,
+      "seed": [
+        215,
+        245
+      ]
+    },
+    {
+      "object": "red",
+      "camera": "cam_right_wrist",
+      "frame": 1740,
+      "seed": [
+        205,
+        235
+      ]
+    }
+  ],
+  "limitations": "Reject clipped/occluded silhouettes. Contact-free static-object assumption requires review. Rounded silhouette is only a geometric hypothesis. No new source data downloaded.",
+  "excluded_constraints": [
+    {
+      "object": "orange",
+      "camera": "cam_right_wrist",
+      "frame": 1320,
+      "reason": "instance mask reaches bottom image boundary; not a full silhouette"
+    }
+  ]
+}

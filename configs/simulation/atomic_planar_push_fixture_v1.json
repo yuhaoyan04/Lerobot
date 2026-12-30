@@ -1,0 +1,22 @@
+{
+  "schema_version": "fineart_atomic_recipe_v1",
+  "task_family": "planar_push_to_target",
+  "minimum_controls": 9,
+  "stages": [
+    {
+      "id": "establish_contact", "label": "Approach and establish push contact",
+      "anchor": "contact_window", "selection": "first", "consecutive": 3,
+      "checks": {"pusher_contact": {"min": 1}, "table_contact": {"min": 1}, "target_error_m": {"min": 0.05}}
+    },
+    {
+      "id": "slide", "label": "Slide to the planar target",
+      "anchor": "before_retreat", "selection": "at", "consecutive": 5,
+      "checks": {"planar_displacement_m": {"min": 0.065}, "target_error_m": {"max": 0.012}, "table_contact": {"min": 1}}
+    },
+    {
+      "id": "retreat", "label": "Withdraw while retaining target placement",
+      "anchor": "operation_end", "selection": "at", "consecutive": 5,
+      "checks": {"pusher_contact": {"max": 0}, "pusher_clearance_m": {"min": 0.03}, "table_contact": {"min": 1}, "target_error_m": {"max": 0.012}, "planar_speed_m_s": {"max": 0.02}}
+    }
+  ]
+}

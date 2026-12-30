@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FineART atomic slow paired views v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "task", "fork_group_id", "split_group", "split_status", "input", "target"],
+  "properties": {
+    "schema_version": {"const": "fineart_slow_group_views_v1"},
+    "task": {"enum": ["PREDICT", "COMPARE"]},
+    "fork_group_id": {"type": "string", "pattern": "^[0-9a-f]{24}$"},
+    "split_group": {"type": "string", "minLength": 1},
+    "split_status": {"const": "pilot_unassigned"},
+    "input": {"$ref": "#/$defs/input"},
+    "target": {"$ref": "#/$defs/pair"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"task": {"const": "PREDICT"}}},
+      "then": {
+        "properties": {
+          "input": {"properties": {"candidates": {"additionalProperties": {"$ref": "#/$defs/predict_action"}}}},
+          "target": {"additionalProperties": {"$ref": "#/$defs/predict_target"}}
+        }
+      },
+      "else": {
+        "properties": {
+          "input": {"properties": {"candidates": {"additionalProperties": {"$ref": "#/$defs/compare_action"}}}},
+          "target": {"additionalProperties": {"$ref": "#/$defs/transition"}}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "pair": {
+      "type": "object",
+      "required": ["c0", "c1"],
+      "propertyNames": {"enum": ["c0", "c1"]}
+    },
+    "input": {
+      "type": "object", "additionalProperties": false,
+      "required": ["stage", "goal", "target_object", "arm", "before", "action_protocol", "horizon_controls", "candidates"],
+      "properties": {
+        "stage": {"enum": ["approach", "grasp", "insert", "release", "return"]},
+        "goal": {"type": "string"}, "target_object": {"type": "string"},
+        "arm": {"enum": ["left", "right"]},
+        "before": {"$ref": "#/$defs/observation"},
+        "action_protocol": {"const": "fineart_sim_joint_position_targets_14d_30hz_v1"},
+        "horizon_controls": {"type": "integer", "minimum": 1},
+        "candidates": {"$ref": "#/$defs/pair"}
+      }
+    },
+    "observation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["rgb", "proprio", "proprio_velocity", "simulation_time_s"],
+      "properties": {
+        "rgb": {
+          "type": "object", "minProperties": 2, "maxProperties": 2, "required": ["cam_high"],
+          "propertyNames": {"enum": ["cam_high", "cam_left_wrist", "cam_right_wrist"]},
+          "additionalProperties": {"type": "string", "minLength": 1}
+        },
+        "proprio": {"$ref": "#/$defs/robot"}, "proprio_velocity": {"$ref": "#/$defs/robot"},
+        "simulation_time_s": {"type": "number", "minimum": 0}
+      }
+    },
+    "robot": {"type": "array", "items": {"type": "number"}, "minItems": 14, "maxItems": 14},
+    "predict_action": {
+      "type": "object", "additionalProperties": false, "required": ["controls_ref"],
+      "properties": {"controls_ref": {"type": "string", "minLength": 1}}
+    },
+    "compare_action": {
+      "type": "object", "additionalProperties": false, "required": ["controls_ref", "after"],
+      "properties": {"controls_ref": {"type": "string", "minLength": 1}, "after": {"$ref": "#/$defs/observation"}}
+    },
+    "predict_target": {
+      "type": "object", "additionalProperties": false, "required": ["after_state", "transition"],
+      "properties": {"after_state": {"$ref": "#/$defs/state"}, "transition": {"$ref": "#/$defs/transition"}}
+    },
+    "state": {
+      "type": "object", "additionalProperties": false,
+      "required": ["target_object", "active_arm", "relations", "held_by", "active_jaw_half_opening_m",
+        "object_xy_footprint_inside_bin", "object_bottom_gap_from_bin_floor_m", "grasp_point_distance_m",
+        "home_joint_max_error_rad", "object_below_settling_speed_limits", "epistemic_status"],
+      "properties": {
+        "target_object": {"type": "string"}, "active_arm": {"enum": ["left", "right"]},
+        "relations": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["subject", "predicate", "object"],
+          "properties": {"subject": {"type": "string"}, "predicate": {"$ref": "#/$defs/predicate"}, "object": {"type": "string"}}
+        }},
+        "held_by": {"enum": [null, "none"]},
+        "active_jaw_half_opening_m": {"type": "number"},
+        "object_xy_footprint_inside_bin": {"type": "boolean"},
+        "object_bottom_gap_from_bin_floor_m": {"type": "number"},
+        "grasp_point_distance_m": {"type": "number", "minimum": 0},
+        "home_joint_max_error_rad": {"type": "number", "minimum": 0},
+        "object_below_settling_speed_limits": {"type": "boolean"},
+        "epistemic_status": {"const": "derived_from_executed_simulation"}
+      }
+    },
+    "predicate": {"enum": ["bilateral_contact_with", "touching", "xy_footprint_inside", "above", "aligned_at_grasp_pose", "at_home"]},
+    "xyz": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+    "transition": {
+      "type": "object", "additionalProperties": false,
+      "required": ["intent_achieved", "outcome_category", "failure_detail", "failed_checks",
+        "relation_changes", "object_changes", "check_next", "epistemic_status"],
+      "properties": {
+        "intent_achieved": {"type": "boolean"},
+        "outcome_category": {"enum": ["progressed", "local_goal_unmet"]},
+        "failure_detail": {"type": ["string", "null"]},
+        "failed_checks": {"type": "array", "items": {"type": "string"}},
+        "relation_changes": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["subject", "predicate", "object", "change"],
+          "properties": {"subject": {"type": "string"}, "predicate": {"$ref": "#/$defs/predicate"},
+            "object": {"type": "string"}, "change": {"enum": ["added", "removed"]}}
+        }},
+        "object_changes": {
+          "type": "object", "additionalProperties": false,
+          "required": ["object_delta_xyz_m", "end_effector_delta_xyz_m", "object_xy_within_bin_at_end",
+            "object_bottom_gap_from_bin_floor_m", "object_supported_by_bin_floor_at_end", "robot_touching_object_at_end"],
+          "properties": {
+            "object_delta_xyz_m": {"$ref": "#/$defs/xyz"},
+            "end_effector_delta_xyz_m": {"$ref": "#/$defs/xyz"},
+            "object_xy_within_bin_at_end": {"type": "boolean"},
+            "object_bottom_gap_from_bin_floor_m": {"type": "number"},
+            "object_supported_by_bin_floor_at_end": {"type": "boolean", "description": "Inherited atomic oracle flag for bin floor contact."},
+            "robot_touching_object_at_end": {"type": "boolean"}
+          }
+        },
+        "check_next": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "epistemic_status": {"const": "derived_from_executed_simulation"}
+      }
+    }
+  }
+}

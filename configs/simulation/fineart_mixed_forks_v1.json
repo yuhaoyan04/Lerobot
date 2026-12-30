@@ -1,0 +1,11 @@
+{
+  "schema_version": "fineart_mixed_fork_recipe_v1",
+  "branches_per_group": 2,
+  "weights": {
+    "approach": {"wrong_direction": 3, "overshoot": 3, "rollback": 2, "undershoot": 2},
+    "grasp": {"late_close": 2, "off_target_close": 1, "no_close": 1},
+    "insert": {"wrong_destination": 1, "insufficient_descent": 1},
+    "release": {"lift_before_release": 1, "no_release": 1},
+    "return": {"reverse_after_withdrawal": 1, "incomplete_return": 1}
+  }
+}

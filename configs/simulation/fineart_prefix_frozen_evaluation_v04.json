@@ -1,0 +1,25 @@
+{
+  "status": "fixed_diagnostic_pair_not_selected_by_object_success",
+  "profiles": [
+    {
+      "id": "dynamic_fitted",
+      "controller": "hold",
+      "mass_kg": 0.005,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0,
+      "table_offset_m": 0
+    },
+    {
+      "id": "prescribed_fitted",
+      "controller": "prescribed",
+      "mass_kg": 0.005,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0,
+      "table_offset_m": 0
+    }
+  ]
+}

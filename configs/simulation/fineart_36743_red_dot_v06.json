@@ -1,0 +1,56 @@
+{
+  "episode": 36743,
+  "camera": "cam_right_wrist",
+  "feature": "same black dot on top face of red large die; estimated image correspondence",
+  "annotations": [
+    {
+      "frame": 1700,
+      "seed": [
+        194,
+        266
+      ],
+      "max_channel_threshold": 150
+    },
+    {
+      "frame": 1720,
+      "seed": [
+        192,
+        238
+      ],
+      "max_channel_threshold": 150
+    },
+    {
+      "frame": 1740,
+      "seed": [
+        198,
+        206
+      ],
+      "max_channel_threshold": 150
+    },
+    {
+      "frame": 1760,
+      "seed": [
+        337,
+        270
+      ],
+      "max_channel_threshold": 100
+    },
+    {
+      "frame": 1780,
+      "seed": [
+        405,
+        304
+      ],
+      "max_channel_threshold": 100
+    },
+    {
+      "frame": 1800,
+      "seed": [
+        372,
+        256
+      ],
+      "max_channel_threshold": 100
+    }
+  ],
+  "status": "proposed_correspondences; not measured object state"
+}

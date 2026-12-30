@@ -1,0 +1,68 @@
+{
+  "schema_version": "lerobot_handoff_v1",
+  "verified_utc": "2026-12-30",
+  "repository": "yuhaoyan04/Lerobot",
+  "base_commit": "700190076647497d6f1b7edf2fed5d601425b9d7",
+  "wmllm_trajectory_commit": "a30cf5122fd3d74c3a0aaab2bbed903caee740bc",
+  "read_first": ["docs/HANDOFF.md", "docs/FORMATS.md", "docs/SAMPLES.md"],
+  "reproduction": "docs/REPRODUCE.md",
+  "verification_command": "python tools/verify_handoff.py",
+  "approved_training_rows": 0,
+  "raw_real_replay_passed": false,
+  "collections": [
+    {
+      "id": "source_format_preview_v1",
+      "index": "all_formats_samples_20261222/validation.json",
+      "unit": "inspection",
+      "count": 112,
+      "source_roots": 47,
+      "use": "inspection_only"
+    },
+    {
+      "id": "hierarchical_episodes",
+      "index": "docs/LEGACY_INDEX.md",
+      "unit": "episode",
+      "count": 3,
+      "ids": [36743, 36746, 36747],
+      "use": "review_only"
+    },
+    {
+      "id": "review_batch_v1",
+      "index": "review_batch_v1/validation.json",
+      "unit": "canonical_conversation",
+      "count": 124,
+      "join": "sample_id",
+      "evidence": "review_batch_v1/world_state_records.jsonl",
+      "groups": "review_batch_v1/fork_groups.jsonl",
+      "use": "review_only"
+    },
+    {
+      "id": "wm_sample_v1",
+      "index": "production_batch_20261222/release/records.jsonl",
+      "unit": "review_record",
+      "count": 147,
+      "schema": "production_batch_20261222/schema/wm_sample_v1.schema.json",
+      "join": "record_id",
+      "compare_visibility": "before_and_after",
+      "use": "pending"
+    },
+    {
+      "id": "slow_sft_v0.6",
+      "index": "data/derived/FineART/slow-sft-v0.6/review/manifest.json",
+      "unit": "conversation",
+      "count": 440,
+      "schema": "schemas/slow/v0.6/README.md",
+      "rows": "data/derived/FineART/slow-sft-v0.6/review/sft.jsonl",
+      "lineage": "data/derived/FineART/slow-sft-v0.6/review/lineage.jsonl",
+      "evidence": "data/derived/FineART/slow-sft-v0.6/review/trajectory.jsonl",
+      "join": "lineage.line (1-based) -> rows; lineage.evidence[] -> trajectory.window_id",
+      "images_relative_to": "rows_parent_directory",
+      "source_episode": 36743,
+      "split_group": "FineART-episode-36743",
+      "compare_visibility": "before_only",
+      "use": "review_only",
+      "example_lines": {"ACT": [6], "ROLLOUT2": [7], "PREDICT": [402], "RECOVER": [404], "COMPARE": [437, 440]},
+      "lengths": {"processor": "Qwen3.5-9B", "unit": "whole_chat_with_images", "p50": 1305, "p95": 1449, "max": 1573}
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "schema_version": "fineart_atomic_recipe_v1",
+  "task_family": "pick_place_in_bin",
+  "minimum_controls": 9,
+  "stages": [
+    {
+      "id": "approach",
+      "label": "Approach and align",
+      "anchor": "before_close",
+      "selection": "at",
+      "consecutive": 3,
+      "checks": {
+        "grasp_distance_m": {
+          "max": 0.018
+        },
+        "jaw_alignment_cos": {
+          "min": 0.97
+        },
+        "jaw_half_opening_m": {
+          "min": 0.039
+        }
+      },
+      "interventions": [
+        "stop_short",
+        "lateral_grasp_offset",
+        "hold_arm"
+      ]
+    },
+    {
+      "id": "grasp",
+      "label": "Grasp and lift",
+      "anchor": "lift_window",
+      "selection": "first",
+      "consecutive": 3,
+      "checks": {
+        "bilateral_contact": {
+          "min": 1
+        },
+        "rise_m": {
+          "min": 0.03
+        }
+      },
+      "interventions": [
+        "keep_jaw_open"
+      ]
+    },
+    {
+      "id": "insert",
+      "label": "Carry into bin",
+      "anchor": "before_open",
+      "selection": "at",
+      "consecutive": 3,
+      "checks": {
+        "inside_bin": {
+          "min": 1
+        },
+        "floor_gap_m": {
+          "min": -0.003,
+          "max": 0.008
+        },
+        "target_xy_error_m": {
+          "max": 0.01
+        },
+        "bilateral_contact": {
+          "min": 1
+        }
+      },
+      "interventions": [
+        "stop_above_bin",
+        "hold_arm"
+      ]
+    },
+    {
+      "id": "release",
+      "label": "Set down and release",
+      "anchor": "before_withdraw",
+      "selection": "at",
+      "consecutive": 5,
+      "checks": {
+        "inside_bin": {
+          "min": 1
+        },
+        "floor_contact": {
+          "min": 1
+        },
+        "robot_object_contact": {
+          "max": 0
+        },
+        "linear_speed_m_s": {
+          "max": 0.03
+        },
+        "angular_speed_rad_s": {
+          "max": 0.15
+        }
+      },
+      "interventions": [
+        "keep_jaw_setpoint"
+      ]
+    },
+    {
+      "id": "return",
+      "label": "Withdraw and return home",
+      "anchor": "operation_end",
+      "selection": "at",
+      "consecutive": 5,
+      "checks": {
+        "home_error_rad": {
+          "max": 0.025
+        },
+        "inside_bin": {
+          "min": 1
+        },
+        "floor_contact": {
+          "min": 1
+        },
+        "robot_object_contact": {
+          "max": 0
+        },
+        "linear_speed_m_s": {
+          "max": 0.03
+        },
+        "angular_speed_rad_s": {
+          "max": 0.15
+        }
+      },
+      "interventions": [
+        "withdraw_without_homing",
+        "hold_arm"
+      ]
+    }
+  ]
+}

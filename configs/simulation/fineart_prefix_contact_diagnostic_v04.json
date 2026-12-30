@@ -1,0 +1,122 @@
+{
+  "status": "unmeasured_shared_hypotheses_not_physical_truth",
+  "profiles": [
+    {
+      "id": "hold_soft0_shift00",
+      "controller": "hold",
+      "mass_kg": 0.02,
+      "table_friction": 0.4,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0
+    },
+    {
+      "id": "hold_soft1_shift00",
+      "controller": "hold",
+      "mass_kg": 0.02,
+      "table_friction": 0.4,
+      "finger_friction": 3.0,
+      "soft_contact": true,
+      "inward_pad_shift_m": 0
+    },
+    {
+      "id": "hold_soft1_shift05",
+      "controller": "hold",
+      "mass_kg": 0.02,
+      "table_friction": 0.4,
+      "finger_friction": 3.0,
+      "soft_contact": true,
+      "inward_pad_shift_m": 0.005
+    },
+    {
+      "id": "hold_soft1_shift10",
+      "controller": "hold",
+      "mass_kg": 0.02,
+      "table_friction": 0.4,
+      "finger_friction": 3.0,
+      "soft_contact": true,
+      "inward_pad_shift_m": 0.01
+    },
+    {
+      "id": "feedforward_fast_soft0_shift00",
+      "controller": "feedforward_fast",
+      "mass_kg": 0.02,
+      "table_friction": 0.4,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0
+    },
+    {
+      "id": "feedforward_fast_soft1_shift00",
+      "controller": "feedforward_fast",
+      "mass_kg": 0.02,
+      "table_friction": 0.4,
+      "finger_friction": 3.0,
+      "soft_contact": true,
+      "inward_pad_shift_m": 0
+    },
+    {
+      "id": "feedforward_fast_soft1_shift05",
+      "controller": "feedforward_fast",
+      "mass_kg": 0.02,
+      "table_friction": 0.4,
+      "finger_friction": 3.0,
+      "soft_contact": true,
+      "inward_pad_shift_m": 0.005
+    },
+    {
+      "id": "feedforward_fast_soft1_shift10",
+      "controller": "feedforward_fast",
+      "mass_kg": 0.02,
+      "table_friction": 0.4,
+      "finger_friction": 3.0,
+      "soft_contact": true,
+      "inward_pad_shift_m": 0.01
+    },
+    {
+      "id": "prescribed_soft0_shift00",
+      "controller": "prescribed",
+      "mass_kg": 0.02,
+      "table_friction": 0.4,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0
+    },
+    {
+      "id": "prescribed_soft1_shift00",
+      "controller": "prescribed",
+      "mass_kg": 0.02,
+      "table_friction": 0.4,
+      "finger_friction": 3.0,
+      "soft_contact": true,
+      "inward_pad_shift_m": 0
+    },
+    {
+      "id": "prescribed_soft1_shift05",
+      "controller": "prescribed",
+      "mass_kg": 0.02,
+      "table_friction": 0.4,
+      "finger_friction": 3.0,
+      "soft_contact": true,
+      "inward_pad_shift_m": 0.005
+    },
+    {
+      "id": "prescribed_soft1_shift10",
+      "controller": "prescribed",
+      "mass_kg": 0.02,
+      "table_friction": 0.4,
+      "finger_friction": 3.0,
+      "soft_contact": true,
+      "inward_pad_shift_m": 0.01
+    },
+    {
+      "id": "legacy_hold",
+      "controller": "hold",
+      "mass_kg": 0.005,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0
+    }
+  ]
+}

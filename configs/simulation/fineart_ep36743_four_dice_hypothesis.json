@@ -1,0 +1,16 @@
+{
+  "schema_version":"fineart_four_dice_scene_hypothesis_v1",
+  "source_episode":36743,
+  "initialization_evidence_frame":159,
+  "epistemic_status":"assistant_visual_estimate_not_calibrated",
+  "object_half_size_m":0.04,
+  "bin_pixel":[330,153],
+  "bin_half_size_m":0.09,
+  "objects":[
+    {"name":"cube","pixel":[345,269],"rgba":[0.55,0.25,0.75,1.0],"yaw_rad":0.0},
+    {"name":"violet_upper","pixel":[296,221],"rgba":[0.50,0.35,0.85,1.0],"yaw_rad":0.15},
+    {"name":"orange","pixel":[328,236],"rgba":[1.0,0.40,0.05,1.0],"yaw_rad":0.1},
+    {"name":"red","pixel":[297,267],"rgba":[0.85,0.08,0.12,1.0],"yaw_rad":0.7853981634}
+  ],
+  "limitation":"Four visible starting objects estimated from RGB. Equal size and material, planar surface and stationary props are hypotheses; lamp, operator, clutter, exact geometry, camera calibration and object identities across annotations are not reconstructed."
+}

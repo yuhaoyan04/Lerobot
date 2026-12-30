@@ -1,0 +1,22 @@
+{
+  "schema_version": "fineart_proprio_semantic_phase_rules_v03",
+  "status": "proposed_motion_intent_not_object_success_oracle",
+  "smoothing_s": 0.06,
+  "minimum_closure_m": 0.0015,
+  "closing_velocity_m_s": 0.003,
+  "closure_lookahead_s": 0.8,
+  "release_recovery_fraction": 0.85,
+  "release_hold_s": 0.12,
+  "minimum_lift_m": 0.04,
+  "minimum_transport_xy_m": 0.04,
+  "lift_start_gain_m": 0.008,
+  "lift_velocity_m_s": 0.02,
+  "place_radius_xy_m": 0.045,
+  "descending_velocity_m_s": 0.015,
+  "withdrawal_velocity_m_s": 0.02,
+  "withdrawal_start_distance_m": 0.020,
+  "withdrawal_end_distance_m": 0.045,
+  "minimum_phase_s": 0.20,
+  "context_extension_s": 2.0,
+  "notes": "One shared configuration; no expected phase count, equal-time cuts or episode-specific boundary overrides. Motion intent only. Replay outcomes and object success kept separate."
+}

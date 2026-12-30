@@ -1,0 +1,127 @@
+[
+  {
+    "sample": "01_real_violet",
+    "phase_display_duration_ms": {
+      "1": 12630,
+      "2": 240,
+      "3": 1300,
+      "4": 1030,
+      "5": 300
+    },
+    "nonadjacent_label_jumps": [],
+    "boundaries_contiguous": true,
+    "phase_intervals": [
+      {
+        "n": 1,
+        "start": 159,
+        "end": 538,
+        "seconds": 12.633332252502441
+      },
+      {
+        "n": 2,
+        "start": 538,
+        "end": 545,
+        "seconds": 0.23333358764648438
+      },
+      {
+        "n": 3,
+        "start": 545,
+        "end": 584,
+        "seconds": 1.3000011444091797
+      },
+      {
+        "n": 4,
+        "start": 584,
+        "end": 615,
+        "seconds": 1.0333328247070312
+      },
+      {
+        "n": 5,
+        "start": 615,
+        "end": 623,
+        "seconds": 0.2666664123535156
+      }
+    ]
+  },
+  {
+    "sample": "02_real_orange",
+    "phase_display_duration_ms": {
+      "1": 10170,
+      "2": 2900,
+      "3": 1230,
+      "4": 1930
+    },
+    "nonadjacent_label_jumps": [],
+    "boundaries_contiguous": true,
+    "phase_intervals": [
+      {
+        "n": 1,
+        "start": 1152,
+        "end": 1457,
+        "seconds": 10.166664123535156
+      },
+      {
+        "n": 2,
+        "start": 1457,
+        "end": 1544,
+        "seconds": 2.9000015258789062
+      },
+      {
+        "n": 3,
+        "start": 1544,
+        "end": 1581,
+        "seconds": 1.2333335876464844
+      },
+      {
+        "n": 4,
+        "start": 1581,
+        "end": 1638,
+        "seconds": 1.8999977111816406
+      }
+    ]
+  },
+  {
+    "sample": "03_sim_violet_task_related",
+    "phase_display_duration_ms": {
+      "1": 4400,
+      "2": 1500,
+      "3": 5400,
+      "4": 3900,
+      "5": 3030
+    },
+    "nonadjacent_label_jumps": [],
+    "boundaries_contiguous": true,
+    "phase_intervals": [
+      {
+        "n": 1,
+        "start": 30,
+        "end": 162,
+        "seconds": 4.400000000000021
+      },
+      {
+        "n": 2,
+        "start": 162,
+        "end": 207,
+        "seconds": 1.5000000000002345
+      },
+      {
+        "n": 3,
+        "start": 207,
+        "end": 369,
+        "seconds": 5.400000000000844
+      },
+      {
+        "n": 4,
+        "start": 369,
+        "end": 486,
+        "seconds": 3.9000000000003965
+      },
+      {
+        "n": 5,
+        "start": 486,
+        "end": 576,
+        "seconds": 2.9999999999972715
+      }
+    ]
+  }
+]

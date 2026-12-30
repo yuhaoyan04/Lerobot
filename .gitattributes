@@ -1,0 +1,13 @@
+*.jsonl -text
+*.npz binary
+*.mjb binary
+*.sqlite3 binary
+*.jpg binary
+*.png binary
+*.gif binary
+*.py text eol=lf
+*.sh text eol=lf
+*.json -text
+reports/evidence/*.csv -text whitespace=cr-at-eol
+all_formats_samples_20261222/** -text
+production_batch_20261222/release/** -text

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:wmllm:slow:0.3:task-link",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "slow_task_link_v0.3"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "family_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "real_task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sim_task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "relationship": {
+      "const": "task_related"
+    },
+    "state_alignment_verified": {
+      "const": false
+    },
+    "temporal_alignment_verified": {
+      "const": false
+    },
+    "object_correspondence_status": {
+      "const": "estimated_not_measured"
+    },
+    "split_group_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "human_review": {
+      "const": "pending"
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "family_id",
+    "real_task_id",
+    "sim_task_id",
+    "relationship",
+    "state_alignment_verified",
+    "temporal_alignment_verified",
+    "object_correspondence_status",
+    "split_group_id",
+    "human_review"
+  ],
+  "additionalProperties": false
+}

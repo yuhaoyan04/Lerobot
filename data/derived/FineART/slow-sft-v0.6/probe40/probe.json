@@ -1,0 +1,1045 @@
+{
+  "windows": [
+    {
+      "schema_version": "slow_sft_v0.6",
+      "source_dataset": "lerobot/FineART",
+      "environment": "sim",
+      "source_episode": 36743,
+      "source_episode_index": 36743,
+      "episode_id": "ep36743_t1_y40_0/A",
+      "source_interval": [
+        159,
+        621
+      ],
+      "split_group": "FineART-episode-36743",
+      "source_manifest_sha256": "00582def43c6cb01b5735023c6ea4530dabf188c1d9b74babc029f9c43b34a2b",
+      "split": "review_only",
+      "parent_control_interval": [
+        162,
+        269
+      ],
+      "parent_sha256": "b993f79735cfffd39012fb3ca466e6ab219d320ce04df5129cd615a75133f7cb",
+      "window_id": "ep36743_t1_y40_0/A",
+      "fork_group_id": "ep36743_t1_y40_0",
+      "layout_pair": "ep36743_t1_y40",
+      "layout_dy_mm": -40,
+      "intervention": {
+        "tick": 0,
+        "arm": "right",
+        "axis": "y",
+        "move_mm": -40
+      },
+      "seed": null,
+      "simulator_version": "3.3.7",
+      "model_sha256": "9a13076e0ada11c400ec6d242911bcabe3842c0a014ff18fb83781b858bedbc1",
+      "initial_state_id": "ffa8931688e3ddeea303c98397fdd4470dfafbd505084b7780a19dc05a18c263",
+      "shared_start_sha256": "ffa8931688e3ddeea303c98397fdd4470dfafbd505084b7780a19dc05a18c263",
+      "task": "Put the dice into the bin.",
+      "subtask": "Grasp and lift the large violet die on the right with the right arm.",
+      "action_profile": {
+        "protocol_id": "ee_delta_mm_deg_v3",
+        "profile_id": "fineart_trossen_v1",
+        "encoding_profile_id": "fineart_standard_v1"
+      },
+      "stage": "grasp",
+      "option": "A",
+      "clip": {
+        "valid": true,
+        "peak_penetration_m": 0.00039039425106363794,
+        "goal": {
+          "passed": true,
+          "checks": {
+            "bilateral_contact": {
+              "passed": true,
+              "minimum": true,
+              "maximum": true,
+              "limits": {
+                "min": 1
+              }
+            },
+            "rise_m": {
+              "passed": true,
+              "minimum": 0.12129682914367212,
+              "maximum": 0.1255782330582405,
+              "limits": {
+                "min": 0.03
+              }
+            }
+          }
+        },
+        "terminal_observation": {
+          "ee_xyz_m": [
+            -0.14739875870301383,
+            -0.10361710460617499,
+            0.17731769208187387
+          ],
+          "object_xyz_m": [
+            -0.1470985618753241,
+            -0.10359649357682366,
+            0.17844011308105412
+          ],
+          "grasp_distance_m": 0.0038892366677131143,
+          "jaw_alignment_cos": 0.9999999772372151,
+          "jaw_half_opening_m": 0.031880560097291274,
+          "rise_m": 0.1255782330582405,
+          "bilateral_contact": true,
+          "robot_object_contact": true,
+          "inside_bin": false,
+          "floor_gap_m": 0.11900743229020225,
+          "floor_contact": false,
+          "target_xy_error_m": 0.3463155228202593,
+          "linear_speed_m_s": 0.06459456628129023,
+          "angular_speed_rad_s": 0.030046194299154644,
+          "home_error_rad": 1.4068712968560981
+        },
+        "steps": 126,
+        "controls_key": "ep36743_t1_y40_0_A_controls",
+        "qpos_key": "ep36743_t1_y40_0_A_qpos",
+        "qvel_key": "ep36743_t1_y40_0_A_qvel",
+        "end_state_key": "ep36743_t1_y40_0_A_end",
+        "start_sha256": "ffa8931688e3ddeea303c98397fdd4470dfafbd505084b7780a19dc05a18c263",
+        "end_sha256": "7ea5b9f64af11722e1774a1f26e507517a652124eabd69985095cbb52d3fa1a2"
+      },
+      "measurement": {
+        "ee_xyz_m": [
+          -0.14739875870301383,
+          -0.10361710460617499,
+          0.17731769208187387
+        ],
+        "object_xyz_m": [
+          -0.1470985618753241,
+          -0.10359649357682366,
+          0.17844011308105412
+        ],
+        "grasp_distance_m": 0.0038892366677131143,
+        "jaw_alignment_cos": 0.9999999772372151,
+        "jaw_half_opening_m": 0.031880560097291274,
+        "rise_m": 0.1255782330582405,
+        "bilateral_contact": true,
+        "robot_object_contact": true,
+        "inside_bin": false,
+        "floor_gap_m": 0.11900743229020225,
+        "floor_contact": false,
+        "target_xy_error_m": 0.3463155228202593,
+        "linear_speed_m_s": 0.06459456628129023,
+        "angular_speed_rad_s": 0.030046194299154644,
+        "home_error_rad": 1.4068712968560981
+      },
+      "goal_met": true,
+      "consecutive_ticks": 3,
+      "before": {
+        "step": 0,
+        "time": 0.0,
+        "state": {
+          "left": {
+            "position_mm": [
+              30.26,
+              655.95,
+              153.09
+            ],
+            "quaternion_xyzw": [
+              0.021971,
+              0.03673,
+              -0.652308,
+              0.756745
+            ],
+            "carriage_mm": 0.99
+          },
+          "right": {
+            "position_mm": [
+              -127.37,
+              393.87,
+              10.74
+            ],
+            "quaternion_xyzw": [
+              -0.35918,
+              0.34779,
+              0.620702,
+              0.603954
+            ],
+            "carriage_mm": 44.0
+          }
+        },
+        "checkpoint": "ffa8931688e3ddeea303c98397fdd4470dfafbd505084b7780a19dc05a18c263",
+        "images": {
+          "cam_high": "images/sim_ffa8931688e3ddeea303c98397fdd4470dfafbd505084b7780a19dc05a18c263_cam_high.jpg",
+          "cam_low": "images/sim_ffa8931688e3ddeea303c98397fdd4470dfafbd505084b7780a19dc05a18c263_cam_low.jpg",
+          "cam_left_wrist": "images/sim_ffa8931688e3ddeea303c98397fdd4470dfafbd505084b7780a19dc05a18c263_cam_left_wrist.jpg",
+          "cam_right_wrist": "images/sim_ffa8931688e3ddeea303c98397fdd4470dfafbd505084b7780a19dc05a18c263_cam_right_wrist.jpg"
+        },
+        "pos_cm": [
+          -12.802218746609931,
+          35.415171439942114,
+          1.3775865915617747
+        ]
+      },
+      "after": {
+        "step": 126,
+        "time": 4.2,
+        "state": {
+          "left": {
+            "position_mm": [
+              30.26,
+              655.95,
+              153.09
+            ],
+            "quaternion_xyzw": [
+              0.021971,
+              0.03673,
+              -0.652308,
+              0.756745
+            ],
+            "carriage_mm": 0.99
+          },
+          "right": {
+            "position_mm": [
+              -127.42,
+              353.91,
+              138.18
+            ],
+            "quaternion_xyzw": [
+              -0.359318,
+              0.347878,
+              0.62065,
+              0.603875
+            ],
+            "carriage_mm": 32.5
+          }
+        },
+        "checkpoint": "7ea5b9f64af11722e1774a1f26e507517a652124eabd69985095cbb52d3fa1a2",
+        "images": {
+          "cam_high": "images/sim_7ea5b9f64af11722e1774a1f26e507517a652124eabd69985095cbb52d3fa1a2_cam_high.jpg",
+          "cam_low": "images/sim_7ea5b9f64af11722e1774a1f26e507517a652124eabd69985095cbb52d3fa1a2_cam_low.jpg",
+          "cam_left_wrist": "images/sim_7ea5b9f64af11722e1774a1f26e507517a652124eabd69985095cbb52d3fa1a2_cam_left_wrist.jpg",
+          "cam_right_wrist": "images/sim_7ea5b9f64af11722e1774a1f26e507517a652124eabd69985095cbb52d3fa1a2_cam_right_wrist.jpg"
+        },
+        "pos_cm": [
+          -12.71165618753241,
+          35.390350642317635,
+          13.935411308105412
+        ]
+      },
+      "action": {
+        "progress": null,
+        "steps": [
+          {
+            "left": [
+              "wait"
+            ],
+            "right": [
+              "move y -40.0"
+            ]
+          },
+          {
+            "left": [
+              "wait"
+            ],
+            "right": [
+              "grip -16.14"
+            ]
+          },
+          {
+            "left": [
+              "wait"
+            ],
+            "right": [
+              "move z +130.0"
+            ]
+          }
+        ]
+      },
+      "step_ticks": [
+        30,
+        36,
+        60
+      ],
+      "source_fps": 30,
+      "command_frame": "fineart_trossen_world",
+      "feedback": {
+        "ticks": 126
+      }
+    },
+    {
+      "schema_version": "slow_sft_v0.6",
+      "source_dataset": "lerobot/FineART",
+      "environment": "sim",
+      "source_episode": 36743,
+      "source_episode_index": 36743,
+      "episode_id": "ep36743_t1_y40_0/B",
+      "source_interval": [
+        159,
+        621
+      ],
+      "split_group": "FineART-episode-36743",
+      "source_manifest_sha256": "00582def43c6cb01b5735023c6ea4530dabf188c1d9b74babc029f9c43b34a2b",
+      "split": "review_only",
+      "parent_control_interval": [
+        162,
+        269
+      ],
+      "parent_sha256": "b993f79735cfffd39012fb3ca466e6ab219d320ce04df5129cd615a75133f7cb",
+      "window_id": "ep36743_t1_y40_0/B",
+      "fork_group_id": "ep36743_t1_y40_0",
+      "layout_pair": "ep36743_t1_y40",
+      "layout_dy_mm": -40,
+      "intervention": {
+        "tick": 0,
+        "arm": "right",
+        "axis": "y",
+        "move_mm": 40
+      },
+      "seed": null,
+      "simulator_version": "3.3.7",
+      "model_sha256": "9a13076e0ada11c400ec6d242911bcabe3842c0a014ff18fb83781b858bedbc1",
+      "initial_state_id": "ffa8931688e3ddeea303c98397fdd4470dfafbd505084b7780a19dc05a18c263",
+      "shared_start_sha256": "ffa8931688e3ddeea303c98397fdd4470dfafbd505084b7780a19dc05a18c263",
+      "task": "Put the dice into the bin.",
+      "subtask": "Grasp and lift the large violet die on the right with the right arm.",
+      "action_profile": {
+        "protocol_id": "ee_delta_mm_deg_v3",
+        "profile_id": "fineart_trossen_v1",
+        "encoding_profile_id": "fineart_standard_v1"
+      },
+      "stage": "grasp",
+      "option": "B",
+      "clip": {
+        "valid": true,
+        "peak_penetration_m": 5.132608846154449e-05,
+        "goal": {
+          "passed": false,
+          "checks": {
+            "bilateral_contact": {
+              "passed": false,
+              "minimum": false,
+              "maximum": false,
+              "limits": {
+                "min": 1
+              }
+            },
+            "rise_m": {
+              "passed": false,
+              "minimum": -1.5180556887928187e-08,
+              "maximum": -1.5180556887928187e-08,
+              "limits": {
+                "min": 0.03
+              }
+            }
+          }
+        },
+        "terminal_observation": {
+          "ee_xyz_m": [
+            -0.14741198651945744,
+            -0.023495190259231483,
+            0.17760435076901326
+          ],
+          "object_xyz_m": [
+            -0.1457195000153964,
+            -0.10437686939738477,
+            0.052861864842256724
+          ],
+          "grasp_distance_m": 0.1528980810384101,
+          "jaw_alignment_cos": 0.9997858985077887,
+          "jaw_half_opening_m": 0.02786451070463959,
+          "rise_m": -1.5180556887928187e-08,
+          "bilateral_contact": false,
+          "robot_object_contact": false,
+          "inside_bin": false,
+          "floor_gap_m": -0.0040012116742622825,
+          "floor_contact": false,
+          "target_xy_error_m": 0.3449695850807613,
+          "linear_speed_m_s": 1.4679071046121123e-15,
+          "angular_speed_rad_s": 8.214404949585639e-16,
+          "home_error_rad": 1.6839574138649627
+        },
+        "steps": 126,
+        "controls_key": "ep36743_t1_y40_0_B_controls",
+        "qpos_key": "ep36743_t1_y40_0_B_qpos",
+        "qvel_key": "ep36743_t1_y40_0_B_qvel",
+        "end_state_key": "ep36743_t1_y40_0_B_end",
+        "start_sha256": "ffa8931688e3ddeea303c98397fdd4470dfafbd505084b7780a19dc05a18c263",
+        "end_sha256": "6506af18809713b9ad14788b6927a52d4ae0fa88079a691b3d41dc350a7010b9"
+      },
+      "measurement": {
+        "ee_xyz_m": [
+          -0.14741198651945744,
+          -0.023495190259231483,
+          0.17760435076901326
+        ],
+        "object_xyz_m": [
+          -0.1457195000153964,
+          -0.10437686939738477,
+          0.052861864842256724
+        ],
+        "grasp_distance_m": 0.1528980810384101,
+        "jaw_alignment_cos": 0.9997858985077887,
+        "jaw_half_opening_m": 0.02786451070463959,
+        "rise_m": -1.5180556887928187e-08,
+        "bilateral_contact": false,
+        "robot_object_contact": false,
+        "inside_bin": false,
+        "floor_gap_m": -0.0040012116742622825,
+        "floor_contact": false,
+        "target_xy_error_m": 0.3449695850807613,
+        "linear_speed_m_s": 1.4679071046121123e-15,
+        "angular_speed_rad_s": 8.214404949585639e-16,
+        "home_error_rad": 1.6839574138649627
+      },
+      "goal_met": false,
+      "consecutive_ticks": 3,
+      "before": {
+        "step": 0,
+        "time": 0.0,
+        "state": {
+          "left": {
+            "position_mm": [
+              30.26,
+              655.95,
+              153.09
+            ],
+            "quaternion_xyzw": [
+              0.021971,
+              0.03673,
+              -0.652308,
+              0.756745
+            ],
+            "carriage_mm": 0.99
+          },
+          "right": {
+            "position_mm": [
+              -127.37,
+              393.87,
+              10.74
+            ],
+            "quaternion_xyzw": [
+              -0.35918,
+              0.34779,
+              0.620702,
+              0.603954
+            ],
+            "carriage_mm": 44.0
+          }
+        },
+        "checkpoint": "ffa8931688e3ddeea303c98397fdd4470dfafbd505084b7780a19dc05a18c263",
+        "images": {
+          "cam_high": "images/sim_ffa8931688e3ddeea303c98397fdd4470dfafbd505084b7780a19dc05a18c263_cam_high.jpg",
+          "cam_low": "images/sim_ffa8931688e3ddeea303c98397fdd4470dfafbd505084b7780a19dc05a18c263_cam_low.jpg",
+          "cam_left_wrist": "images/sim_ffa8931688e3ddeea303c98397fdd4470dfafbd505084b7780a19dc05a18c263_cam_left_wrist.jpg",
+          "cam_right_wrist": "images/sim_ffa8931688e3ddeea303c98397fdd4470dfafbd505084b7780a19dc05a18c263_cam_right_wrist.jpg"
+        },
+        "pos_cm": [
+          -12.802218746609931,
+          35.415171439942114,
+          1.3775865915617747
+        ]
+      },
+      "after": {
+        "step": 126,
+        "time": 4.2,
+        "state": {
+          "left": {
+            "position_mm": [
+              30.26,
+              655.95,
+              153.09
+            ],
+            "quaternion_xyzw": [
+              0.021971,
+              0.03673,
+              -0.652308,
+              0.756745
+            ],
+            "carriage_mm": 0.99
+          },
+          "right": {
+            "position_mm": [
+              -127.43,
+              434.04,
+              138.46
+            ],
+            "quaternion_xyzw": [
+              -0.358935,
+              0.34767,
+              0.620846,
+              0.604021
+            ],
+            "carriage_mm": 27.86
+          }
+        },
+        "checkpoint": "6506af18809713b9ad14788b6927a52d4ae0fa88079a691b3d41dc350a7010b9",
+        "images": {
+          "cam_high": "images/sim_6506af18809713b9ad14788b6927a52d4ae0fa88079a691b3d41dc350a7010b9_cam_high.jpg",
+          "cam_low": "images/sim_6506af18809713b9ad14788b6927a52d4ae0fa88079a691b3d41dc350a7010b9_cam_low.jpg",
+          "cam_left_wrist": "images/sim_6506af18809713b9ad14788b6927a52d4ae0fa88079a691b3d41dc350a7010b9_cam_left_wrist.jpg",
+          "cam_right_wrist": "images/sim_6506af18809713b9ad14788b6927a52d4ae0fa88079a691b3d41dc350a7010b9_cam_right_wrist.jpg"
+        },
+        "pos_cm": [
+          -12.57375000153964,
+          35.31231306026152,
+          1.3775864842256722
+        ]
+      },
+      "action": {
+        "progress": null,
+        "steps": [
+          {
+            "left": [
+              "wait"
+            ],
+            "right": [
+              "move y +40.0"
+            ]
+          },
+          {
+            "left": [
+              "wait"
+            ],
+            "right": [
+              "grip -16.14"
+            ]
+          },
+          {
+            "left": [
+              "wait"
+            ],
+            "right": [
+              "move z +130.0"
+            ]
+          }
+        ]
+      },
+      "step_ticks": [
+        30,
+        36,
+        60
+      ],
+      "source_fps": 30,
+      "command_frame": "fineart_trossen_world",
+      "feedback": {
+        "ticks": 126
+      }
+    },
+    {
+      "schema_version": "slow_sft_v0.6",
+      "source_dataset": "lerobot/FineART",
+      "environment": "sim",
+      "source_episode": 36743,
+      "source_episode_index": 36743,
+      "episode_id": "ep36743_t1_y40_1/A",
+      "source_interval": [
+        159,
+        621
+      ],
+      "split_group": "FineART-episode-36743",
+      "source_manifest_sha256": "00582def43c6cb01b5735023c6ea4530dabf188c1d9b74babc029f9c43b34a2b",
+      "split": "review_only",
+      "parent_control_interval": [
+        162,
+        269
+      ],
+      "parent_sha256": "b993f79735cfffd39012fb3ca466e6ab219d320ce04df5129cd615a75133f7cb",
+      "window_id": "ep36743_t1_y40_1/A",
+      "fork_group_id": "ep36743_t1_y40_1",
+      "layout_pair": "ep36743_t1_y40",
+      "layout_dy_mm": 40,
+      "intervention": {
+        "tick": 0,
+        "arm": "right",
+        "axis": "y",
+        "move_mm": -40
+      },
+      "seed": null,
+      "simulator_version": "3.3.7",
+      "model_sha256": "9a13076e0ada11c400ec6d242911bcabe3842c0a014ff18fb83781b858bedbc1",
+      "initial_state_id": "ee6e0690da37e0fb7d2051ef257859a57e8f4cf04cd0ab5b92feef8674f8f356",
+      "shared_start_sha256": "ee6e0690da37e0fb7d2051ef257859a57e8f4cf04cd0ab5b92feef8674f8f356",
+      "task": "Put the dice into the bin.",
+      "subtask": "Grasp and lift the large violet die on the right with the right arm.",
+      "action_profile": {
+        "protocol_id": "ee_delta_mm_deg_v3",
+        "profile_id": "fineart_trossen_v1",
+        "encoding_profile_id": "fineart_standard_v1"
+      },
+      "stage": "grasp",
+      "option": "A",
+      "clip": {
+        "valid": true,
+        "peak_penetration_m": 1.2115346511789001e-06,
+        "goal": {
+          "passed": false,
+          "checks": {
+            "bilateral_contact": {
+              "passed": false,
+              "minimum": false,
+              "maximum": false,
+              "limits": {
+                "min": 1
+              }
+            },
+            "rise_m": {
+              "passed": false,
+              "minimum": -1.3222314056149376e-08,
+              "maximum": -6.48857870905184e-09,
+              "limits": {
+                "min": 0.03
+              }
+            }
+          }
+        },
+        "terminal_observation": {
+          "ee_xyz_m": [
+            -0.14742867985329683,
+            -0.10349882974859936,
+            0.17760421190728753
+          ],
+          "object_xyz_m": [
+            -0.1480041874642865,
+            -0.023348285600525494,
+            0.052861866800499556
+          ],
+          "grasp_distance_m": 0.15250415420588226,
+          "jaw_alignment_cos": 0.9999969050345774,
+          "jaw_half_opening_m": 0.02786208697732758,
+          "rise_m": -1.3222314056149376e-08,
+          "bilateral_contact": false,
+          "robot_object_contact": false,
+          "inside_bin": false,
+          "floor_gap_m": -0.004001209716027132,
+          "floor_contact": false,
+          "target_xy_error_m": 0.3532592421572676,
+          "linear_speed_m_s": 4.460296157641731e-08,
+          "angular_speed_rad_s": 5.300972833373748e-12,
+          "home_error_rad": 1.4065269216308842
+        },
+        "steps": 126,
+        "controls_key": "ep36743_t1_y40_1_A_controls",
+        "qpos_key": "ep36743_t1_y40_1_A_qpos",
+        "qvel_key": "ep36743_t1_y40_1_A_qvel",
+        "end_state_key": "ep36743_t1_y40_1_A_end",
+        "start_sha256": "ee6e0690da37e0fb7d2051ef257859a57e8f4cf04cd0ab5b92feef8674f8f356",
+        "end_sha256": "699aa8dc8ec7b482cdc87b6a145b81b1af789af5c36e35422580c11cd8697471"
+      },
+      "measurement": {
+        "ee_xyz_m": [
+          -0.14742867985329683,
+          -0.10349882974859936,
+          0.17760421190728753
+        ],
+        "object_xyz_m": [
+          -0.1480041874642865,
+          -0.023348285600525494,
+          0.052861866800499556
+        ],
+        "grasp_distance_m": 0.15250415420588226,
+        "jaw_alignment_cos": 0.9999969050345774,
+        "jaw_half_opening_m": 0.02786208697732758,
+        "rise_m": -1.3222314056149376e-08,
+        "bilateral_contact": false,
+        "robot_object_contact": false,
+        "inside_bin": false,
+        "floor_gap_m": -0.004001209716027132,
+        "floor_contact": false,
+        "target_xy_error_m": 0.3532592421572676,
+        "linear_speed_m_s": 4.460296157641731e-08,
+        "angular_speed_rad_s": 5.300972833373748e-12,
+        "home_error_rad": 1.4065269216308842
+      },
+      "goal_met": false,
+      "consecutive_ticks": 3,
+      "before": {
+        "step": 0,
+        "time": 0.0,
+        "state": {
+          "left": {
+            "position_mm": [
+              30.26,
+              655.95,
+              153.09
+            ],
+            "quaternion_xyzw": [
+              0.021971,
+              0.03673,
+              -0.652308,
+              0.756745
+            ],
+            "carriage_mm": 0.99
+          },
+          "right": {
+            "position_mm": [
+              -127.37,
+              393.87,
+              10.74
+            ],
+            "quaternion_xyzw": [
+              -0.35918,
+              0.34779,
+              0.620702,
+              0.603954
+            ],
+            "carriage_mm": 44.0
+          }
+        },
+        "checkpoint": "ee6e0690da37e0fb7d2051ef257859a57e8f4cf04cd0ab5b92feef8674f8f356",
+        "images": {
+          "cam_high": "images/sim_ee6e0690da37e0fb7d2051ef257859a57e8f4cf04cd0ab5b92feef8674f8f356_cam_high.jpg",
+          "cam_low": "images/sim_ee6e0690da37e0fb7d2051ef257859a57e8f4cf04cd0ab5b92feef8674f8f356_cam_low.jpg",
+          "cam_left_wrist": "images/sim_ee6e0690da37e0fb7d2051ef257859a57e8f4cf04cd0ab5b92feef8674f8f356_cam_left_wrist.jpg",
+          "cam_right_wrist": "images/sim_ee6e0690da37e0fb7d2051ef257859a57e8f4cf04cd0ab5b92feef8674f8f356_cam_right_wrist.jpg"
+        },
+        "pos_cm": [
+          -12.802218746609931,
+          43.415171439942114,
+          1.3775865915617747
+        ]
+      },
+      "after": {
+        "step": 126,
+        "time": 4.2,
+        "state": {
+          "left": {
+            "position_mm": [
+              30.26,
+              655.95,
+              153.09
+            ],
+            "quaternion_xyzw": [
+              0.021971,
+              0.03673,
+              -0.652308,
+              0.756745
+            ],
+            "carriage_mm": 0.99
+          },
+          "right": {
+            "position_mm": [
+              -127.45,
+              354.03,
+              138.46
+            ],
+            "quaternion_xyzw": [
+              -0.358943,
+              0.347701,
+              0.620842,
+              0.604003
+            ],
+            "carriage_mm": 27.85
+          }
+        },
+        "checkpoint": "699aa8dc8ec7b482cdc87b6a145b81b1af789af5c36e35422580c11cd8697471",
+        "images": {
+          "cam_high": "images/sim_699aa8dc8ec7b482cdc87b6a145b81b1af789af5c36e35422580c11cd8697471_cam_high.jpg",
+          "cam_low": "images/sim_699aa8dc8ec7b482cdc87b6a145b81b1af789af5c36e35422580c11cd8697471_cam_low.jpg",
+          "cam_left_wrist": "images/sim_699aa8dc8ec7b482cdc87b6a145b81b1af789af5c36e35422580c11cd8697471_cam_left_wrist.jpg",
+          "cam_right_wrist": "images/sim_699aa8dc8ec7b482cdc87b6a145b81b1af789af5c36e35422580c11cd8697471_cam_right_wrist.jpg"
+        },
+        "pos_cm": [
+          -12.80221874642865,
+          43.41517143994745,
+          1.3775866800499554
+        ]
+      },
+      "action": {
+        "progress": null,
+        "steps": [
+          {
+            "left": [
+              "wait"
+            ],
+            "right": [
+              "move y -40.0"
+            ]
+          },
+          {
+            "left": [
+              "wait"
+            ],
+            "right": [
+              "grip -16.14"
+            ]
+          },
+          {
+            "left": [
+              "wait"
+            ],
+            "right": [
+              "move z +130.0"
+            ]
+          }
+        ]
+      },
+      "step_ticks": [
+        30,
+        36,
+        60
+      ],
+      "source_fps": 30,
+      "command_frame": "fineart_trossen_world",
+      "feedback": {
+        "ticks": 126
+      }
+    },
+    {
+      "schema_version": "slow_sft_v0.6",
+      "source_dataset": "lerobot/FineART",
+      "environment": "sim",
+      "source_episode": 36743,
+      "source_episode_index": 36743,
+      "episode_id": "ep36743_t1_y40_1/B",
+      "source_interval": [
+        159,
+        621
+      ],
+      "split_group": "FineART-episode-36743",
+      "source_manifest_sha256": "00582def43c6cb01b5735023c6ea4530dabf188c1d9b74babc029f9c43b34a2b",
+      "split": "review_only",
+      "parent_control_interval": [
+        162,
+        269
+      ],
+      "parent_sha256": "b993f79735cfffd39012fb3ca466e6ab219d320ce04df5129cd615a75133f7cb",
+      "window_id": "ep36743_t1_y40_1/B",
+      "fork_group_id": "ep36743_t1_y40_1",
+      "layout_pair": "ep36743_t1_y40",
+      "layout_dy_mm": 40,
+      "intervention": {
+        "tick": 0,
+        "arm": "right",
+        "axis": "y",
+        "move_mm": 40
+      },
+      "seed": null,
+      "simulator_version": "3.3.7",
+      "model_sha256": "9a13076e0ada11c400ec6d242911bcabe3842c0a014ff18fb83781b858bedbc1",
+      "initial_state_id": "ee6e0690da37e0fb7d2051ef257859a57e8f4cf04cd0ab5b92feef8674f8f356",
+      "shared_start_sha256": "ee6e0690da37e0fb7d2051ef257859a57e8f4cf04cd0ab5b92feef8674f8f356",
+      "task": "Put the dice into the bin.",
+      "subtask": "Grasp and lift the large violet die on the right with the right arm.",
+      "action_profile": {
+        "protocol_id": "ee_delta_mm_deg_v3",
+        "profile_id": "fineart_trossen_v1",
+        "encoding_profile_id": "fineart_standard_v1"
+      },
+      "stage": "grasp",
+      "option": "B",
+      "clip": {
+        "valid": true,
+        "peak_penetration_m": 0.0003900404122945394,
+        "goal": {
+          "passed": true,
+          "checks": {
+            "bilateral_contact": {
+              "passed": true,
+              "minimum": true,
+              "maximum": true,
+              "limits": {
+                "min": 1
+              }
+            },
+            "rise_m": {
+              "passed": true,
+              "minimum": 0.12122384471429157,
+              "maximum": 0.12550897766154476,
+              "limits": {
+                "min": 0.03
+              }
+            }
+          }
+        },
+        "terminal_observation": {
+          "ee_xyz_m": [
+            -0.14738906948958713,
+            -0.023612713712446318,
+            0.17725481606369126
+          ],
+          "object_xyz_m": [
+            -0.14708924600723514,
+            -0.023528059860844407,
+            0.17837085768435837
+          ],
+          "grasp_distance_m": 0.0038964333803557963,
+          "jaw_alignment_cos": 0.9999999776761423,
+          "jaw_half_opening_m": 0.03187978007252094,
+          "rise_m": 0.12550897766154476,
+          "bilateral_contact": true,
+          "robot_object_contact": true,
+          "inside_bin": false,
+          "floor_gap_m": 0.11891706839000923,
+          "floor_contact": false,
+          "target_xy_error_m": 0.3523268165925521,
+          "linear_speed_m_s": 0.06504347438245797,
+          "angular_speed_rad_s": 0.025255493032298546,
+          "home_error_rad": 1.6843783621857789
+        },
+        "steps": 126,
+        "controls_key": "ep36743_t1_y40_1_B_controls",
+        "qpos_key": "ep36743_t1_y40_1_B_qpos",
+        "qvel_key": "ep36743_t1_y40_1_B_qvel",
+        "end_state_key": "ep36743_t1_y40_1_B_end",
+        "start_sha256": "ee6e0690da37e0fb7d2051ef257859a57e8f4cf04cd0ab5b92feef8674f8f356",
+        "end_sha256": "79bf04af8f67ae60e5fd96d16ae873d7f794256d31839ee5d7a367b54a51f791"
+      },
+      "measurement": {
+        "ee_xyz_m": [
+          -0.14738906948958713,
+          -0.023612713712446318,
+          0.17725481606369126
+        ],
+        "object_xyz_m": [
+          -0.14708924600723514,
+          -0.023528059860844407,
+          0.17837085768435837
+        ],
+        "grasp_distance_m": 0.0038964333803557963,
+        "jaw_alignment_cos": 0.9999999776761423,
+        "jaw_half_opening_m": 0.03187978007252094,
+        "rise_m": 0.12550897766154476,
+        "bilateral_contact": true,
+        "robot_object_contact": true,
+        "inside_bin": false,
+        "floor_gap_m": 0.11891706839000923,
+        "floor_contact": false,
+        "target_xy_error_m": 0.3523268165925521,
+        "linear_speed_m_s": 0.06504347438245797,
+        "angular_speed_rad_s": 0.025255493032298546,
+        "home_error_rad": 1.6843783621857789
+      },
+      "goal_met": true,
+      "consecutive_ticks": 3,
+      "before": {
+        "step": 0,
+        "time": 0.0,
+        "state": {
+          "left": {
+            "position_mm": [
+              30.26,
+              655.95,
+              153.09
+            ],
+            "quaternion_xyzw": [
+              0.021971,
+              0.03673,
+              -0.652308,
+              0.756745
+            ],
+            "carriage_mm": 0.99
+          },
+          "right": {
+            "position_mm": [
+              -127.37,
+              393.87,
+              10.74
+            ],
+            "quaternion_xyzw": [
+              -0.35918,
+              0.34779,
+              0.620702,
+              0.603954
+            ],
+            "carriage_mm": 44.0
+          }
+        },
+        "checkpoint": "ee6e0690da37e0fb7d2051ef257859a57e8f4cf04cd0ab5b92feef8674f8f356",
+        "images": {
+          "cam_high": "images/sim_ee6e0690da37e0fb7d2051ef257859a57e8f4cf04cd0ab5b92feef8674f8f356_cam_high.jpg",
+          "cam_low": "images/sim_ee6e0690da37e0fb7d2051ef257859a57e8f4cf04cd0ab5b92feef8674f8f356_cam_low.jpg",
+          "cam_left_wrist": "images/sim_ee6e0690da37e0fb7d2051ef257859a57e8f4cf04cd0ab5b92feef8674f8f356_cam_left_wrist.jpg",
+          "cam_right_wrist": "images/sim_ee6e0690da37e0fb7d2051ef257859a57e8f4cf04cd0ab5b92feef8674f8f356_cam_right_wrist.jpg"
+        },
+        "pos_cm": [
+          -12.802218746609931,
+          43.415171439942114,
+          1.3775865915617747
+        ]
+      },
+      "after": {
+        "step": 126,
+        "time": 4.2,
+        "state": {
+          "left": {
+            "position_mm": [
+              30.26,
+              655.95,
+              153.09
+            ],
+            "quaternion_xyzw": [
+              0.021971,
+              0.03673,
+              -0.652308,
+              0.756745
+            ],
+            "carriage_mm": 0.99
+          },
+          "right": {
+            "position_mm": [
+              -127.41,
+              433.92,
+              138.12
+            ],
+            "quaternion_xyzw": [
+              -0.359328,
+              0.347889,
+              0.620639,
+              0.603873
+            ],
+            "carriage_mm": 32.5
+          }
+        },
+        "checkpoint": "79bf04af8f67ae60e5fd96d16ae873d7f794256d31839ee5d7a367b54a51f791",
+        "images": {
+          "cam_high": "images/sim_79bf04af8f67ae60e5fd96d16ae873d7f794256d31839ee5d7a367b54a51f791_cam_high.jpg",
+          "cam_low": "images/sim_79bf04af8f67ae60e5fd96d16ae873d7f794256d31839ee5d7a367b54a51f791_cam_low.jpg",
+          "cam_left_wrist": "images/sim_79bf04af8f67ae60e5fd96d16ae873d7f794256d31839ee5d7a367b54a51f791_cam_left_wrist.jpg",
+          "cam_right_wrist": "images/sim_79bf04af8f67ae60e5fd96d16ae873d7f794256d31839ee5d7a367b54a51f791_cam_right_wrist.jpg"
+        },
+        "pos_cm": [
+          -12.710724600723514,
+          43.397194013915566,
+          13.928485768435836
+        ]
+      },
+      "action": {
+        "progress": null,
+        "steps": [
+          {
+            "left": [
+              "wait"
+            ],
+            "right": [
+              "move y +40.0"
+            ]
+          },
+          {
+            "left": [
+              "wait"
+            ],
+            "right": [
+              "grip -16.14"
+            ]
+          },
+          {
+            "left": [
+              "wait"
+            ],
+            "right": [
+              "move z +130.0"
+            ]
+          }
+        ]
+      },
+      "step_ticks": [
+        30,
+        36,
+        60
+      ],
+      "source_fps": 30,
+      "command_frame": "fineart_trossen_world",
+      "feedback": {
+        "ticks": 126
+      }
+    }
+  ],
+  "trace_sha256": "8e194e504156d54a2cf10e768d531584ac03be3babf502226936c90432c87ac2",
+  "builder_sha256": "4a8100760dcf71dc3457630791f58d64d934219c055645bcf71dc0e69d1bdfe0",
+  "parent_archive_sha256": "659f416fa18016595b5fac9fc3072238f5ff79b0f4e523993ea52d5fe0ca5dd2",
+  "scope": "adapted_simulation_grasp_only",
+  "raw_real_replay_passed": false
+}

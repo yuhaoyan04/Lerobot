@@ -1,0 +1,447 @@
+{
+  "schema_version": "fineart_integration_replay_v1",
+  "deterministic_control_replay_passed": true,
+  "max_qpos_error_mixed_units": 0.0,
+  "max_clock_error_s": 0.0,
+  "integration_step_s": 0.0016666666666666668,
+  "integration_contact_evaluations": 48940,
+  "max_object_penetration_m_integration_rate": 0.0006422954619286665,
+  "max_robot_table_penetration_m_integration_rate": 0.0,
+  "max_robot_environment_penetration_m_integration_rate": 0.0009749885327620088,
+  "penetration_limit_m": 0.003,
+  "integration_contact_gate_passed": true,
+  "worst_object_contact": {
+    "control_index": 1050,
+    "integration_substep": 1,
+    "collision_evaluation_time_s": 35.001666666651076,
+    "geoms": [
+      "bin_floor",
+      "green_middle_geom"
+    ],
+    "geom_ids": [
+      78,
+      85
+    ],
+    "bodies": [
+      "green_bin_reconstructed",
+      "green_middle"
+    ]
+  },
+  "contact_pair_maxima": [
+    {
+      "geom_ids": [
+        78,
+        85
+      ],
+      "max_penetration_m": 0.0006422954619286665,
+      "bodies": [
+        "green_bin_reconstructed",
+        "green_middle"
+      ]
+    },
+    {
+      "geom_ids": [
+        40,
+        85
+      ],
+      "max_penetration_m": 0.00042284908233027757,
+      "bodies": [
+        "follower_left_carriage_right",
+        "green_middle"
+      ]
+    },
+    {
+      "geom_ids": [
+        46,
+        85
+      ],
+      "max_penetration_m": 0.0004031900733206728,
+      "bodies": [
+        "follower_left_carriage_left",
+        "green_middle"
+      ]
+    },
+    {
+      "geom_ids": [
+        41,
+        85
+      ],
+      "max_penetration_m": 0.0003986211175632656,
+      "bodies": [
+        "follower_left_carriage_right",
+        "green_middle"
+      ]
+    },
+    {
+      "geom_ids": [
+        45,
+        85
+      ],
+      "max_penetration_m": 0.00039772171043222734,
+      "bodies": [
+        "follower_left_carriage_left",
+        "green_middle"
+      ]
+    },
+    {
+      "geom_ids": [
+        40,
+        83
+      ],
+      "max_penetration_m": 0.00039758409447802825,
+      "bodies": [
+        "follower_left_carriage_right",
+        "cyan_left"
+      ]
+    },
+    {
+      "geom_ids": [
+        74,
+        77
+      ],
+      "max_penetration_m": 0.00039395799816058615,
+      "bodies": [
+        "follower_right_carriage_left",
+        "cube"
+      ]
+    },
+    {
+      "geom_ids": [
+        40,
+        84
+      ],
+      "max_penetration_m": 0.0003905773220927313,
+      "bodies": [
+        "follower_left_carriage_right",
+        "green_lower_left"
+      ]
+    },
+    {
+      "geom_ids": [
+        69,
+        77
+      ],
+      "max_penetration_m": 0.0003900709662338764,
+      "bodies": [
+        "follower_right_carriage_right",
+        "cube"
+      ]
+    },
+    {
+      "geom_ids": [
+        46,
+        84
+      ],
+      "max_penetration_m": 0.00038991359549490965,
+      "bodies": [
+        "follower_left_carriage_left",
+        "green_lower_left"
+      ]
+    },
+    {
+      "geom_ids": [
+        45,
+        84
+      ],
+      "max_penetration_m": 0.0003888970034855358,
+      "bodies": [
+        "follower_left_carriage_left",
+        "green_lower_left"
+      ]
+    },
+    {
+      "geom_ids": [
+        41,
+        84
+      ],
+      "max_penetration_m": 0.0003888218552606511,
+      "bodies": [
+        "follower_left_carriage_right",
+        "green_lower_left"
+      ]
+    },
+    {
+      "geom_ids": [
+        45,
+        83
+      ],
+      "max_penetration_m": 0.00038873897403289754,
+      "bodies": [
+        "follower_left_carriage_left",
+        "cyan_left"
+      ]
+    },
+    {
+      "geom_ids": [
+        46,
+        83
+      ],
+      "max_penetration_m": 0.0003881879112619086,
+      "bodies": [
+        "follower_left_carriage_left",
+        "cyan_left"
+      ]
+    },
+    {
+      "geom_ids": [
+        41,
+        83
+      ],
+      "max_penetration_m": 0.0003878130160134653,
+      "bodies": [
+        "follower_left_carriage_right",
+        "cyan_left"
+      ]
+    },
+    {
+      "geom_ids": [
+        78,
+        84
+      ],
+      "max_penetration_m": 0.00038674472833402293,
+      "bodies": [
+        "green_bin_reconstructed",
+        "green_lower_left"
+      ]
+    },
+    {
+      "geom_ids": [
+        75,
+        77
+      ],
+      "max_penetration_m": 0.0003855504885679449,
+      "bodies": [
+        "follower_right_carriage_left",
+        "cube"
+      ]
+    },
+    {
+      "geom_ids": [
+        70,
+        77
+      ],
+      "max_penetration_m": 0.00038432411592959504,
+      "bodies": [
+        "follower_right_carriage_right",
+        "cube"
+      ]
+    },
+    {
+      "geom_ids": [
+        42,
+        85
+      ],
+      "max_penetration_m": 0.0003716564889857096,
+      "bodies": [
+        "follower_left_carriage_right",
+        "green_middle"
+      ]
+    },
+    {
+      "geom_ids": [
+        47,
+        85
+      ],
+      "max_penetration_m": 0.0003488143578253369,
+      "bodies": [
+        "follower_left_carriage_left",
+        "green_middle"
+      ]
+    },
+    {
+      "geom_ids": [
+        42,
+        83
+      ],
+      "max_penetration_m": 0.0003380277369751306,
+      "bodies": [
+        "follower_left_carriage_right",
+        "cyan_left"
+      ]
+    },
+    {
+      "geom_ids": [
+        47,
+        84
+      ],
+      "max_penetration_m": 0.000335966681690478,
+      "bodies": [
+        "follower_left_carriage_left",
+        "green_lower_left"
+      ]
+    },
+    {
+      "geom_ids": [
+        42,
+        84
+      ],
+      "max_penetration_m": 0.00033544523317977244,
+      "bodies": [
+        "follower_left_carriage_right",
+        "green_lower_left"
+      ]
+    },
+    {
+      "geom_ids": [
+        76,
+        77
+      ],
+      "max_penetration_m": 0.0003351809208168321,
+      "bodies": [
+        "follower_right_carriage_left",
+        "cube"
+      ]
+    },
+    {
+      "geom_ids": [
+        47,
+        83
+      ],
+      "max_penetration_m": 0.000333125370128132,
+      "bodies": [
+        "follower_left_carriage_left",
+        "cyan_left"
+      ]
+    },
+    {
+      "geom_ids": [
+        77,
+        78
+      ],
+      "max_penetration_m": 0.0003331230791242222,
+      "bodies": [
+        "cube",
+        "green_bin_reconstructed"
+      ]
+    },
+    {
+      "geom_ids": [
+        78,
+        83
+      ],
+      "max_penetration_m": 0.00033293590071898846,
+      "bodies": [
+        "green_bin_reconstructed",
+        "cyan_left"
+      ]
+    },
+    {
+      "geom_ids": [
+        71,
+        77
+      ],
+      "max_penetration_m": 0.0003316912284908923,
+      "bodies": [
+        "follower_right_carriage_right",
+        "cube"
+      ]
+    },
+    {
+      "geom_ids": [
+        45,
+        77
+      ],
+      "max_penetration_m": 0.00017775594756113604,
+      "bodies": [
+        "follower_left_carriage_left",
+        "cube"
+      ]
+    },
+    {
+      "geom_ids": [
+        2,
+        83
+      ],
+      "max_penetration_m": 4.019743360240621e-05,
+      "bodies": [
+        "tabletop_link",
+        "cyan_left"
+      ]
+    },
+    {
+      "geom_ids": [
+        2,
+        85
+      ],
+      "max_penetration_m": 4.011189681714031e-05,
+      "bodies": [
+        "tabletop_link",
+        "green_middle"
+      ]
+    },
+    {
+      "geom_ids": [
+        2,
+        77
+      ],
+      "max_penetration_m": 3.997182766889498e-05,
+      "bodies": [
+        "tabletop_link",
+        "cube"
+      ]
+    },
+    {
+      "geom_ids": [
+        2,
+        84
+      ],
+      "max_penetration_m": 3.9971824410140605e-05,
+      "bodies": [
+        "tabletop_link",
+        "green_lower_left"
+      ]
+    },
+    {
+      "geom_ids": [
+        46,
+        77
+      ],
+      "max_penetration_m": 3.0536871600510916e-05,
+      "bodies": [
+        "follower_left_carriage_left",
+        "cube"
+      ]
+    }
+  ],
+  "checkpoint_continuation_checks": [
+    {
+      "next_control_index": 0,
+      "continuation_end_control_exclusive": 60,
+      "max_qpos_error_mixed_units": 0.0,
+      "passed": true
+    },
+    {
+      "next_control_index": 30,
+      "continuation_end_control_exclusive": 90,
+      "max_qpos_error_mixed_units": 0.0,
+      "passed": true
+    },
+    {
+      "next_control_index": 620,
+      "continuation_end_control_exclusive": 680,
+      "max_qpos_error_mixed_units": 0.0,
+      "passed": true
+    },
+    {
+      "next_control_index": 1207,
+      "continuation_end_control_exclusive": 1267,
+      "max_qpos_error_mixed_units": 0.0,
+      "passed": true
+    },
+    {
+      "next_control_index": 1797,
+      "continuation_end_control_exclusive": 1857,
+      "max_qpos_error_mixed_units": 0.0,
+      "passed": true
+    }
+  ],
+  "all_checkpoints_continuation_passed": true,
+  "checkpoint_semantics": "mjSTATE_INTEGRATION immediately BEFORE next_control_index; exact current model only",
+  "real_alignment_validated": false,
+  "training_run": false,
+  "provenance": {
+    "model_sha256": "d0031a9257cc895e0217f4e8cae4fe6e1fcc0e3ce124611c0bb902ef955cf133",
+    "states_sha256": "82138362d875b643b3a0b8be0766dac6bd692d1eb6a31ede5b35762de164e337",
+    "verifier_sha256": "226ab32c18e2ac3d8a6e7da2fd8666b6dae8e85766bdb52cc6a2603ab98795fc"
+  }
+}

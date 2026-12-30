@@ -1,0 +1,540 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:wmllm:slow:0.2:decision",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "slow_decision_v0.2"
+    },
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "record_type": {
+      "enum": [
+        "real_factual_segment",
+        "sim_executed_branch_group"
+      ]
+    },
+    "lineage": {
+      "type": "object",
+      "properties": {
+        "source_dataset": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_episode": {
+          "type": "integer"
+        },
+        "source_action_frame_range": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "split_group_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scene_cluster_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "split": {
+          "enum": [
+            "review",
+            "train",
+            "validation",
+            "test"
+          ]
+        },
+        "source_revision": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "source_dataset",
+        "source_episode",
+        "source_action_frame_range",
+        "split_group_id",
+        "scene_cluster_id",
+        "split",
+        "source_revision"
+      ],
+      "additionalProperties": false
+    },
+    "input": {
+      "type": "object",
+      "properties": {
+        "decision_time_s": {
+          "type": "number"
+        },
+        "task_goal": {
+          "type": "string",
+          "minLength": 1
+        },
+        "local_goal": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observation_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "proprio": {
+          "type": "object",
+          "properties": {
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 14,
+              "maxItems": 14
+            },
+            "joint_schema_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "observed_at_s": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "values",
+            "joint_schema_ref",
+            "evidence_ref",
+            "observed_at_s"
+          ],
+          "additionalProperties": false
+        },
+        "beliefs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "predicate": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {},
+              "epistemic_status": {
+                "enum": [
+                  "observed",
+                  "derived",
+                  "inferred",
+                  "predicted",
+                  "unknown"
+                ]
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "valid_at_s": {
+                "type": "number"
+              },
+              "confidence": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "predicate",
+              "value",
+              "epistemic_status",
+              "evidence_refs",
+              "valid_at_s",
+              "confidence"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "decision_time_s",
+        "task_goal",
+        "local_goal",
+        "observation_refs",
+        "proprio",
+        "beliefs"
+      ],
+      "additionalProperties": false
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "candidate_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "action_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "action_count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "action_space": {
+            "const": "fineart_joint_positions_rad_m_v1"
+          },
+          "control_rate_hz": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "horizon_s": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "required": [
+          "candidate_id",
+          "action_ref",
+          "action_count",
+          "action_space",
+          "control_rate_hz",
+          "horizon_s"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "supervision": {
+      "type": "object",
+      "properties": {
+        "future_observation_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "outcomes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "candidate_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "execution_kind": {
+                "enum": [
+                  "real_logged",
+                  "simulator_executed",
+                  "not_executed"
+                ]
+              },
+              "local_result": {
+                "enum": [
+                  "progress",
+                  "stalled",
+                  "retreat",
+                  "failed",
+                  "equivalent",
+                  "unknown"
+                ]
+              },
+              "scope": {
+                "type": "string",
+                "minLength": 1
+              },
+              "metrics": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "value": {},
+                    "unit": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "epistemic_status": {
+                      "enum": [
+                        "derived",
+                        "observed",
+                        "unknown"
+                      ]
+                    },
+                    "evidence_refs": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "value",
+                    "unit",
+                    "epistemic_status",
+                    "evidence_refs"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "required": [
+              "candidate_id",
+              "execution_kind",
+              "local_result",
+              "scope",
+              "metrics",
+              "evidence_refs"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "rationales": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "candidate_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "grounding_evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "annotation_origin": {
+                "enum": [
+                  "retrospective_template",
+                  "expert_blind_annotation",
+                  "model_prediction"
+                ]
+              },
+              "grounding_cutoff_s": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "candidate_id",
+              "text",
+              "grounding_evidence_refs",
+              "annotation_origin",
+              "grounding_cutoff_s"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "preference": {
+          "type": "object",
+          "properties": {
+            "preferred_candidate_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "dispreferred_candidate_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "criterion": {
+              "type": "string",
+              "minLength": 1
+            },
+            "scope": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "preferred_candidate_id",
+            "dispreferred_candidate_ids",
+            "criterion",
+            "scope"
+          ],
+          "additionalProperties": false
+        },
+        "monitor": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "predicate": {
+                "type": "string",
+                "minLength": 1
+              },
+              "expected": {
+                "type": "string",
+                "minLength": 1
+              },
+              "deadline_s": {
+                "type": "number"
+              },
+              "on_violation": {
+                "enum": [
+                  "reobserve",
+                  "replan",
+                  "stop",
+                  "unknown"
+                ]
+              }
+            },
+            "required": [
+              "predicate",
+              "expected",
+              "deadline_s",
+              "on_violation"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "future_observation_refs",
+        "outcomes",
+        "rationales",
+        "preference",
+        "monitor"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "evidence_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "rgb",
+              "proprio",
+              "trace",
+              "planned_actions",
+              "checkpoint",
+              "model"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_type": {
+            "enum": [
+              "source_real",
+              "simulator_observed",
+              "derived"
+            ]
+          },
+          "visibility": {
+            "enum": [
+              "input",
+              "target",
+              "audit_only"
+            ]
+          },
+          "available_at_s": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "evidence_id",
+          "kind",
+          "path",
+          "source_type",
+          "visibility",
+          "available_at_s"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "audit": {
+      "type": "object",
+      "properties": {
+        "training_admission": {
+          "enum": [
+            "review_only",
+            "approved",
+            "blocked"
+          ]
+        },
+        "allowed_scopes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "excluded_scopes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "private": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "training_admission",
+        "allowed_scopes",
+        "excluded_scopes",
+        "private"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_id",
+    "record_type",
+    "lineage",
+    "input",
+    "candidates",
+    "supervision",
+    "evidence",
+    "audit"
+  ],
+  "additionalProperties": false
+}

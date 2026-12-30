@@ -1,0 +1,10 @@
+{
+  "schema_version": "fineart_modeled_object_prefix_v04",
+  "scope_status": "source_task_hints_plus_assistant_visual_identity_review_not_raw_pose_ground_truth",
+  "episodes": [
+    {"episode":36743,"source_start_frame":159,"source_end_observation":2094,"unsupported_next_goal":"Put the green dice into the green bin","target_order":["cube","violet_upper","orange","red"],"goal_frames":[[159,621],[621,1152],[1152,1638],[1638,2094]],"bin_rim_pixels":[[295,129],[365,124],[374,173],[298,184]],"bin_rim_height_m":0.05},
+    {"episode":36746,"source_start_frame":63,"source_end_observation":3570,"unsupported_next_goal":"Put the small violet dice into the transparent bin","target_order":["cube","green_middle","cyan_left","green_lower_left"],"goal_frames":[[63,582],[582,1500],[1500,2265],[2265,3570]],"bin_rim_pixels":[[295,132],[367,129],[372,170],[300,179]],"bin_rim_height_m":0.05},
+    {"episode":36747,"source_start_frame":138,"source_end_observation":4074,"unsupported_next_goal":"Put the small yellow die into the blue bin","target_order":["cube","violet_lower","violet_left","orange_lower"],"goal_frames":[[138,720],[720,1080],[1080,1983],[1983,4074]],"bin_rim_pixels":[[306,155],[380,163],[375,208],[301,209]],"bin_rim_height_m":0.05}
+  ],
+  "limitations": "Rim corners and target identities estimated from source RGB plus task hints. No small-object 3D reconstruction. Missing small objects may still have caused real disturbances; if they are relevant to the selected prefix, the strict fidelity gate must fail. Cut time is a source hint boundary and requires visible release review."
+}

@@ -1,0 +1,9 @@
+{
+  "profile_id": "ep36743_lightweight_contact_hypothesis_v1",
+  "epistemic_status": "inferred_fitted_to_one_demonstration_not_measured",
+  "object_mass_kg": 0.005,
+  "object_table_sliding_friction": 0.2,
+  "finger_sliding_friction": 3.0,
+  "finger_contact_dimension": 4,
+  "limitation": "Nominal-state replay only; +/-1mm initial x perturbations failed placement in sensitivity tests. Do not use as a calibrated real-world dynamics model."
+}

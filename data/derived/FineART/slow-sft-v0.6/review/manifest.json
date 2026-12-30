@@ -1,0 +1,281 @@
+{
+  "lock": {
+    "source_episode": 36743,
+    "split": "review_only",
+    "integrated": "e3bc3a3bd8396a14e49502be8723157be2630c3bd1934f117b03916c1518b077",
+    "episode_index": "919dc411ccdf1bc623ddd13b4b309dc3d32315bde3b5c83b1276a779636d21ad",
+    "legacy_act": "5a89172c4cbc7785e46de130f21b3750111c12a54cb124d3e0acd32522138585",
+    "sim_run": "776e39d388a67e9e25b01eee377f8f34213513acc4004308a57b2c70d623f924"
+  },
+  "source": {
+    "dataset": "lerobot/FineART",
+    "source_manifest_sha256": "00582def43c6cb01b5735023c6ea4530dabf188c1d9b74babc029f9c43b34a2b",
+    "source_fps": 30,
+    "source_state_count": 4091,
+    "source_action_count_with_next_observation": 4090,
+    "first_observable_frame": 1,
+    "real_trajectory": {
+      "record_index": "../episodes/36743/full_episode/full_episode_sample.json",
+      "trajectory_npz": "../episodes/36743/full_episode/real_episode_30hz.npz",
+      "trajectory_sha256": "ef6f96e71651d0de42efd6aa69eeec20a7ed4b12f526f77863eb6b0ee0d1e2bd",
+      "video_gif": "../episodes/36743/full_episode/real_full_episode.gif",
+      "legacy_act_jsonl": "../episodes/36743/full_episode/real_episode_act_windows.jsonl",
+      "legacy_act_count": 275,
+      "terminal_action_policy": "retained_without_supervision"
+    },
+    "adapted_simulation": {
+      "scope": "adapted_simulation_only",
+      "raw_real_replay_passed": false,
+      "run_json": "36743/sim_run.json",
+      "trace_npz": "36743/sim_trace.npz",
+      "trace_sha256": "39e2592478f32449d9a90e70a8f1fdf24ba93e57a38d8dd11cf021375f4e0c83",
+      "mujoco_version": "3.3.7",
+      "model_sha256": "9a13076e0ada11c400ec6d242911bcabe3842c0a014ff18fb83781b858bedbc1",
+      "guide_revision": "c24f404c2c07d26c2b5adeec07068d177e28106d",
+      "physics_substeps_per_control_tick": 20
+    }
+  },
+  "geometry_lock": "d4eab0443d3b5c0b19691669c777ff3e8ab669dc92e156a0a35a84cb3c6a0676",
+  "upstream_codec": "10d6d7f5be673ff6bb7d8f87cc6760f6b3ac5edb",
+  "sim_builder": "5017d6d3ded48351c42df86c9b008e55d000c6b2f5d3d238547ae48732ca73cb",
+  "split_group": "FineART-episode-36743",
+  "source_index": "review_batch_v1/36743_integrated/sample.json",
+  "asset_root": "..",
+  "layout_probe": {
+    "path": "probe40",
+    "trace_sha256": "8e194e504156d54a2cf10e768d531584ac03be3babf502226936c90432c87ac2",
+    "probe_sha256": "780918687cb73fff091e9fa4c2a45a1b67e423e7ccb940921ec7d3c2291cd06c",
+    "builder_sha256": "4a8100760dcf71dc3457630791f58d64d934219c055645bcf71dc0e69d1bdfe0"
+  },
+  "schema_version": "slow_sft_v0.6",
+  "review_status": "review_only",
+  "created_at": "2026-12-30T06:36:16.390408+00:00",
+  "field_sources": {
+    "real": {
+      "images": "observed:recorded_rgb",
+      "state": "derived:recorded_fk",
+      "action": "derived:recorded_targets",
+      "object_outcome": "unknown",
+      "subtask": "observed:source_annotation_or_null",
+      "predicted_change_mm": "predicted:target_from_recorded_fk_difference"
+    },
+    "sim": {
+      "images": "derived:mujoco_render",
+      "state": "derived:sim_fk",
+      "action": "observed:executed_in_sim",
+      "measurement": "observed:simulator",
+      "subtask": "inferred:reviewed_object_stage",
+      "goal_met": "derived:stage_oracle",
+      "predictions": "predicted:target_from_sim_measurement_and_oracle",
+      "diagnosis": "derived:failed_stage",
+      "check_next": "derived:stage_predicate"
+    }
+  },
+  "processor": {
+    "transformers": "5.12.1",
+    "model": "Qwen3.5-9B",
+    "processor": "Qwen3VLProcessor",
+    "enable_thinking": false,
+    "sha256": {
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+      "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+    }
+  },
+  "code_sha256": {
+    "export_slow_sft.py": "20cd6cc3fc09d0ca161d076774909b8a870b0c89e77fb8bbc56bf72d1b6e93a1",
+    "slow_sft.py": "b2ab467fca6dd0677aca6ad81e4c5a69c37be141b167979d382e74a297f254dd",
+    "fineart_sft_source.py": "745e46e0598daebb90f13a6e68f6de2d92a44b9265f3f097a4aff6a7eb6af0d4",
+    "fineart_action_protocol.py": "cd49a014492c95f3aac6484fba36f2a1b1d584ae3f30d618ab71267723784c5b",
+    "robot_profile.py": "bd0202d0c88e2b70da62df83f74eee79df0767075e115ed0c0cab79d933f03af",
+    "fineart_trossen_v1.json": "9371ceb37b15413eeab4b89bcf20dc94f7fae2e74f0e4784e884df1bc0094fea"
+  },
+  "files": {
+    "lineage.jsonl": "fef29226b2c80be0eea5c2092e7f011186d3d35d8364ef0b9a17832089701ec2",
+    "rejects.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sft.jsonl": "75ec36aafbbedb5f15ab2e71070c1f3851eac508ff15f2fb3ca67c4f8a6e445b",
+    "trajectory.jsonl": "c95700399614663c6b690efba8193976aa5d256938acf07105566adc1a3ff776"
+  },
+  "comparison": {
+    "budget": 3072,
+    "unit": "whole_chat_with_images",
+    "accepted": {
+      "n": 440,
+      "min": 502,
+      "p50": 1305,
+      "p95": 1449,
+      "max": 1573,
+      "sum": 554835,
+      "max_answer_text": 1000,
+      "image_tokens": [
+        84,
+        880
+      ]
+    },
+    "by_kind": {
+      "ACT": {
+        "n": 283,
+        "min": 502,
+        "p50": 1297,
+        "p95": 1431,
+        "max": 1467,
+        "sum": 351384,
+        "max_answer_text": 462,
+        "image_tokens": [
+          84,
+          880
+        ]
+      },
+      "COMPARE": {
+        "n": 10,
+        "min": 1456,
+        "p50": 1472,
+        "p95": 1508,
+        "max": 1508,
+        "sum": 14792,
+        "max_answer_text": 111,
+        "image_tokens": [
+          880
+        ]
+      },
+      "PREDICT": {
+        "n": 20,
+        "min": 1327,
+        "p50": 1343,
+        "p95": 1357,
+        "max": 1358,
+        "sum": 26882,
+        "max_answer_text": 52,
+        "image_tokens": [
+          880
+        ]
+      },
+      "RECOVER": {
+        "n": 8,
+        "min": 1512,
+        "p50": 1527,
+        "p95": 1573,
+        "max": 1573,
+        "sum": 12234,
+        "max_answer_text": 115,
+        "image_tokens": [
+          880
+        ]
+      },
+      "ROLLOUT2": {
+        "n": 119,
+        "min": 1014,
+        "p50": 1283,
+        "p95": 1404,
+        "max": 1429,
+        "sum": 149543,
+        "max_answer_text": 1000,
+        "image_tokens": [
+          84
+        ]
+      }
+    },
+    "baseline_single_camera": {
+      "n": 275,
+      "min": 504,
+      "p50": 815,
+      "p95": 878,
+      "max": 902,
+      "sum": 215527,
+      "max_answer_text": 456,
+      "image_tokens": [
+        84
+      ]
+    },
+    "baseline_integrated": {
+      "n": 41,
+      "min": 1329,
+      "p50": 1371,
+      "p95": 1693,
+      "max": 1727,
+      "sum": 58634,
+      "max_answer_text": 424,
+      "image_tokens": [
+        880
+      ]
+    },
+    "action_only_original": {
+      "credit": 8,
+      "n": 8,
+      "examples": [
+        {
+          "line": 398,
+          "guess": "A",
+          "expected": "A",
+          "credit": 1
+        },
+        {
+          "line": 403,
+          "guess": "A",
+          "expected": "A",
+          "credit": 1
+        },
+        {
+          "line": 408,
+          "guess": "B",
+          "expected": "B",
+          "credit": 1
+        },
+        {
+          "line": 413,
+          "guess": "B",
+          "expected": "B",
+          "credit": 1
+        },
+        {
+          "line": 418,
+          "guess": "A",
+          "expected": "A",
+          "credit": 1
+        },
+        {
+          "line": 423,
+          "guess": "A",
+          "expected": "A",
+          "credit": 1
+        },
+        {
+          "line": 428,
+          "guess": "B",
+          "expected": "B",
+          "credit": 1
+        },
+        {
+          "line": 433,
+          "guess": "B",
+          "expected": "B",
+          "credit": 1
+        }
+      ]
+    },
+    "action_only_paired": {
+      "credit": 1.0,
+      "n": 2,
+      "examples": [
+        {
+          "line": 437,
+          "guess": null,
+          "expected": "A",
+          "credit": 0.5
+        },
+        {
+          "line": 440,
+          "guess": null,
+          "expected": "B",
+          "credit": 0.5
+        }
+      ]
+    },
+    "matched_real_windows": 275,
+    "matched_sim_branches": 24,
+    "new_probe_branches": 4,
+    "rejected_groups": 0,
+    "rejected_rows": 0
+  }
+}

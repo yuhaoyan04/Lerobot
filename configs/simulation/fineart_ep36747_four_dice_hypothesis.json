@@ -1,0 +1,16 @@
+{
+  "schema_version": "fineart_four_dice_scene_hypothesis_v1",
+  "source_episode": 36747,
+  "initialization_evidence_frame": 138,
+  "epistemic_status": "assistant_visual_estimate_not_calibrated",
+  "object_half_size_m": 0.04,
+  "bin_pixel": [343,183],
+  "bin_half_size_m": 0.09,
+  "objects": [
+    {"name":"cube","pixel":[379,261],"rgba":[0.85,0.08,0.12,1],"yaw_rad":0.1},
+    {"name":"violet_left","pixel":[262,242],"rgba":[0.5,0.35,0.85,1],"yaw_rad":0.55},
+    {"name":"orange_lower","pixel":[277,293],"rgba":[1,0.4,0.05,1],"yaw_rad":0.2},
+    {"name":"violet_lower","pixel":[350,300],"rgba":[0.5,0.35,0.85,1],"yaw_rad":0.65}
+  ],
+  "limitation": "Estimated from real cam_high frame138; nominal camera and table plane, approximate equal cubes/container. Lamp/clutter excluded. Contact parameters frozen from ep36743; no fitting to this trajectory."
+}

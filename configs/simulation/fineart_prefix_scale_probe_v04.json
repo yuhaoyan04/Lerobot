@@ -1,0 +1,203 @@
+{
+  "status": "sensitivity_only_size_and_height_changes_need_independent_visual_validation",
+  "profiles": [
+    {
+      "id": "scale1.15_z20_shift0",
+      "controller": "prescribed",
+      "mass_kg": 0.005,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.0,
+      "table_offset_m": 0.02,
+      "object_scale": 1.15
+    },
+    {
+      "id": "scale1.15_z20_shift5",
+      "controller": "prescribed",
+      "mass_kg": 0.005,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.005,
+      "table_offset_m": 0.02,
+      "object_scale": 1.15
+    },
+    {
+      "id": "scale1.15_z20_shift10",
+      "controller": "prescribed",
+      "mass_kg": 0.005,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.01,
+      "table_offset_m": 0.02,
+      "object_scale": 1.15
+    },
+    {
+      "id": "scale1.15_z35_shift0",
+      "controller": "prescribed",
+      "mass_kg": 0.005,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.0,
+      "table_offset_m": 0.035,
+      "object_scale": 1.15
+    },
+    {
+      "id": "scale1.15_z35_shift5",
+      "controller": "prescribed",
+      "mass_kg": 0.005,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.005,
+      "table_offset_m": 0.035,
+      "object_scale": 1.15
+    },
+    {
+      "id": "scale1.15_z35_shift10",
+      "controller": "prescribed",
+      "mass_kg": 0.005,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.01,
+      "table_offset_m": 0.035,
+      "object_scale": 1.15
+    },
+    {
+      "id": "scale1.15_z50_shift0",
+      "controller": "prescribed",
+      "mass_kg": 0.005,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.0,
+      "table_offset_m": 0.05,
+      "object_scale": 1.15
+    },
+    {
+      "id": "scale1.15_z50_shift5",
+      "controller": "prescribed",
+      "mass_kg": 0.005,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.005,
+      "table_offset_m": 0.05,
+      "object_scale": 1.15
+    },
+    {
+      "id": "scale1.15_z50_shift10",
+      "controller": "prescribed",
+      "mass_kg": 0.005,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.01,
+      "table_offset_m": 0.05,
+      "object_scale": 1.15
+    },
+    {
+      "id": "scale1.3_z20_shift0",
+      "controller": "prescribed",
+      "mass_kg": 0.005,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.0,
+      "table_offset_m": 0.02,
+      "object_scale": 1.3
+    },
+    {
+      "id": "scale1.3_z20_shift5",
+      "controller": "prescribed",
+      "mass_kg": 0.005,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.005,
+      "table_offset_m": 0.02,
+      "object_scale": 1.3
+    },
+    {
+      "id": "scale1.3_z20_shift10",
+      "controller": "prescribed",
+      "mass_kg": 0.005,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.01,
+      "table_offset_m": 0.02,
+      "object_scale": 1.3
+    },
+    {
+      "id": "scale1.3_z35_shift0",
+      "controller": "prescribed",
+      "mass_kg": 0.005,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.0,
+      "table_offset_m": 0.035,
+      "object_scale": 1.3
+    },
+    {
+      "id": "scale1.3_z35_shift5",
+      "controller": "prescribed",
+      "mass_kg": 0.005,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.005,
+      "table_offset_m": 0.035,
+      "object_scale": 1.3
+    },
+    {
+      "id": "scale1.3_z35_shift10",
+      "controller": "prescribed",
+      "mass_kg": 0.005,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.01,
+      "table_offset_m": 0.035,
+      "object_scale": 1.3
+    },
+    {
+      "id": "scale1.3_z50_shift0",
+      "controller": "prescribed",
+      "mass_kg": 0.005,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.0,
+      "table_offset_m": 0.05,
+      "object_scale": 1.3
+    },
+    {
+      "id": "scale1.3_z50_shift5",
+      "controller": "prescribed",
+      "mass_kg": 0.005,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.005,
+      "table_offset_m": 0.05,
+      "object_scale": 1.3
+    },
+    {
+      "id": "scale1.3_z50_shift10",
+      "controller": "prescribed",
+      "mass_kg": 0.005,
+      "table_friction": 0.2,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.01,
+      "table_offset_m": 0.05,
+      "object_scale": 1.3
+    }
+  ]
+}

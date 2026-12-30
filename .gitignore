@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv*/
+.DS_Store
+.ipynb_checkpoints/
+MUJOCO_LOG.TXT
+.env
+/runs/
+/data/raw/
+/models/
+review-local.html

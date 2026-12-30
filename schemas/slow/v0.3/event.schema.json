@@ -1,0 +1,585 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:wmllm:slow:0.3:event",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "slow_linked_event_v0.3"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "family_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "domain": {
+      "enum": [
+        "real",
+        "adapted_sim"
+      ]
+    },
+    "level": {
+      "enum": [
+        "task",
+        "phase"
+      ]
+    },
+    "parent_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "lineage": {
+      "type": "object",
+      "properties": {
+        "source_dataset": {
+          "const": "FineART"
+        },
+        "related_source_episode": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_manifest_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_manifest_sha256": {
+          "type": "string",
+          "minLength": 1
+        },
+        "split_group_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scene_cluster_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "split": {
+          "enum": [
+            "review",
+            "train",
+            "validation",
+            "test"
+          ]
+        },
+        "generator_sha256": {
+          "type": "string",
+          "minLength": 1
+        },
+        "simulator_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "scene_initial_state_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "random_seed": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "required": [
+        "source_dataset",
+        "related_source_episode",
+        "source_revision",
+        "source_manifest_path",
+        "source_manifest_sha256",
+        "split_group_id",
+        "scene_cluster_id",
+        "split",
+        "generator_sha256",
+        "simulator_version",
+        "scene_initial_state_id",
+        "random_seed"
+      ],
+      "additionalProperties": false
+    },
+    "task": {
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "hint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "object_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "object_correspondence_status": {
+          "const": "estimated_not_measured"
+        }
+      },
+      "required": [
+        "number",
+        "hint",
+        "object_id",
+        "object_correspondence_status"
+      ],
+      "additionalProperties": false
+    },
+    "phase": {
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "boundary_status": {
+          "enum": [
+            "proposed",
+            "unresolved",
+            "policy_generated"
+          ]
+        },
+        "label_provenance": {
+          "enum": [
+            "retrospective_motion_inference",
+            "source_task_annotation",
+            "simulation_policy_stage"
+          ]
+        }
+      },
+      "required": [
+        "number",
+        "name",
+        "boundary_status",
+        "label_provenance"
+      ],
+      "additionalProperties": false
+    },
+    "span": {
+      "type": "object",
+      "properties": {
+        "clock": {
+          "enum": [
+            "source_episode",
+            "simulation"
+          ]
+        },
+        "action_start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "action_end_exclusive": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "start_s": {
+          "type": "number"
+        },
+        "end_s": {
+          "type": "number"
+        },
+        "before_state_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "after_state_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "indexing": {
+          "enum": [
+            "state_at_action_boundary",
+            "post_step_array_boundary_minus_one"
+          ]
+        },
+        "extends_language_hint": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "clock",
+        "action_start",
+        "action_end_exclusive",
+        "start_s",
+        "end_s",
+        "before_state_index",
+        "after_state_index",
+        "indexing",
+        "extends_language_hint"
+      ],
+      "additionalProperties": false
+    },
+    "storage": {
+      "type": "object",
+      "properties": {
+        "state_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "state_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action_protocol": {
+          "const": "fineart_joint_positions_rad_m_v1"
+        },
+        "robot_qpos_columns": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 14,
+          "maxItems": 14,
+          "uniqueItems": true
+        },
+        "state_semantics": {
+          "enum": [
+            "recorded_reference_not_independent_sensor",
+            "simulator_joint_and_object_state"
+          ]
+        }
+      },
+      "required": [
+        "state_path",
+        "action_path",
+        "time_path",
+        "state_key",
+        "action_key",
+        "time_key",
+        "action_protocol",
+        "robot_qpos_columns",
+        "state_semantics"
+      ],
+      "additionalProperties": false
+    },
+    "action_lineage": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "recorded_reference",
+            "adapted_ik_policy"
+          ]
+        },
+        "raw_source_modified": {
+          "const": false
+        },
+        "executed_targets_changed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "raw_source_modified",
+        "executed_targets_changed"
+      ],
+      "additionalProperties": false
+    },
+    "input_evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "target_evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "rgb",
+              "proprio",
+              "annotation",
+              "oracle",
+              "privileged_state",
+              "model"
+            ]
+          },
+          "source_type": {
+            "enum": [
+              "real_rgb",
+              "recorded_reference",
+              "simulator_state",
+              "derived_annotation",
+              "simulator_oracle",
+              "model_asset"
+            ]
+          },
+          "visibility": {
+            "enum": [
+              "input",
+              "target",
+              "audit_only"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "selector": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "video_pts",
+                  "source_row",
+                  "npz_row",
+                  "json_document"
+                ]
+              },
+              "index": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "array_key": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "timestamp_s": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "columns": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "episode_index": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "camera": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "index",
+              "array_key",
+              "timestamp_s",
+              "columns",
+              "episode_index",
+              "camera"
+            ],
+            "additionalProperties": false
+          },
+          "available_at_s": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "source_type",
+          "visibility",
+          "path",
+          "selector",
+          "available_at_s"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "actual_outcome": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "enum": [
+            "unknown",
+            "success",
+            "failure"
+          ]
+        },
+        "epistemic_status": {
+          "enum": [
+            "unknown",
+            "derived",
+            "observed"
+          ]
+        },
+        "domain": {
+          "enum": [
+            "real",
+            "simulator"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evaluated_at_s": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "value",
+        "epistemic_status",
+        "domain",
+        "scope",
+        "evaluated_at_s",
+        "evidence_refs"
+      ],
+      "additionalProperties": false
+    },
+    "audit": {
+      "type": "object",
+      "properties": {
+        "human_review": {
+          "enum": [
+            "pending",
+            "approved",
+            "rejected"
+          ]
+        },
+        "physical_quality_passed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "quality_evidence_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_state_alignment_verified": {
+          "const": false
+        },
+        "training_admission": {
+          "enum": [
+            "review_only",
+            "blocked",
+            "approved"
+          ]
+        },
+        "block_reasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "human_review",
+        "physical_quality_passed",
+        "quality_evidence_ref",
+        "source_state_alignment_verified",
+        "training_admission",
+        "block_reasons"
+      ],
+      "additionalProperties": false
+    },
+    "branch": {
+      "type": "null"
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "family_id",
+    "domain",
+    "level",
+    "parent_id",
+    "lineage",
+    "task",
+    "phase",
+    "span",
+    "storage",
+    "action_lineage",
+    "input_evidence_refs",
+    "target_evidence_refs",
+    "evidence",
+    "actual_outcome",
+    "audit",
+    "branch"
+  ],
+  "additionalProperties": false
+}

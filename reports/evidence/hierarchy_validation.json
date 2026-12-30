@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "original_micro_phases": 5,
+  "coarse_action_steps": 3,
+  "main_phase_unit": "whole_object_operation",
+  "source_actions_covered": 464,
+  "stable_step_sequence": [
+    1,
+    2,
+    3
+  ],
+  "transition_frames_unassigned": 24,
+  "negative_cases_rejected": [
+    "gap_in_source",
+    "out_of_range_frame",
+    "unknown_semantic_label"
+  ],
+  "short_step_is_unresolved_not_stretched": true,
+  "missing_task_evidence_not_fabricated": true
+}

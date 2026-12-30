@@ -1,0 +1,12 @@
+{
+  "status": "assistant_visual_instance_correspondences_for_offline_geometry_only",
+  "episode":36743,
+  "frame":159,
+  "instances": {
+    "cube": {"cam_high":[345,269],"cam_low":[420,205]},
+    "violet_upper": {"cam_high":[296,221],"cam_right_wrist":[220,246]},
+    "orange": {"cam_high":[328,236],"cam_left_wrist":[441,220]},
+    "red": {"cam_high":[297,267],"cam_low":[220,205]}
+  },
+  "notes":"Only sufficiently visible large-object silhouettes used. Excludes partly occluded orange in low view and edge-clipped red/cube in right wrist. Correspondences are estimated annotations, not source object pose metadata."
+}

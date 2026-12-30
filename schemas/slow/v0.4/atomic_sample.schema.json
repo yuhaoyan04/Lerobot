@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FineART atomic counterfactual supervised sample v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "sample_id", "split_group", "split_status", "input", "target", "audit"],
+  "properties": {
+    "schema_version": {"const": "fineart_atomic_counterfactual_v1"},
+    "sample_id": {"type": "string", "minLength": 1},
+    "split_group": {"type": "string", "minLength": 1},
+    "split_status": {"const": "pilot_unassigned"},
+    "input": {
+      "type": "object", "additionalProperties": false,
+      "required": ["goal", "target_object", "arm", "rgb", "proprio", "proprio_velocity", "horizon_controls", "candidates"],
+      "properties": {
+        "goal": {"type": "string"}, "target_object": {"type": "string"},
+        "arm": {"enum": ["left", "right"]}, "rgb": {"$ref": "#/$defs/rgb"},
+        "proprio": {"$ref": "#/$defs/robot_vector"}, "proprio_velocity": {"$ref": "#/$defs/robot_vector"},
+        "horizon_controls": {"type": "integer", "minimum": 1},
+        "candidates": {"type": "array", "minItems": 2, "maxItems": 2, "items": {
+          "type": "object", "additionalProperties": false, "required": ["id", "controls_ref"],
+          "properties": {"id": {"enum": ["c0", "c1"]}, "controls_ref": {"type": "string"}}
+        }}
+      }
+    },
+    "target": {
+      "type": "object", "additionalProperties": false, "required": ["c0", "c1"],
+      "properties": {"c0": {"$ref": "#/$defs/result"}, "c1": {"$ref": "#/$defs/result"}}
+    },
+    "audit": {
+      "type": "object",
+      "required": ["source_dataset", "source_episode", "source_task_control_interval", "state_domain", "parent_control_interval", "checkpoint_ref", "checkpoint_sha256", "candidates", "scope", "baseline_matches_parent"],
+      "properties": {
+        "source_dataset": {"const": "FineART"}, "source_episode": {"type": "integer"},
+        "state_domain": {"const": "adapted_native_simulation"}, "scope": {"const": "local_goal_only"},
+        "baseline_matches_parent": {"const": true}, "checkpoint_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    }
+  },
+  "$defs": {
+    "robot_vector": {"type": "array", "minItems": 14, "maxItems": 14, "items": {"type": "number"}},
+    "xyz": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}},
+    "rgb": {"type": "object", "minProperties": 2, "maxProperties": 2, "additionalProperties": {"type": "string"}},
+    "result": {
+      "type": "object", "additionalProperties": false,
+      "required": ["goal_met", "after_rgb", "after_proprio", "after_proprio_velocity", "local_check_results", "epistemic_status", "spatial_effect"],
+      "properties": {
+        "goal_met": {"type": "boolean"}, "after_rgb": {"$ref": "#/$defs/rgb"},
+        "after_proprio": {"$ref": "#/$defs/robot_vector"}, "after_proprio_velocity": {"$ref": "#/$defs/robot_vector"},
+        "local_check_results": {"type": "object", "additionalProperties": {"type": "boolean"}},
+        "epistemic_status": {"const": "derived_from_executed_simulation"},
+        "spatial_effect": {
+          "type": "object", "additionalProperties": false,
+          "required": ["object_delta_xyz_m", "end_effector_delta_xyz_m", "object_xy_within_bin_at_end", "object_bottom_gap_from_bin_floor_m", "object_supported_by_bin_floor_at_end", "robot_touching_object_at_end"],
+          "properties": {
+            "object_delta_xyz_m": {"$ref": "#/$defs/xyz"}, "end_effector_delta_xyz_m": {"$ref": "#/$defs/xyz"},
+            "object_xy_within_bin_at_end": {"type": "boolean"}, "object_bottom_gap_from_bin_floor_m": {"type": "number"}, "object_supported_by_bin_floor_at_end": {"type": "boolean"}, "robot_touching_object_at_end": {"type": "boolean"}
+          }
+        }
+      }
+    }
+  }
+}

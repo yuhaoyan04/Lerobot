@@ -1,0 +1,67 @@
+{
+  "schema_version": "fineart_adapted_simulation_gate_v07",
+  "task_proxy_passed": true,
+  "sampled_rigid_contact_quality_passed": true,
+  "max_object_penetration_m_recomputed": 0.0004128139945862412,
+  "diagnostic_penetration_limit_m": 0.003,
+  "bin_floor_top_m": 0.024,
+  "bin_interior_xy_bounds_m": [
+    [
+      0.12828447504538143,
+      -0.1616880256758586
+    ],
+    [
+      0.35960187551584855,
+      0.10203101443515139
+    ]
+  ],
+  "terminal_bottom_clearance_limits_m": [
+    -0.003,
+    0.005
+  ],
+  "worst_contact": {
+    "frame": 1602,
+    "time_s": 53.43333333330098,
+    "geoms": [
+      "bin_floor",
+      "orange_geom"
+    ]
+  },
+  "objects": [
+    {
+      "name": "cube",
+      "stable_full_extent_in_bin_0_5s": true,
+      "bilateral_lift_run_frames": 194,
+      "pickup_proxy": true
+    },
+    {
+      "name": "violet_upper",
+      "stable_full_extent_in_bin_0_5s": true,
+      "bilateral_lift_run_frames": 194,
+      "pickup_proxy": true
+    },
+    {
+      "name": "orange",
+      "stable_full_extent_in_bin_0_5s": true,
+      "bilateral_lift_run_frames": 193,
+      "pickup_proxy": true
+    },
+    {
+      "name": "red",
+      "stable_full_extent_in_bin_0_5s": true,
+      "bilateral_lift_run_frames": 194,
+      "pickup_proxy": true
+    }
+  ],
+  "strict_source_replay_fixed": false,
+  "real_counterfactual_validated": false,
+  "eligible_as_real_state_aligned_pair": false,
+  "native_simulation_only": true,
+  "large_scale_generation_validated": false,
+  "training_run": false,
+  "evidence_provenance": {
+    "model_sha256": "9a13076e0ada11c400ec6d242911bcabe3842c0a014ff18fb83781b858bedbc1",
+    "states_sha256": "208cacaadf6935c74108d9dea78fb7239b1a91b18fbd9c18436030078ae810e9",
+    "auditor_sha256": "1d6e156ccc9e78cadf9c44c81a454b1fcef99625c37c2956ab43dd36f6847f15"
+  }
+}

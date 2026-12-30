@@ -1,0 +1,185 @@
+{
+  "status": "shared_geometry_and_contact_hypotheses_not_calibration_truth",
+  "profiles": [
+    {
+      "id": "prescribed_z10_shift05_soft0",
+      "controller": "prescribed",
+      "mass_kg": 0.02,
+      "table_friction": 0.4,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.005,
+      "table_offset_m": 0.01
+    },
+    {
+      "id": "prescribed_z10_shift05_soft1",
+      "controller": "prescribed",
+      "mass_kg": 0.02,
+      "table_friction": 0.4,
+      "finger_friction": 3.0,
+      "soft_contact": true,
+      "inward_pad_shift_m": 0.005,
+      "table_offset_m": 0.01
+    },
+    {
+      "id": "prescribed_z10_shift10_soft0",
+      "controller": "prescribed",
+      "mass_kg": 0.02,
+      "table_friction": 0.4,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.01,
+      "table_offset_m": 0.01
+    },
+    {
+      "id": "prescribed_z10_shift10_soft1",
+      "controller": "prescribed",
+      "mass_kg": 0.02,
+      "table_friction": 0.4,
+      "finger_friction": 3.0,
+      "soft_contact": true,
+      "inward_pad_shift_m": 0.01,
+      "table_offset_m": 0.01
+    },
+    {
+      "id": "prescribed_z10_shift15_soft0",
+      "controller": "prescribed",
+      "mass_kg": 0.02,
+      "table_friction": 0.4,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.015,
+      "table_offset_m": 0.01
+    },
+    {
+      "id": "prescribed_z10_shift15_soft1",
+      "controller": "prescribed",
+      "mass_kg": 0.02,
+      "table_friction": 0.4,
+      "finger_friction": 3.0,
+      "soft_contact": true,
+      "inward_pad_shift_m": 0.015,
+      "table_offset_m": 0.01
+    },
+    {
+      "id": "prescribed_z20_shift05_soft0",
+      "controller": "prescribed",
+      "mass_kg": 0.02,
+      "table_friction": 0.4,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.005,
+      "table_offset_m": 0.02
+    },
+    {
+      "id": "prescribed_z20_shift05_soft1",
+      "controller": "prescribed",
+      "mass_kg": 0.02,
+      "table_friction": 0.4,
+      "finger_friction": 3.0,
+      "soft_contact": true,
+      "inward_pad_shift_m": 0.005,
+      "table_offset_m": 0.02
+    },
+    {
+      "id": "prescribed_z20_shift10_soft0",
+      "controller": "prescribed",
+      "mass_kg": 0.02,
+      "table_friction": 0.4,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.01,
+      "table_offset_m": 0.02
+    },
+    {
+      "id": "prescribed_z20_shift10_soft1",
+      "controller": "prescribed",
+      "mass_kg": 0.02,
+      "table_friction": 0.4,
+      "finger_friction": 3.0,
+      "soft_contact": true,
+      "inward_pad_shift_m": 0.01,
+      "table_offset_m": 0.02
+    },
+    {
+      "id": "prescribed_z20_shift15_soft0",
+      "controller": "prescribed",
+      "mass_kg": 0.02,
+      "table_friction": 0.4,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.015,
+      "table_offset_m": 0.02
+    },
+    {
+      "id": "prescribed_z20_shift15_soft1",
+      "controller": "prescribed",
+      "mass_kg": 0.02,
+      "table_friction": 0.4,
+      "finger_friction": 3.0,
+      "soft_contact": true,
+      "inward_pad_shift_m": 0.015,
+      "table_offset_m": 0.02
+    },
+    {
+      "id": "prescribed_z30_shift05_soft0",
+      "controller": "prescribed",
+      "mass_kg": 0.02,
+      "table_friction": 0.4,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.005,
+      "table_offset_m": 0.03
+    },
+    {
+      "id": "prescribed_z30_shift05_soft1",
+      "controller": "prescribed",
+      "mass_kg": 0.02,
+      "table_friction": 0.4,
+      "finger_friction": 3.0,
+      "soft_contact": true,
+      "inward_pad_shift_m": 0.005,
+      "table_offset_m": 0.03
+    },
+    {
+      "id": "prescribed_z30_shift10_soft0",
+      "controller": "prescribed",
+      "mass_kg": 0.02,
+      "table_friction": 0.4,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.01,
+      "table_offset_m": 0.03
+    },
+    {
+      "id": "prescribed_z30_shift10_soft1",
+      "controller": "prescribed",
+      "mass_kg": 0.02,
+      "table_friction": 0.4,
+      "finger_friction": 3.0,
+      "soft_contact": true,
+      "inward_pad_shift_m": 0.01,
+      "table_offset_m": 0.03
+    },
+    {
+      "id": "prescribed_z30_shift15_soft0",
+      "controller": "prescribed",
+      "mass_kg": 0.02,
+      "table_friction": 0.4,
+      "finger_friction": 3.0,
+      "soft_contact": false,
+      "inward_pad_shift_m": 0.015,
+      "table_offset_m": 0.03
+    },
+    {
+      "id": "prescribed_z30_shift15_soft1",
+      "controller": "prescribed",
+      "mass_kg": 0.02,
+      "table_friction": 0.4,
+      "finger_friction": 3.0,
+      "soft_contact": true,
+      "inward_pad_shift_m": 0.015,
+      "table_offset_m": 0.03
+    }
+  ]
+}

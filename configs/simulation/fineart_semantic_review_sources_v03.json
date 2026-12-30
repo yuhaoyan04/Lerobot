@@ -1,0 +1,9 @@
+{
+  "schema_version": "fineart_semantic_review_inputs_v03",
+  "selection_policy": "Reuse the three fixed episodes, inspect first local manipulation in each; not selected by simulator success.",
+  "episodes": [
+    {"episode":36743,"motion_root":"data/derived/FineART/full-trajectory-review-v0.2/episode_036743","simulation_root":"reports/experiments/fineart_replay_183_20261208/full_four_dice_episode"},
+    {"episode":36746,"motion_root":"data/derived/FineART/numbered-gif-review-v0.1/episode_036746/segmentation","simulation_root":"data/derived/FineART/numbered-gif-review-v0.1/episode_036746/simulation"},
+    {"episode":36747,"motion_root":"data/derived/FineART/numbered-gif-review-v0.1/episode_036747/segmentation","simulation_root":"data/derived/FineART/numbered-gif-review-v0.1/episode_036747/simulation"}
+  ]
+}

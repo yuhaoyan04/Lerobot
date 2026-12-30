@@ -1,0 +1,11 @@
+{
+  "status": "assistant_visual_initialization_for_diagnostic_only",
+  "object_half_size_m": 0.04,
+  "bin_half_size_m": 0.09,
+  "episodes": [
+    {"episode":36745,"object_pixel":[388,262],"bin_pixel":[342,163]},
+    {"episode":36746,"object_pixel":[411,168],"bin_pixel":[335,152]},
+    {"episode":36747,"object_pixel":[379,261],"bin_pixel":[343,183]}
+  ],
+  "limitation": "Manually estimated centroids from recorded start RGB; nominal size/geometry, not a reconstructed digital twin. Contact parameters frozen from ep36743; never tuned to these outcomes."
+}
